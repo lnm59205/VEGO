@@ -1,0 +1,10 @@
+node_modules/
+01-app/node_modules/
+01-app/android/.gradle/
+01-app/android/build/
+01-app/android/app/build/
+01-app/android/local.properties
+02-server/db.json
+*.log
+.DS_Store
+Thumbs.db

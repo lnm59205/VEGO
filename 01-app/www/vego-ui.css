@@ -1,0 +1,133 @@
+/* VeGo Refined UI Polish & Native-like Transitions */
+:root {
+  --vego-primary: #059669;
+  --vego-primary-dark: #047857;
+  --vego-primary-soft: #ECFDF5;
+  --vego-ink: #0F172A;
+  --vego-border: #E2E8F0;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body,
+.phone-screen {
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Smooth mobile app page enter transition */
+@keyframes vegoPageEnter {
+  from {
+    opacity: 0.65;
+    transform: translate3d(16px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.phone-screen {
+  animation: vegoPageEnter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Smooth micro-interactions */
+button,
+.btn,
+.action-btn,
+.filter-tag,
+.nav-item,
+.menu-item,
+.reward-card,
+.activity-card {
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s ease, background-color 0.15s ease;
+}
+
+button:active,
+.btn:active,
+.action-btn:active,
+.reward-card:active,
+.activity-card:active {
+  transform: scale(0.98);
+}
+
+.nav-item:active {
+  transform: scale(0.92);
+}
+
+.menu-item:active {
+  background-color: #F8FAFC;
+  transform: scale(0.99);
+}
+
+/* Keep filter pills clean without leftover icon gap */
+.filter-tag {
+  gap: 0 !important;
+}
+
+.filter-tag svg,
+.filter-tag .tag-dot {
+  display: none !important;
+}
+
+.filter-tag.active {
+  background: var(--vego-primary) !important;
+  color: #FFFFFF !important;
+  border-color: var(--vego-primary) !important;
+}
+
+/* Refined primary CTA colors (emerald instead of neon green / loud orange) */
+.call-btn,
+.btn-call,
+.sell-btn,
+.center-btn,
+.camera-fab,
+.fab-camera,
+.login-btn,
+.register-btn,
+.btn-primary,
+.primary-btn,
+.reward-btn {
+  background: var(--vego-primary) !important;
+  color: #FFFFFF !important;
+}
+
+/* Clean card hairline borders instead of heavy plastic shadows */
+.activity-card,
+.order-card,
+.voucher-card,
+.reward-card,
+.method-card,
+.address-card,
+.info-card {
+  border: 1px solid var(--vego-border);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
+}
+
+/* Clean bottom nav active state */
+.nav-item.active,
+.nav-item.active .nav-label,
+.nav-item.active span {
+  color: var(--vego-primary) !important;
+}
+
+.nav-item.active svg {
+  stroke: var(--vego-primary) !important;
+}
+
+/* Prevent 0.5s full-screen flash when viewing directly on desktop (>768px) */
+@media (min-width: 769px) {
+  body {
+    background: #eef2f5 !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+  .phone-frame {
+    max-width: 450px !important;
+    margin: 0 auto !important;
+    box-shadow: 0 0 30px rgba(15, 23, 42, 0.08) !important;
+  }
+}
