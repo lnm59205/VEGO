@@ -47,8 +47,16 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>VeGo cần quyền truy cập camera để quét nhận diện phế liệu AI.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>VeGo cần quyền truy cập micro để gọi điện trực tiếp cho trạm thu gom.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>VeGo cần quyền vị trí để tìm các trạm thu gom phế liệu gần bạn nhất.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>VeGo cần quyền vị trí để định vị bản đồ và điều hướng tới trạm thu gom.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>VeGo cần quyền truy cập thư viện ảnh để chọn ảnh phế liệu.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>VeGo cần quyền lưu ảnh vào thư viện của bạn.</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>
