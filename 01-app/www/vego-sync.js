@@ -34,6 +34,7 @@
   var origGetItem = Storage.prototype.getItem;
   var origRemoveItem = Storage.prototype.removeItem;
   var isApplyingRemote = false;
+  var lastLocalWrite = {};
 
   function pushPatch(patchObj) {
     var endpoint = getSyncEndpoint();
@@ -56,10 +57,12 @@
       .then(function (data) {
         if (!data || typeof data !== 'object') return;
         var changed = [];
+        var now = Date.now();
         isApplyingRemote = true;
         try {
           for (var i = 0; i < SYNC_KEYS.length; i++) {
             var key = SYNC_KEYS[i];
+            if (now - (lastLocalWrite[key] || 0) < 6000) continue;
             if (Object.prototype.hasOwnProperty.call(data, key) && data[key] !== null && data[key] !== undefined) {
               var remoteVal = typeof data[key] === 'string' ? data[key] : JSON.stringify(data[key]);
               var localVal = origGetItem.call(localStorage, key);
@@ -84,6 +87,7 @@
   Storage.prototype.setItem = function (key, value) {
     origSetItem.apply(this, arguments);
     if (!isApplyingRemote && this === window.localStorage && SYNC_KEYS.indexOf(key) !== -1) {
+      lastLocalWrite[key] = Date.now();
       var patch = {};
       patch[key] = String(value);
       pushPatch(patch);
@@ -93,6 +97,7 @@
   Storage.prototype.removeItem = function (key) {
     origRemoveItem.apply(this, arguments);
     if (!isApplyingRemote && this === window.localStorage && SYNC_KEYS.indexOf(key) !== -1) {
+      lastLocalWrite[key] = Date.now();
       var patch = {};
       patch[key] = null;
       pushPatch(patch);

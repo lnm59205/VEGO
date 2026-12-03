@@ -17,20 +17,38 @@ body,
   -webkit-font-smoothing: antialiased;
 }
 
-/* Smooth mobile app page enter transition */
-@keyframes vegoPageEnter {
-  from {
-    opacity: 0.65;
-    transform: translate3d(16px, 0, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
+/* Native-like cross-document View Transitions (Chrome / Android WebView) */
+@view-transition {
+  navigation: auto;
 }
 
-.phone-screen {
-  animation: vegoPageEnter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+::view-transition-old(root) {
+  animation: vegoSlideOutLeft 200ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: vegoSlideInRight 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes vegoSlideOutLeft {
+  from { opacity: 1; transform: translate3d(0, 0, 0); }
+  to   { opacity: 0.75; transform: translate3d(-12px, 0, 0); }
+}
+
+@keyframes vegoSlideInRight {
+  from { opacity: 0.85; transform: translate3d(16px, 0, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* Smooth bottom-sheet, modal, and toast transitions */
+.bottom-sheet {
+  transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1) !important;
+}
+
+.modal,
+.confirm-modal,
+.toast {
+  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 /* Smooth micro-interactions */

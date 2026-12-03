@@ -2,455 +2,309 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>VeGo - Phương thức thanh toán</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh; display: flex; align-items: center;
-            justify-content: center; padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+            background: #F8FAFC;
+            min-height: 100vh;
+            color: #0F172A;
         }
-        .phone-frame {
-            width: 375px; height: 812px; background: #000;
-            border-radius: 40px; padding: 8px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-            transform: scale(0.8); transform-origin: center center;
-            flex-shrink: 0; margin: -81px 0;
-        }
+        .phone-frame { width: 100%; height: 100vh; position: relative; }
         .phone-screen {
-            width: 100%; height: 100%; background: #F8F8F8;
-            border-radius: 32px; overflow-y: auto; overflow-x: hidden;
-            position: relative;
-            display: flex; flex-direction: column;
-            scrollbar-width: none; -ms-overflow-style: none;
+            width: 100%;
+            height: 100%;
+            background: #F8FAFC;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
         }
-        .phone-screen::-webkit-scrollbar { display: none; }
         .header {
-            background: white; padding: 50px 20px 15px;
-            display: flex; align-items: center; justify-content: space-between;
-            position: sticky; top: 0; z-index: 10;
-            border-bottom: 1px solid #F0F0F0;
+            background: #FFFFFF;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #E2E8F0;
+            flex-shrink: 0;
         }
         .back-btn {
-            width: 36px; height: 36px; display: flex;
-            align-items: center; justify-content: center;
-            cursor: pointer; background: none; border: none;
-            font-size: 24px; color: #333;
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            border: 1px solid #E2E8F0;
+            background: #FFFFFF;
+            color: #0F172A;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
         }
-        .header-title { font-size: 16px; font-weight: 600; color: #333; }
-        .placeholder { width: 36px; }
-        .content { flex: 1; padding: 16px; }
-        .section-label {
-            font-size: 12px; font-weight: 700; color: #999;
-            letter-spacing: 1px; text-transform: uppercase;
-            margin: 8px 4px 10px;
+        .header-title { font-size: 17px; font-weight: 700; color: #0F172A; }
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 14px 16px 32px;
+            scrollbar-width: none;
         }
-        .method-card {
-            background: white; border-radius: 16px; padding: 16px 20px;
-            margin-bottom: 10px; display: flex; align-items: center; gap: 14px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05); cursor: pointer;
-            transition: all 0.2s; border: 2px solid transparent;
+        .content::-webkit-scrollbar { display: none; }
+        .section-lbl {
+            font-size: 12px;
+            font-weight: 700;
+            color: #64748B;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin: 6px 0 10px;
         }
-        .method-card.selected { border-color: #75FF93; }
-        .method-card:active { transform: scale(0.98); }
-        .method-icon {
-            width: 48px; height: 32px; border-radius: 8px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 22px; flex-shrink: 0;
+        .pay-card {
+            background: #FFFFFF;
+            border: 1.5px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
         }
-        .method-icon.cash { background: #E8F8ED; }
-        .method-icon.momo { background: #FCE4EC; }
-        .method-icon.zalopay { background: #E3F2FD; }
-        .method-icon.vnpay { background: #FFF3E0; }
-        .method-icon.bank { background: #F3E5F5; }
-        .method-info { flex: 1; }
-        .method-name { font-size: 15px; font-weight: 600; color: #333; }
-        .method-desc { font-size: 12px; color: #999; margin-top: 2px; }
-        .method-check {
-            width: 22px; height: 22px; border-radius: 50%;
-            border: 2px solid #DDD; display: flex;
-            align-items: center; justify-content: center;
-            font-size: 12px; flex-shrink: 0; transition: all 0.2s;
+        .pay-card.selected { border-color: #059669; background: #ECFDF5; }
+        .pay-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: #F1F5F9;
+            color: #059669;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
-        .method-card.selected .method-check {
-            background: #75FF93; border-color: #75FF93; color: #333;
+        .pay-card.selected .pay-icon { background: #FFFFFF; }
+        .pay-info { flex: 1; }
+        .pay-title { font-size: 14.5px; font-weight: 700; color: #0F172A; margin-bottom: 2px; }
+        .pay-sub { font-size: 12.5px; color: #64748B; }
+        .radio-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #CBD5E1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
-        .bank-section {
-            background: white; border-radius: 16px; padding: 16px 20px;
-            margin-bottom: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        .pay-card.selected .radio-dot { border-color: #059669; }
+        .pay-card.selected .radio-dot::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #059669;
         }
-        .bank-row {
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 12px 0; border-bottom: 1px solid #F5F5F5;
-        }
-        .bank-row:last-child { border-bottom: none; }
-        .bank-left { display: flex; align-items: center; gap: 12px; }
-        .bank-logo {
-            width: 40px; height: 40px; border-radius: 10px;
-            background: #F0F0F0; display: flex; align-items: center;
-            justify-content: center; font-size: 18px;
-        }
-        .bank-name { font-size: 14px; font-weight: 600; color: #333; }
-        .bank-number { font-size: 12px; color: #999; }
-        .bank-remove {
-            background: none; border: none; color: #E53935;
-            font-size: 18px; cursor: pointer; padding: 4px;
+        .bank-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
         }
         .add-bank-btn {
-            width: 100%; padding: 14px; background: #F8F8F8;
-            border: 2px dashed #DDD; border-radius: 16px;
-            font-size: 15px; color: #999; cursor: pointer;
-            display: flex; align-items: center; justify-content: center; gap: 8px;
-            margin-bottom: 24px; transition: all 0.2s;
+            width: 100%;
+            height: 46px;
+            border-radius: 14px;
+            border: 1.5px dashed #059669;
+            background: #ECFDF5;
+            color: #059669;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 4px;
         }
-        .add-bank-btn:hover { border-color: #75FF93; color: #4CAF50; }
-        /* Modal */
         .modal-overlay {
-            display: none; position: absolute; inset: 0;
-            background: rgba(0,0,0,0.5); z-index: 100;
-            align-items: flex-end; justify-content: center;
-            border-radius: 32px;
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            z-index: 9999;
+            align-items: flex-end;
+            justify-content: center;
         }
         .modal-overlay.show { display: flex; }
-        .modal {
-            background: white; border-radius: 24px 24px 0 0;
-            padding: 24px 20px 40px; width: 100%;
+        .modal-sheet {
+            background: #FFFFFF;
+            border-radius: 22px 22px 0 0;
+            padding: 20px 18px 24px;
+            width: 100%;
+            max-width: 450px;
         }
-        .modal-title { font-size: 18px; font-weight: 700; color: #333; margin-bottom: 20px; }
-        .modal-field { margin-bottom: 16px; }
-        .modal-label { font-size: 12px; color: #999; margin-bottom: 6px; }
-        .modal-input {
-            width: 100%; padding: 12px 16px; border: 1.5px solid #E0E0E0;
-            border-radius: 12px; font-size: 15px; outline: none; font-family: inherit;
+        .field-input {
+            width: 100%;
+            height: 46px;
+            background: #F8FAFC;
+            border: 1.5px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 0 14px;
+            font-size: 14px;
+            color: #0F172A;
+            margin-bottom: 10px;
+            outline: none;
         }
-        .modal-input:focus { border-color: #75FF93; }
-        .modal-btns { display: flex; gap: 12px; margin-top: 20px; }
-        .modal-cancel {
-            flex: 1; padding: 14px; background: #F0F0F0;
-            border: none; border-radius: 20px; font-size: 15px;
-            font-weight: 600; color: #333; cursor: pointer;
-        }
-        .modal-save {
-            flex: 1; padding: 14px; background: #75FF93;
-            border: none; border-radius: 20px; font-size: 15px;
-            font-weight: 600; color: #333; cursor: pointer;
-        }
-        .toast {
-            position: absolute; top: 70px; left: 50%;
-            transform: translateX(-50%) translateY(-20px);
-            background: rgba(33,33,33,0.95); color: white;
-            padding: 10px 18px; border-radius: 8px; font-size: 13px;
-            z-index: 200; opacity: 0; transition: all 0.3s ease-out;
-            pointer-events: none; white-space: nowrap;
-        }
-        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-    
-        /* Dynamic Layout Adaptor (Direct vs Iframe vs Mobile) */
-        body.direct-view-desktop {
-            background: #eef2f5 !important; /* Premium neutral background */
-            padding: 0 !important;
-            margin: 0 !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            min-height: 100vh !important;
-            height: 100vh !important;
-            overflow: hidden !important;
-        }
-        
-        body.direct-view-desktop .phone-frame {
-            width: 100% !important;
-            max-width: 450px !important; /* Perfect mobile width on desktop direct view */
-            height: 100vh !important;
-            min-height: 100vh !important;
-            background: #fff !important;
-            border-radius: 0 !important;
-            padding: 0 !important;
-            box-shadow: 0 0 30px rgba(0,0,0,0.08) !important; /* Nice sidebar shadow */
-            margin: 0 auto !important;
-            overflow: hidden !important;
-            border: none !important;
-            transform: none !important; /* Override original scale */
-        }
-        
-        body.direct-view-desktop .phone-screen {
-            border-radius: 0 !important;
-            width: 100% !important;
-            height: 100% !important;
-            background: transparent !important;
-            box-shadow: none !important;
-        }
-
-        /* If loaded inside iframe or on real mobile phone */
-        body.iframe-view, body.mobile-view {
-            margin: 0 !important;
-            padding: 0 !important;
-            background: #F8F8F8 !important;
-            display: block !important;
-            width: 100vw !important;
-            height: 100vh !important;
-            min-height: 100vh !important;
-            overflow-x: hidden !important;
-            overflow-y: auto !important;
-        }
-        
-        body.iframe-view .phone-frame, body.mobile-view .phone-frame {
-            width: 100% !important;
-            height: 100% !important;
-            min-height: 100vh !important;
-            border-radius: 0 !important;
-            padding: 0 !important;
-            box-shadow: none !important;
-            background: none !important;
-            margin: 0 !important;
-            border: none !important;
-            position: relative !important;
-            transform: none !important; /* Override original scale */
-        }
-        
-        body.iframe-view .phone-screen, body.mobile-view .phone-screen {
-            border-radius: 0 !important;
-            width: 100% !important;
-            height: 100% !important;
-            min-height: 100vh !important;
-            box-shadow: none !important;
-            background: transparent !important;
-        }
-        
-        /* Hide simulated notch/camera/indicator inside screen */
-        body.iframe-view .phone-frame::before, body.iframe-view .phone-frame::after,
-        body.mobile-view .phone-frame::before, body.mobile-view .phone-frame::after {
-            display: none !important;
-        }
-</style>
-<style id="vego-apk-mobile-override">
-  html, body {
-    width: 100% !important;
-    height: 100% !important;
-    min-height: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: #ffffff !important;
-    overflow: hidden !important;
-  }
-  .phone-frame {
-    width: 100vw !important;
-    height: 100vh !important;
-    height: 100dvh !important;
-    min-height: 100% !important;
-    max-width: none !important;
-    max-height: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    transform: none !important;
-    border: none !important;
-  }
-  .phone-screen {
-    width: 100% !important;
-    height: 100% !important;
-    border-radius: 0 !important;
-  }
-  .status-bar {
-    opacity: 0 !important;
-    pointer-events: none !important;
-    height: 16px !important;
-  }
-</style>
-<script src="../../../vego-sync.js"></script>
-<link rel="stylesheet" href="../../../vego-ui.css">
+        .field-input:focus { border-color: #059669; background: #FFFFFF; }
+    </style>
+    <style id="vego-apk-mobile-override">
+      html, body { width: 100% !important; height: 100% !important; min-height: 100% !important; margin: 0 !important; padding: 0 !important; background: #F8FAFC !important; overflow: hidden !important; }
+      .phone-frame { width: 100vw !important; height: 100vh !important; height: 100dvh !important; min-height: 100% !important; max-width: none !important; max-height: none !important; margin: 0 !important; padding: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; transform: none !important; border: none !important; }
+      .phone-screen { width: 100% !important; height: 100% !important; border-radius: 0 !important; }
+    </style>
+    <script src="../../../vego-sync.js"></script>
+    <script src="../../../vego-data.js"></script>
+    <script src="../../../vego-nav.js"></script>
+    <link rel="stylesheet" href="../../../vego-ui.css">
 </head>
 <body>
-<div class="phone-frame">
-    <div class="phone-screen">
-        <div class="toast"id="toast"></div>
-        <div class="modal-overlay"id="modalOverlay">
-            <div class="modal">
-                <div class="modal-title">Liên kết tài khoản ngân hàng</div>
-                <div class="modal-field">
-                    <div class="modal-label">Tên ngân hàng</div>
-                    <input class="modal-input"id="bankName"placeholder="VD: Vietcombank, BIDV..." />
-                </div>
-                <div class="modal-field">
-                    <div class="modal-label">Số tài khoản</div>
-                    <input class="modal-input"id="bankNumber"type="number"placeholder="Nhập số tài khoản" />
-                </div>
-                <div class="modal-field">
-                    <div class="modal-label">Tên chủ tài khoản</div>
-                    <input class="modal-input"id="bankOwner"placeholder="Nhập tên chủ tài khoản" />
-                </div>
-                <div class="modal-btns">
-                    <button class="modal-cancel"onclick="closeModal()">Hủy</button>
-                    <button class="modal-save"onclick="saveBank()">Liên kết</button>
-                </div>
-            </div>
-        </div>
-        <div class="header">
-            <button class="back-btn"onclick="goBack()">‹</button>
-            <div class="header-title">Phương thức thanh toán</div>
-            <div class="placeholder"></div>
-        </div>
-        <div class="content">
-            <div class="section-label">Thanh toán nhanh</div>
-            <div class="method-card selected"id="method-cash"onclick="selectMethod('cash')">
-                <div class="method-icon cash"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
-                <div class="method-info">
-                    <div class="method-name">Tiền mặt</div>
-                    <div class="method-desc">Thanh toán trực tiếp khi giao dịch</div>
-                </div>
-                <div class="method-check"></div>
-            </div>
-            <div class="method-card"id="method-momo"onclick="selectMethod('momo')">
-                <div class="method-icon momo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
-                <div class="method-info">
-                    <div class="method-name">Ví MoMo</div>
-                    <div class="method-desc">Thanh toán qua ví điện tử MoMo</div>
-                </div>
-                <div class="method-check"></div>
-            </div>
-            <div class="method-card"id="method-zalopay"onclick="selectMethod('zalopay')">
-                <div class="method-icon zalopay"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
-                <div class="method-info">
-                    <div class="method-name">ZaloPay</div>
-                    <div class="method-desc">Thanh toán qua ví ZaloPay</div>
-                </div>
-                <div class="method-check"></div>
-            </div>
-            <div class="method-card"id="method-vnpay"onclick="selectMethod('vnpay')">
-                <div class="method-icon vnpay"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
-                <div class="method-info">
-                    <div class="method-name">VNPay</div>
-                    <div class="method-desc">Thanh toán qua cổng VNPay</div>
-                </div>
-                <div class="method-check"></div>
+    <div class="phone-frame">
+        <div class="phone-screen">
+            <div class="header">
+                <button type="button" class="back-btn" onclick="goBack()" aria-label="Quay lại">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <div class="header-title">Phương thức thanh toán</div>
+                <div style="width:38px;"></div>
             </div>
 
-            <div class="section-label"style="margin-top:16px;">Tài khoản ngân hàng</div>
-            <div class="bank-section"id="bankList"></div>
-            <button class="add-bank-btn"onclick="openModal()">
-                <span>+</span>Liên kết tài khoản ngân hàng
-            </button>
+            <div class="content">
+                <div class="section-lbl">Hình thức nhận tiền mặc định</div>
+
+                <div class="pay-card" data-m="cash" onclick="selectMethod('cash')">
+                    <div class="pay-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>
+                    </div>
+                    <div class="pay-info">
+                        <div class="pay-title">Tiền mặt khi thu gom</div>
+                        <div class="pay-sub">Nhận tiền trực tiếp ngay sau khi cân</div>
+                    </div>
+                    <div class="radio-dot"></div>
+                </div>
+
+                <div class="pay-card" data-m="bank" onclick="selectMethod('bank')">
+                    <div class="pay-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                    </div>
+                    <div class="pay-info">
+                        <div class="pay-title">Chuyển khoản ngân hàng</div>
+                        <div class="pay-sub">Chuyển khoản 24/7 qua tài khoản liên kết</div>
+                    </div>
+                    <div class="radio-dot"></div>
+                </div>
+
+                <div class="pay-card" data-m="vepoints" onclick="selectMethod('vepoints')">
+                    <div class="pay-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/></svg>
+                    </div>
+                    <div class="pay-info">
+                        <div class="pay-title">Quy đổi thẳng VePoints (+10%)</div>
+                        <div class="pay-sub">Nhận thêm 10% điểm thưởng để đổi voucher</div>
+                    </div>
+                    <div class="radio-dot"></div>
+                </div>
+
+                <div class="section-lbl" style="margin-top:18px;">Tài khoản ngân hàng liên kết</div>
+                <div id="bankList"></div>
+                <button type="button" class="add-bank-btn" onclick="openModal()">+ Liên kết ngân hàng mới</button>
+            </div>
         </div>
     </div>
-</div>
 
-<script>
-    let selectedMethod = localStorage.getItem('paymentMethod') || 'cash';
-    let banks = JSON.parse(localStorage.getItem('linkedBanks') || '[]');
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-sheet">
+            <h3 style="font-size:17px;font-weight:700;margin-bottom:14px;">Liên kết ngân hàng</h3>
+            <input type="text" id="bankName" class="field-input" placeholder="Tên ngân hàng (VD: Vietcombank, MB Bank)">
+            <input type="text" id="bankAcc" class="field-input" placeholder="Số tài khoản">
+            <input type="text" id="bankOwner" class="field-input" placeholder="Tên chủ tài khoản (viết hoa không dấu)">
+            <div style="display:flex;gap:10px;margin-top:6px;">
+                <button type="button" onclick="closeModal()" style="flex:1;height:46px;border-radius:12px;border:1px solid #E2E8F0;background:#F1F5F9;font-weight:600;cursor:pointer;">Hủy</button>
+                <button type="button" onclick="saveBank()" style="flex:1.2;height:46px;border-radius:12px;border:none;background:#059669;color:#FFFFFF;font-weight:700;cursor:pointer;">Lưu liên kết</button>
+            </div>
+        </div>
+    </div>
 
-    function selectMethod(m) {
-        document.querySelectorAll('.method-card').forEach(c => {
-            c.classList.remove('selected');
-            c.querySelector('.method-check').textContent = '';
-        });
-        document.getElementById('method-'+ m).classList.add('selected');
-        document.getElementById('method-'+ m).querySelector('.method-check').textContent = '';
-        selectedMethod = m;
-        localStorage.setItem('paymentMethod', m);
-        showToast('Đã chọn phương thức thanh toán');
-    }
+    <script>
+        let selectedMethod = localStorage.getItem('paymentMethod') || 'cash';
+        let banks = JSON.parse(localStorage.getItem('linkedBanks') || '[]');
 
-    function renderBanks() {
-        const el = document.getElementById('bankList');
-        if (banks.length === 0) {
-            el.innerHTML = '<div style="padding:12px 0;color:#999;font-size:14px;text-align:center;">Chưa liên kết ngân hàng nào</div>';
-            return;
+        function selectMethod(m) {
+            selectedMethod = m;
+            localStorage.setItem('paymentMethod', m);
+            document.querySelectorAll('.pay-card').forEach(c => {
+                c.classList.toggle('selected', c.getAttribute('data-m') === m);
+            });
+            if (window.VegoData) window.VegoData.showToast('Đã chọn phương thức thanh toán', 'success');
         }
-        el.innerHTML = banks.map((b, i) => `
-            <div class="bank-row">
-                <div class="bank-left">
-                    <div class="bank-logo"></div>
-                    <div>
-                        <div class="bank-name">${b.name}</div>
-                        <div class="bank-number">**** ${b.number.slice(-4)} • ${b.owner}</div>
+
+        function renderBanks() {
+            const list = document.getElementById('bankList');
+            if (banks.length === 0) {
+                list.innerHTML = '<div style="font-size:13px;color:#64748B;padding:10px 2px 12px;">Chưa có tài khoản ngân hàng nào được liên kết.</div>';
+                return;
+            }
+            list.innerHTML = banks.map((b, i) => `
+                <div class="bank-card">
+                    <div class="pay-icon" style="width:38px;height:38px;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
                     </div>
+                    <div style="flex:1;min-width:0;">
+                        <div style="font-size:14px;font-weight:700;color:#0F172A;">${b.name}</div>
+                        <div style="font-size:12.5px;color:#64748B;">${b.acc} • ${b.owner}</div>
+                    </div>
+                    <button type="button" onclick="removeBank(${i})" style="padding:5px 10px;border-radius:8px;border:1px solid #FECACA;background:#FEF2F2;color:#DC2626;font-size:12px;font-weight:600;cursor:pointer;">Xóa</button>
                 </div>
-                <button class="bank-remove"onclick="removeBank(${i})"></button>
-            </div>`).join('');
-    }
+            `).join('');
+        }
 
-    function openModal() { document.getElementById('modalOverlay').classList.add('show'); }
-    function closeModal() { document.getElementById('modalOverlay').classList.remove('show'); }
+        function openModal() { document.getElementById('modalOverlay').classList.add('show'); }
+        function closeModal() { document.getElementById('modalOverlay').classList.remove('show'); }
 
-    function saveBank() {
-        const name = document.getElementById('bankName').value.trim();
-        const number = document.getElementById('bankNumber').value.trim();
-        const owner = document.getElementById('bankOwner').value.trim();
-        if (!name || !number || !owner) { showToast('Vui lòng nhập đầy đủ thông tin'); return; }
-        banks.push({ name, number, owner });
-        localStorage.setItem('linkedBanks', JSON.stringify(banks));
-        closeModal();
-        renderBanks();
-        showToast('Đã liên kết tài khoản ngân hàng');
-        ['bankName','bankNumber','bankOwner'].forEach(id =>document.getElementById(id).value = '');
-    }
+        function saveBank() {
+            const name = document.getElementById('bankName').value.trim();
+            const acc = document.getElementById('bankAcc').value.trim();
+            const owner = document.getElementById('bankOwner').value.trim();
+            if (!name || !acc) {
+                if (window.VegoData) window.VegoData.showToast('Vui lòng nhập tên ngân hàng và số tài khoản', 'error');
+                return;
+            }
+            banks.push({ name, acc, owner: owner || 'CHỦ TÀI KHOẢN' });
+            localStorage.setItem('linkedBanks', JSON.stringify(banks));
+            document.getElementById('bankName').value = '';
+            document.getElementById('bankAcc').value = '';
+            document.getElementById('bankOwner').value = '';
+            closeModal();
+            renderBanks();
+            if (window.VegoData) window.VegoData.showToast('Đã liên kết ngân hàng!', 'success');
+        }
 
-    function removeBank(i) {
-        if (confirm('Hủy liên kết tài khoản này?')) {
+        function removeBank(i) {
             banks.splice(i, 1);
             localStorage.setItem('linkedBanks', JSON.stringify(banks));
             renderBanks();
-            showToast('Đã hủy liên kết');
+            if (window.VegoData) window.VegoData.showToast('Đã xóa tài khoản ngân hàng');
         }
-    }
 
-    function goBack() {
-        document.body.style.transition = 'opacity 0.3s ease';
-        document.body.style.opacity = '0';
-        setTimeout(() => { window.location.href = 'account.html'; }, 300);
-    }
-
-    function showToast(msg) {
-        const t = document.getElementById('toast');
-        t.textContent = msg;
-        t.classList.add('show');
-        setTimeout(() =>t.classList.remove('show'), 2500);
-    }
-
-    window.addEventListener('load', () => {
-        // Init không show toast
-        const m = selectedMethod;
-        document.querySelectorAll('.method-card').forEach(c => {
-            c.classList.remove('selected');
-            c.querySelector('.method-check').textContent = '';
-        });
-        const el = document.getElementById('method-'+ m);
-        if (el) {
-            el.classList.add('selected');
-            el.querySelector('.method-check').textContent = '';
+        function goBack() {
+            if (document.referrer && window.history.length > 1) window.history.back();
+            else window.location.href = 'account.html';
         }
-        renderBanks();
-    });
-</script>
 
-    <!-- Script to dynamically adapt layout (Direct View vs Iframe View vs Mobile View) -->
-    <script>
-    (function() {
-        function adaptLayout() {
-            const isIframe = window.self !== window.top;
-            const isMobile = window.innerWidth <= 768;
-            
-            // Clear any previously set view classes
-            document.body.classList.remove('direct-view-desktop', 'iframe-view', 'mobile-view');
-            
-            if (isIframe) {
-                document.body.classList.add('iframe-view');
-            } else if (isMobile) {
-                document.body.classList.add('mobile-view');
-            } else {
-                document.body.classList.add('direct-view-desktop');
-            }
-        }
-        
-        // Run on load and resize
-        window.addEventListener('DOMContentLoaded', adaptLayout);
-        window.addEventListener('resize', adaptLayout);
-        adaptLayout(); // run immediately
-    })();
+        window.onload = function () {
+            document.querySelectorAll('.pay-card').forEach(c => {
+                c.classList.toggle('selected', c.getAttribute('data-m') === selectedMethod);
+            });
+            renderBanks();
+        };
     </script>
 </body>
 </html>

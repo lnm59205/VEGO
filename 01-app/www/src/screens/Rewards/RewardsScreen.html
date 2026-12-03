@@ -78,67 +78,93 @@
 
         /* Points Card */
         .points-card {
-            margin: 16px 20px;
-            background: linear-gradient(135deg, #75FF93 0%, #5EE87A 100%);
-            border-radius: 16px;
-            padding: 20px;
+            margin: 14px 16px;
+            background: radial-gradient(circle at 88% 18%, rgba(167, 243, 208, 0.25) 0%, transparent 50%),
+                        linear-gradient(135deg, #064E3B 0%, #059669 58%, #0D9488 100%);
+            border-radius: 18px;
+            padding: 18px 18px 16px;
             position: relative;
             overflow: hidden;
+            color: #FFFFFF;
+            box-shadow: 0 10px 24px rgba(5, 150, 105, 0.26);
         }
 
-        .points-card::before {
-            content: '';
-            position: absolute;
-            right: 20px;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 80px;
-            opacity: 0.3;
+        .points-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .tier-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 9999px;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #ECFDF5;
+        }
+
+        .my-vouchers-pill {
+            padding: 5px 11px;
+            background: #FFFFFF;
+            color: #059669;
+            border: none;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
         }
 
         .points-label {
-            font-size: 13px;
-            color: #2E7D32;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 8px;
+            font-size: 12px;
+            color: rgba(236, 253, 245, 0.85);
+            letter-spacing: 0.3px;
+            margin-bottom: 4px;
         }
 
         .points-value {
             font-size: 32px;
-            font-weight: 700;
-            color: #1B5E20;
+            font-weight: 800;
+            color: #FFFFFF;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.02em;
         }
 
         .points-unit {
-            font-size: 18px;
+            font-size: 15px;
             font-weight: 600;
-            color: #2E7D32;
-            margin-left: 4px;
+            color: #A7F3D0;
+            margin-left: 6px;
         }
 
         /* Tabs */
         .tabs {
             display: flex;
             background: white;
-            padding: 0 20px;
-            gap: 24px;
-            border-bottom: 1px solid #F0F0F0;
+            padding: 0 16px;
+            gap: 18px;
+            border-bottom: 1px solid #E2E8F0;
         }
 
         .tab {
             padding: 12px 0;
-            font-size: 15px;
-            color: #999;
+            font-size: 14px;
+            font-weight: 600;
+            color: #64748B;
+            white-space: nowrap;
             cursor: pointer;
-            border-bottom: 2px solid transparent;
-            transition: all 0.2s ease;
+            border-bottom: 2.5px solid transparent;
+            transition: color 0.15s ease, border-color 0.15s ease;
         }
 
         .tab.active {
-            color: #333;
-            font-weight: 600;
-            border-bottom-color: #75FF93;
+            color: #059669;
+            border-bottom-color: #059669;
         }
 
         /* Content */
@@ -222,18 +248,20 @@
         .reward-btn {
             width: 100%;
             height: 36px;
-            background: #FF6B35;
+            background: #059669;
             border: none;
-            border-radius: 18px;
+            border-radius: 10px;
             color: white;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: background-color 0.15s ease, transform 0.12s ease;
         }
 
-        .reward-btn:hover {
-            background: #E55A2B;
+        .reward-btn.insufficient {
+            background: #F1F5F9;
+            color: #64748B;
+            border: 1px solid #E2E8F0;
         }
 
         /* Bottom Navigation */
@@ -533,6 +561,8 @@
   }
 </style>
 <script src="../../../vego-sync.js"></script>
+<script src="../../../vego-data.js"></script>
+<script src="../../../vego-nav.js"></script>
 <link rel="stylesheet" href="../../../vego-ui.css">
 </head>
 <body>
@@ -555,19 +585,24 @@
 
             <!-- Points Card -->
             <div class="points-card">
-                <div class="points-label">Số điểm tích lũy hiện tại</div>
+                <div class="points-top-row">
+                    <button type="button" class="tier-badge" id="tierBadge" onclick="openTiersModal()" style="cursor:pointer;">Thành viên Xanh ›</button>
+                    <button type="button" class="my-vouchers-pill" id="myVouchersBtn" onclick="switchToTab('mine')">Quà của tôi (0)</button>
+                </div>
+                <div class="points-label">Số dư điểm thưởng</div>
                 <div>
-                    <span class="points-value"id="pointsValue">2,000</span>
+                    <span class="points-value" id="pointsValue">2,000</span>
                     <span class="points-unit">VePoints</span>
                 </div>
             </div>
 
             <!-- Tabs -->
-            <div class="tabs">
-                <div class="tab active"data-tab="all">Tất cả</div>
-                <div class="tab"data-tab="voucher">Mua sắm</div>
-                <div class="tab"data-tab="food">Ăn uống</div>
-                <div class="tab"data-tab="gift">Quà tặng</div>
+            <div class="tabs" style="overflow-x:auto;scrollbar-width:none;">
+                <div class="tab active" data-tab="all">Tất cả</div>
+                <div class="tab" data-tab="voucher">Mua sắm</div>
+                <div class="tab" data-tab="food">Ăn uống</div>
+                <div class="tab" data-tab="gift">Quà tặng</div>
+                <div class="tab" data-tab="mine">Quà của tôi</div>
             </div>
 
             <!-- Content -->
@@ -634,172 +669,270 @@
     <script>
         // Rewards data
         const rewards = [
-            // Quà tặng (Gift)
             {
                 id: 1,
-                name: 'Túi vải Canvas VeGo Eco',
-                points: 1200,
+                name: 'Túi vải Canvas VeGo',
+                points: 250,
                 category: 'gift',
-                description: 'Túi vải thân thiện môi trường',
+                description: 'Cotton tái chế bền đẹp, đựng đồ đi chợ',
                 image: '../../../assets/images/rewards/reward-1.jpg'
             },
             {
                 id: 2,
-                name: 'Bình giữ nhiệt Tre Cao Cấp',
-                points: 2500,
+                name: 'Bình giữ nhiệt Tre',
+                points: 550,
                 category: 'gift',
-                description: 'Giữ nhiệt tốt 24h, thân thiện',
+                description: 'Vỏ tre tự nhiên, giữ nhiệt 12 giờ',
                 image: '../../../assets/images/rewards/reward-2.jpg'
             },
             {
                 id: 3,
-                name: 'Bộ ống hút Inox VeGo',
-                points: 450,
+                name: 'Bộ ống hút Inox 304',
+                points: 180,
                 category: 'gift',
-                description: 'Bộ ống hút có túi đựng',
+                description: 'Kèm cọ rửa và túi vải mang theo',
                 image: '../../../assets/images/rewards/reward-3.jpg'
             },
             {
                 id: 4,
-                name: 'Sổ tay Giấy Tái Chế',
-                points: 350,
+                name: 'Sổ tay giấy Kraft',
+                points: 160,
                 category: 'gift',
-                description: 'Giấy tái chế thân thiện',
+                description: '120 trang giấy tái chế thân thiện',
                 image: '../../../assets/images/rewards/reward-4.jpg'
             },
             {
                 id: 5,
-                name: 'Bộ Hộp Thủy Tinh Mason',
-                points: 800,
+                name: 'Bộ 4 bàn chải Tre',
+                points: 150,
                 category: 'gift',
-                description: 'Đựng thực phẩm an toàn',
+                description: 'Phân hủy sinh học tự nhiên, mềm mại',
                 image: '../../../assets/images/rewards/reward-5.jpg'
             },
             {
                 id: 6,
-                name: 'Bộ Muỗng Gỗ Dừa Eco',
-                points: 600,
+                name: 'Hộp cơm thủy tinh',
+                points: 500,
                 category: 'gift',
-                description: 'Thủ công từ gỗ dừa tự nhiên',
+                description: 'Chịu nhiệt tốt, nắp kín chống tràn',
                 image: '../../../assets/images/rewards/reward-6.jpg'
             },
-            
-            // Ăn uống (Food)
             {
                 id: 7,
-                name: 'Voucher Highlands Coffee 30K',
-                points: 500,
+                name: 'Highlands Coffee 30K',
+                points: 300,
                 category: 'food',
-                description: 'Giảm 30K cho hóa đơn từ 50K',
+                description: 'Áp dụng trà & cà phê toàn hệ thống',
                 image: '../../../assets/images/rewards/reward-7.jpg'
             },
             {
                 id: 8,
-                name: 'Voucher GrabFood 20K',
+                name: 'Phúc Long Tea 35K',
                 points: 350,
                 category: 'food',
-                description: 'Thưởng thức mọi món ăn',
+                description: 'Giảm trực tiếp hóa đơn từ 50.000đ',
                 image: '../../../assets/images/rewards/reward-8.jpg'
             },
             {
                 id: 9,
-                name: 'Voucher Phúc Long 30K',
-                points: 500,
+                name: 'Trà sữa Gong Cha',
+                points: 280,
                 category: 'food',
-                description: 'Trà sữa và đồ uống',
+                description: 'Miễn phí 1 topping hoặc giảm 25K',
                 image: '../../../assets/images/rewards/reward-9.jpg'
             },
             {
                 id: 10,
-                name: 'Giảm 50% Pizza Company',
-                points: 1000,
+                name: 'GrabFood 30.000đ',
+                points: 320,
                 category: 'food',
-                description: 'Giảm 50% cho hóa đơn từ 200K',
+                description: 'Ưu đãi đặt đồ ăn giao tận nơi',
                 image: '../../../assets/images/rewards/reward-10.jpg'
             },
             {
                 id: 11,
-                name: 'Voucher Gong Cha - Miễn phí Topping',
-                points: 250,
+                name: 'The Pizza Company 50K',
+                points: 500,
                 category: 'food',
-                description: 'Miễn phí 1 topping bất kỳ',
+                description: 'Áp dụng cho mọi size pizza tại quán',
                 image: '../../../assets/images/rewards/reward-11.jpg'
             },
             {
                 id: 12,
-                name: 'Voucher KFC - Combo 1 người',
-                points: 750,
+                name: 'KFC Combo Gà Rán',
+                points: 650,
                 category: 'food',
-                description: 'Combo gà giòn + khoai tây',
+                description: '1 phần gà giòn cay kèm nước ngọt',
                 image: '../../../assets/images/rewards/reward-12.jpg'
             },
-            
-            // Mua sắm (Voucher)
             {
                 id: 13,
-                name: 'Voucher Co.op Mart 50.000đ',
-                points: 800,
+                name: 'Co.opmart 50.000đ',
+                points: 500,
                 category: 'voucher',
-                description: 'Áp dụng cho hóa đơn từ 100K',
+                description: 'Mua sắm nhu yếu phẩm tại Co.opmart',
                 image: '../../../assets/images/rewards/reward-13.jpg'
             },
             {
                 id: 14,
-                name: 'Voucher WinMart 30.000đ',
-                points: 500,
+                name: 'WinMart 30.000đ',
+                points: 300,
                 category: 'voucher',
-                description: 'Mua sắm thực phẩm tươi sống',
+                description: 'Áp dụng rau củ, thực phẩm tươi sống',
                 image: '../../../assets/images/rewards/reward-14.jpg'
             },
             {
                 id: 15,
-                name: 'Voucher Shopee 20.000đ',
-                points: 350,
+                name: 'Shopee 25.000đ',
+                points: 250,
                 category: 'voucher',
-                description: 'Mua sắm online tiện lợi',
+                description: 'Mã giảm giá đơn hàng từ 99.000đ',
                 image: '../../../assets/images/rewards/reward-15.jpg'
             },
             {
                 id: 16,
-                name: 'Voucher TGĐD 100.000đ',
-                points: 1500,
+                name: 'Nhà sách Fahasa 50K',
+                points: 480,
                 category: 'voucher',
-                description: 'Điện thoại, laptop, phụ kiện',
+                description: 'Áp dụng sách & văn phòng phẩm',
                 image: '../../../assets/images/rewards/reward-16.jpg'
             },
             {
                 id: 17,
-                name: 'Voucher Fahasa 50.000đ',
-                points: 750,
+                name: 'Bách Hóa Xanh 30K',
+                points: 300,
                 category: 'voucher',
-                description: 'Sách, văn phòng phẩm',
+                description: 'Ưu đãi đi chợ hàng ngày tiện lợi',
                 image: '../../../assets/images/rewards/reward-17.jpg'
             },
             {
                 id: 18,
-                name: 'Voucher Uniqlo 200.000đ',
-                points: 3000,
+                name: 'Uniqlo 150.000đ',
+                points: 1500,
                 category: 'voucher',
-                description: 'Thời trang chất lượng Nhật',
+                description: 'Giảm hóa đơn từ 799K dòng sản phẩm xanh',
                 image: '../../../assets/images/rewards/reward-18.jpg'
             }
         ];
 
         let currentTab = 'all';
-        // Mỗi lần load lại trang (F5/mở mới) reset về 2000, trong phiên thì giữ nguyên
-        if (!sessionStorage.getItem('pointsInitialized')) {
-            sessionStorage.setItem('userPoints', '2000');
-            sessionStorage.setItem('pointsInitialized', '1');
-        }
-        let userPoints = parseInt(sessionStorage.getItem('userPoints') || '2000');
+        let userPoints = window.VegoData ? window.VegoData.getPoints() : parseInt(localStorage.getItem('userPoints') || '100', 10);
         let selectedReward = null;
 
         // Update points display
         function updatePointsDisplay() {
             document.querySelector('.points-value').textContent = userPoints.toLocaleString('vi-VN');
-            sessionStorage.setItem('userPoints', userPoints);
-            // Đồng bộ sang account.html
-            localStorage.setItem('userPoints', userPoints);
+            const tierEl = document.getElementById('tierBadge');
+            if (tierEl) {
+                const tierName = userPoints >= 1500 ? 'Đại sứ Xanh' : (userPoints >= 500 ? 'Thành viên Xanh' : 'Hạt mầm Mới');
+                tierEl.textContent = tierName + ' ›';
+            }
+            const mvBtn = document.getElementById('myVouchersBtn');
+            if (mvBtn && window.VegoData) {
+                mvBtn.textContent = `Quà của tôi (${window.VegoData.getVouchers().length})`;
+            }
+            if (window.VegoData) {
+                window.VegoData.setPoints(userPoints);
+            } else {
+                localStorage.setItem('userPoints', userPoints);
+            }
+        }
+
+        function openTiersModal() {
+            let m = document.getElementById('tiersModal');
+            if (!m) {
+                m = document.createElement('div');
+                m.id = 'tiersModal';
+                m.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,0.55);z-index:9999;display:flex;align-items:flex-end;justify-content:center;';
+                m.addEventListener('click', function (e) { if (e.target === m) m.style.display = 'none'; });
+                document.body.appendChild(m);
+            }
+            const tiers = [
+                {
+                    name: 'Hạt mầm Mới',
+                    range: '0 – 499 VePoints',
+                    active: userPoints < 500,
+                    perks: ['Tặng 100 VePoints chào mừng khi đăng ký', 'Tích 1 VePoint cho mỗi 1.000đ phế liệu đã bán']
+                },
+                {
+                    name: 'Thành viên Xanh',
+                    range: '500 – 1.499 VePoints',
+                    active: userPoints >= 500 && userPoints < 1500,
+                    perks: ['Thưởng thêm +10% VePoints cho mỗi đơn hoàn thành', 'Ưu tiên ghép xe thu gom tận nhà trong 30 phút']
+                },
+                {
+                    name: 'Đại sứ Xanh',
+                    range: 'Từ 1.500 VePoints trở lên',
+                    active: userPoints >= 1500,
+                    perks: ['Thưởng thêm +20% VePoints cho mọi đơn hàng', 'Giảm 15% điểm khi đổi quà & miễn phí thu gom tận nhà']
+                }
+            ];
+            const nextNeed = userPoints < 500 ? `Cần thêm ${(500 - userPoints).toLocaleString('vi-VN')} VePoints để lên Thành viên Xanh`
+                           : (userPoints < 1500 ? `Cần thêm ${(1500 - userPoints).toLocaleString('vi-VN')} VePoints để lên Đại sứ Xanh`
+                           : 'Bạn đang ở hạng cao nhất của VeGo!');
+
+            m.innerHTML = `
+                <div style="background:#FFFFFF;border-radius:22px 22px 0 0;padding:20px 18px 24px;width:100%;max-width:450px;max-height:85vh;overflow-y:auto;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                        <h3 style="font-size:18px;font-weight:700;color:#0F172A;">Hạng thành viên VeGo</h3>
+                        <button type="button" onclick="document.getElementById('tiersModal').style.display='none'" style="width:32px;height:32px;border-radius:10px;border:1px solid #E2E8F0;background:#F8FAFC;font-weight:700;cursor:pointer;">×</button>
+                    </div>
+                    <p style="font-size:12.5px;color:#059669;font-weight:600;margin-bottom:14px;">${nextNeed}</p>
+                    ${tiers.map(t => `
+                        <div style="border:1.5px solid ${t.active ? '#059669' : '#E2E8F0'};background:${t.active ? '#ECFDF5' : '#FFFFFF'};border-radius:14px;padding:12px 14px;margin-bottom:10px;">
+                            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                                <span style="font-size:15px;font-weight:700;color:#0F172A;">${t.name}</span>
+                                <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:9999px;background:${t.active ? '#059669' : '#F1F5F9'};color:${t.active ? '#FFFFFF' : '#64748B'};">${t.active ? 'Hạng hiện tại' : t.range}</span>
+                            </div>
+                            <div style="font-size:12px;color:#64748B;margin-bottom:6px;">Mốc điểm: ${t.range}</div>
+                            <ul style="padding-left:16px;font-size:12.5px;color:#334155;line-height:1.55;">
+                                ${t.perks.map(p => `<li>${p}</li>`).join('')}
+                            </ul>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            m.style.display = 'flex';
+        }
+
+        function switchToTab(tabName) {
+            document.querySelectorAll('.tab').forEach(t => {
+                t.classList.toggle('active', t.getAttribute('data-tab') === tabName);
+            });
+            currentTab = tabName;
+            loadRewards();
+        }
+
+        function copyVoucherCode(code) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(code).catch(() => {});
+            }
+            showToast(`Đã sao chép mã: ${code}`, 'success');
+        }
+
+        function showQrModal(code, name) {
+            let qrModal = document.getElementById('qrModal');
+            if (!qrModal) {
+                qrModal = document.createElement('div');
+                qrModal.id = 'qrModal';
+                qrModal.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,0.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;';
+                document.body.appendChild(qrModal);
+            }
+            qrModal.innerHTML = `
+                <div style="background:#FFFFFF;border-radius:20px;padding:24px;width:100%;max-width:320px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,0.25);">
+                    <div style="font-size:16px;font-weight:700;color:#0F172A;margin-bottom:4px;">${name}</div>
+                    <div style="font-size:12.5px;color:#64748B;margin-bottom:16px;">Đưa mã này cho nhân viên đối tác để áp dụng</div>
+                    <div style="width:160px;height:160px;margin:0 auto 14px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:16px;display:flex;align-items:center;justify-content:center;padding:12px;">
+                        <svg width="128" height="128" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.6"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/><line x1="21" y1="14" x2="21" y2="21"/><line x1="14" y1="21" x2="21" y2="21"/></svg>
+                    </div>
+                    <div style="padding:10px;background:#ECFDF5;border:1px dashed #059669;border-radius:10px;font-size:15px;font-weight:800;color:#059669;letter-spacing:1px;margin-bottom:16px;">${code}</div>
+                    <div style="display:flex;gap:8px;">
+                        <button type="button" onclick="copyVoucherCode('${code}')" style="flex:1;height:42px;border-radius:12px;border:none;background:#059669;color:#FFF;font-weight:600;cursor:pointer;">Sao chép mã</button>
+                        <button type="button" onclick="document.getElementById('qrModal').style.display='none'" style="flex:0.7;height:42px;border-radius:12px;border:1px solid #E2E8F0;background:#F1F5F9;color:#0F172A;font-weight:600;cursor:pointer;">Đóng</button>
+                    </div>
+                </div>
+            `;
+            qrModal.style.display = 'flex';
         }
 
         // Initialize points on load
@@ -841,8 +974,9 @@
             if (userPoints >= selectedReward.points) {
                 userPoints -= selectedReward.points;
                 updatePointsDisplay();
+                const entry = window.VegoData ? window.VegoData.addRedeemedVoucher(selectedReward) : null;
                 closeModal();
-                showToast(`Đổi quà thành công! Còn ${userPoints.toLocaleString('vi-VN')} VePoints`, 'success');
+                showToast(entry ? `Đổi thành công! Mã: ${entry.code}` : `Đổi quà thành công! Còn ${userPoints.toLocaleString('vi-VN')} VePoints`, 'success');
             } else {
                 closeModal();
                 showToast(`Cần thêm ${(selectedReward.points - userPoints).toLocaleString('vi-VN')} VePoints!`, 'error');
@@ -852,27 +986,49 @@
         // Load rewards
         function loadRewards() {
             const grid = document.getElementById('rewardsGrid');
+            if (currentTab === 'mine') {
+                const mine = window.VegoData ? window.VegoData.getVouchers() : [];
+                if (mine.length === 0) {
+                    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px 16px;color:#64748B;font-size:14px;">Bạn chưa đổi quà nào. Hãy tích cực thu gom phế liệu để tích VePoints nhé!</div>';
+                    return;
+                }
+                grid.innerHTML = mine.map(v => `
+                    <div class="reward-card" style="cursor:default;">
+                        <img src="${v.image}" alt="${v.name}" class="reward-image" loading="lazy">
+                        <div class="reward-info">
+                            <div class="reward-name">${v.name}</div>
+                            <div class="reward-description">HSD: ${v.expiresAt}</div>
+                            <div style="margin:6px 0 8px;padding:6px 8px;background:#ECFDF5;border:1px dashed #059669;border-radius:8px;font-size:11.5px;font-weight:700;color:#059669;text-align:center;">${v.code}</div>
+                            <div style="display:flex;gap:6px;">
+                                <button type="button" onclick="copyVoucherCode('${v.code}')" style="flex:1;height:32px;border-radius:8px;border:1px solid #E2E8F0;background:#F1F5F9;color:#0F172A;font-size:11.5px;font-weight:600;cursor:pointer;">Sao chép</button>
+                                <button type="button" onclick="showQrModal('${v.code}', '${v.name.replace(/'/g, "\\'")}')" style="flex:1;height:32px;border-radius:8px;border:none;background:#059669;color:#FFF;font-size:11.5px;font-weight:600;cursor:pointer;">Mã QR</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                return;
+            }
             const filteredRewards = currentTab === 'all' 
                 ? rewards 
                 : rewards.filter(r =>r.category === currentTab);
 
-            grid.innerHTML = filteredRewards.map(reward => `
-                <div class="reward-card"onclick="viewVoucherDetail(${reward.id})">
-                    <img src="${reward.image}"alt="${reward.name}"class="reward-image"loading="lazy" 
-                         onerror="this.style.background='linear-gradient(135deg, #667eea 0%, #764ba2 100%)'">
+            grid.innerHTML = filteredRewards.map(reward => {
+                const canAfford = userPoints >= reward.points;
+                return `
+                <div class="reward-card" onclick="viewVoucherDetail(${reward.id})">
+                    <img src="${reward.image}" alt="${reward.name}" class="reward-image" loading="lazy"
+                         onerror="this.style.background='#E2E8F0'">
                     <div class="reward-info">
                         <div class="reward-name">${reward.name}</div>
                         <div class="reward-description">${reward.description || ''}</div>
-                        <div class="reward-points">
-                            <svg width="16"height="16"viewBox="0 0 24 24"fill="currentColor">
-                                <circle cx="12"cy="12"r="10"/>
-                            </svg>
-                            ${reward.points} VePoints
+                        <div class="reward-points" style="color:#059669;">
+                            ${reward.points.toLocaleString('vi-VN')} VePoints
                         </div>
-                        <button class="reward-btn"onclick="event.stopPropagation(); redeemReward(${reward.id})">Đổi ngay</button>
+                        <button type="button" class="reward-btn ${canAfford ? '' : 'insufficient'}" onclick="event.stopPropagation(); redeemReward(${reward.id})">${canAfford ? 'Đổi ngay' : 'Thiếu điểm'}</button>
                     </div>
                 </div>
-            `).join('');
+            `;
+            }).join('');
         }
 
         // View voucher detail
@@ -967,5 +1123,6 @@
         adaptLayout(); // run immediately
     })();
     </script>
+<script>if(window.renderVegoBottomNav)window.renderVegoBottomNav('rewards');</script>
 </body>
 </html>

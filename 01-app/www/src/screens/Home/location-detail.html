@@ -2,1154 +2,455 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"content="width=device-width, initial-scale=1.0">
-    <title>VeGo - Chi tiết địa điểm</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>VeGo - Chi tiết điểm thu gom</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+            background: #F8FAFC;
             min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
+            color: #0F172A;
         }
-
-        .phone-frame {
-            width: 375px;
-            height: 812px;
-            background: #000;
-            border-radius: 40px;
-            padding: 8px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-            position: relative;
-            transform: scale(0.8);
-            transform-origin: center center;
-            flex-shrink: 0;
-            margin: -81px 0;
-        }
-
+        .phone-frame { width: 100%; height: 100vh; position: relative; }
         .phone-screen {
             width: 100%;
             height: 100%;
-            background: #F5F5F5;
-            border-radius: 32px;
-            overflow-y: auto;
-            position: relative;
-            scrollbar-width: none; /* Firefox */
-            -ms-overflow-style: none; /* IE and Edge */
-        }
-
-        .phone-screen::-webkit-scrollbar {
-            display: none; /* Chrome, Safari, Opera */
-        }
-
-        /* Header */
-        .header {
-            position: sticky;
-            top: 0;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 50px 20px 15px;
+            background: #F8FAFC;
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            z-index: 10;
-            border-bottom: 1px solid #E0E0E0;
-        }
-
-        .back-btn {
-            width: 36px;
-            height: 36px;
-            background: white;
-            border: none;
-            border-radius: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
-
-        .header-title {
-            font-size: 16px;
-            font-weight: 600;
-            color: #333;
-        }
-
-        .favorite-btn {
-            width: 36px;
-            height: 36px;
-            background: white;
-            border: none;
-            border-radius: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
-
-        /* Image Gallery */
-        .image-gallery {
-            width: 100%;
-            height: 200px;
-            background: linear-gradient(135deg, #75FF93 0%, #5EE87A 100%);
-            position: relative;
+            flex-direction: column;
             overflow: hidden;
+            position: relative;
+        }
+        .scroll-body {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 96px;
+            scrollbar-width: none;
+        }
+        .scroll-body::-webkit-scrollbar { display: none; }
+        .hero-box {
+            position: relative;
+            width: 100%;
+            height: 210px;
+            background: #0F172A;
+        }
+        .hero-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            opacity: 0.92;
+        }
+        .hero-scrim {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(15,23,42,0.45) 0%, transparent 45%, rgba(15,23,42,0.5) 100%);
+            pointer-events: none;
+        }
+        .hero-top {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            right: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 5;
+        }
+        .circle-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.25);
+            background: rgba(255, 255, 255, 0.92);
+            color: #0F172A;
             display: flex;
             align-items: center;
             justify-content: center;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
         }
-
-        .gallery-placeholder {
-            font-size: 48px;
-        }
-
-        .status-badges {
+        .hero-badges {
             position: absolute;
-            top: 10px;
-            left: 10px;
+            bottom: 30px;
+            left: 16px;
             display: flex;
             gap: 8px;
+            z-index: 5;
         }
-
-        .badge {
-            padding: 4px 12px;
-            background: rgba(255, 255, 255, 0.9);
-            color: #333;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: 600;
-        }
-
-        .badge.open {
-            background: #75FF93;
-        }
-
-        /* Content */
-        .content {
-            padding: 20px;
-        }
-
-        .location-header {
-            margin-bottom: 20px;
-        }
-
-        .location-name {
-            font-size: 20px;
+        .badge-open {
+            background: #059669;
+            color: #FFFFFF;
+            font-size: 11.5px;
             font-weight: 700;
-            color: #333;
-            margin-bottom: 8px;
+            padding: 4px 10px;
+            border-radius: 9999px;
         }
-
-        .location-address {
+        .badge-dist {
+            background: rgba(15, 23, 42, 0.78);
+            color: #FFFFFF;
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 9999px;
+        }
+        .sheet-wrap {
+            position: relative;
+            margin-top: -18px;
+            background: #F8FAFC;
+            border-radius: 20px 20px 0 0;
+            padding: 16px;
+        }
+        .info-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+        .station-name {
+            font-size: 20px;
+            font-weight: 800;
+            color: #0F172A;
+            letter-spacing: -0.02em;
+            margin-bottom: 6px;
+        }
+        .station-addr {
             display: flex;
             align-items: flex-start;
             gap: 6px;
-            color: #666;
-            font-size: 14px;
-            margin-bottom: 12px;
+            font-size: 13px;
+            color: #64748B;
+            line-height: 1.45;
+            margin-bottom: 10px;
         }
-
-        .rating-section {
+        .rating-row {
             display: flex;
             align-items: center;
-            gap: 12px;
-            margin-bottom: 12px;
-            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 13px;
+            margin-bottom: 14px;
         }
-
-        .rating-score {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            font-size: 16px;
-            font-weight: 600;
-        }
-
-        .stars {
-            color: #FFD700;
-        }
-
-        .rating-count {
-            color: #666;
-            font-size: 14px;
-        }
-
-        .open-status {
-            color: #75FF93;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        .description {
-            color: #666;
-            font-size: 14px;
-            line-height: 1.6;
-            margin-bottom: 20px;
-        }
-
-        /* Price Section */
-        .section-title {
-            font-size: 16px;
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .update-time {
-            font-size: 12px;
-            color: #999;
-            font-weight: 400;
-        }
-
-        .price-list {
-            background: white;
-            border-radius: 12px;
-            padding: 16px;
-            margin-bottom: 20px;
-        }
-
-        .price-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 12px 0;
-            border-bottom: 1px solid #F0F0F0;
-        }
-
-        .price-item:last-child {
-            border-bottom: none;
-        }
-
-        .price-info {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .price-icon {
-            width: 40px;
-            height: 40px;
-            background: #F5F5F5;
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-        }
-
-        .price-details {
-            flex: 1;
-        }
-
-        .price-name {
-            font-size: 15px;
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 2px;
-        }
-
-        .price-desc {
-            font-size: 12px;
-            color: #999;
-        }
-
-        .price-value {
-            font-size: 16px;
-            font-weight: 700;
-            color: #75FF93;
-        }
-
-        /* Estimate Section */
-        .estimate-section {
-            background: #E8F8ED;
-            border-radius: 12px;
-            padding: 16px;
-            margin-bottom: 20px;
-        }
-
-        .estimate-title {
-            font-size: 14px;
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 12px;
-        }
-
-        .estimate-subtitle {
-            font-size: 12px;
-            color: #666;
-            margin-bottom: 12px;
-        }
-
-        .material-buttons {
+        .rating-stars { color: #F59E0B; font-weight: 700; }
+        .rating-cnt { color: #94A3B8; }
+        .quick-actions {
             display: flex;
             gap: 8px;
-            margin-bottom: 16px;
-            flex-wrap: wrap;
+            padding-top: 12px;
+            border-top: 1px solid #F1F5F9;
         }
-
-        .material-btn {
-            padding: 8px 16px;
-            background: white;
-            border: 1px solid #E0E0E0;
-            border-radius: 20px;
-            font-size: 14px;
-            color: #666;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .material-btn.active {
-            background: #75FF93;
-            border-color: #75FF93;
-            color: #333;
-            font-weight: 600;
-        }
-
-        .weight-input-section {
-            margin-bottom: 16px;
-        }
-
-        .weight-label {
-            font-size: 12px;
-            color: #666;
-            margin-bottom: 8px;
-        }
-
-        .weight-input-wrapper {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .weight-slider {
+        .qa-btn {
             flex: 1;
-            -webkit-appearance: none;
-            appearance: none;
-            height: 4px;
-            background: #DDD;
-            border-radius: 2px;
-            outline: none;
-        }
-
-        .weight-slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 20px;
-            height: 20px;
-            background: #75FF93;
-            border-radius: 50%;
-            cursor: pointer;
-        }
-
-        .weight-slider::-moz-range-thumb {
-            width: 20px;
-            height: 20px;
-            background: #75FF93;
-            border-radius: 50%;
-            cursor: pointer;
-            border: none;
-        }
-
-        .weight-display {
-            font-size: 16px;
+            height: 38px;
+            border-radius: 10px;
+            border: 1px solid #E2E8F0;
+            background: #F8FAFC;
+            color: #0F172A;
+            font-size: 13px;
             font-weight: 600;
-            color: #333;
-            min-width: 50px;
-            cursor: pointer;
-            padding: 4px 8px;
-            border-radius: 4px;
-            transition: background 0.2s ease;
-            text-align: center;
-        }
-
-        .weight-display:hover {
-            background: #F0F0F0;
-        }
-
-        .weight-input-field {
-            font-size: 16px;
-            font-weight: 600;
-            color: #333;
-            min-width: 50px;
-            width: 70px;
-            border: 2px solid #75FF93;
-            border-radius: 4px;
-            padding: 4px 8px;
-            text-align: center;
-            outline: none;
-        }
-
-        /* Selected Materials */
-        .selected-materials {
-            margin-bottom: 16px;
-        }
-
-        .material-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 12px;
-            background: white;
-            border-radius: 8px;
-            margin-bottom: 8px;
-        }
-
-        .material-item-info {
-            flex: 1;
-        }
-
-        .material-item-name {
-            font-size: 14px;
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 2px;
-        }
-
-        .material-item-detail {
-            font-size: 12px;
-            color: #666;
-        }
-
-        .material-item-price {
-            font-size: 14px;
-            font-weight: 700;
-            color: #75FF93;
-            margin-right: 8px;
-        }
-
-        .remove-material-btn {
-            width: 24px;
-            height: 24px;
-            background: #FFE0E0;
-            border: none;
-            border-radius: 12px;
-            color: #E53935;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 16px;
-        }
-
-        .estimate-result {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 12px 16px;
-            background: white;
-            border-radius: 8px;
-        }
-
-        .estimate-label {
-            font-size: 14px;
-            color: #666;
-        }
-
-        .estimate-amount {
-            font-size: 24px;
-            font-weight: 700;
-            color: #333;
-        }
-
-        .continue-btn {
-            width: 100%;
-            height: 48px;
-            background: #FF6B35;
-            border: none;
-            border-radius: 24px;
-            color: white;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            margin-top: 12px;
-        }
-
-        /* Action Buttons */
-        .action-buttons {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin-top: 20px;
-        }
-
-        .action-buttons-row {
-            display: flex;
-            gap: 12px;
-        }
-
-        .action-btn {
-            height: 48px;
-            border: none;
-            border-radius: 24px;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 6px;
+            cursor: pointer;
         }
-
-        .contact-btn {
-            width: 100%;
-            background: white;
-            color: #FF6B35;
-            border: 2px solid #FF6B35;
+        .section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
         }
-
-        .directions-btn {
-            flex: 1;
-            background: #E8F8ED;
-            color: #2E7D32;
-            font-weight: 600;
+        .section-title { font-size: 15px; font-weight: 700; color: #0F172A; }
+        .section-sub { font-size: 12px; color: #059669; font-weight: 600; }
+        .mat-card {
+            background: #FFFFFF;
+            border: 1.5px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
         }
-
-        .directions-btn:hover {
-            background: #D0F0DD;
+        .mat-card.active {
+            border-color: #059669;
+            background: #F0FDF9;
         }
-
-        .call-btn {
-            flex: 1;
-            background: #FF6B35;
-            color: white;
+        .mat-img {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            object-fit: contain;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            padding: 4px;
+            flex-shrink: 0;
         }
-
-        /* Toast Notification */
-        .toast {
-            position: fixed;
-            top: 80px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(0, 0, 0, 0.8);
-            color: white;
-            padding: 12px 24px;
-            border-radius: 24px;
-            font-size: 14px;
-            z-index: 1000;
-            opacity: 0;
-            transition: opacity 0.3s ease;
+        .mat-info { flex: 1; min-width: 0; }
+        .mat-name { font-size: 14.5px; font-weight: 700; color: #0F172A; }
+        .mat-desc { font-size: 11.5px; color: #64748B; margin: 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .mat-price { font-size: 13px; font-weight: 700; color: #059669; }
+        .stepper {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
         }
-
-        .toast.show {
-            opacity: 1;
+        .step-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            border: 1px solid #E2E8F0;
+            background: #FFFFFF;
+            color: #0F172A;
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
         }
-
-        /* Error Message */
-        .error-message {
-            color: #E53935;
-            font-size: 13px;
-            margin-top: 8px;
+        .step-btn.plus { background: #059669; border-color: #059669; color: #FFFFFF; }
+        .step-val {
+            min-width: 42px;
             text-align: center;
-            font-weight: 600;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            height: 0;
-            overflow: hidden;
+            font-size: 13px;
+            font-weight: 700;
+            color: #0F172A;
+            font-variant-numeric: tabular-nums;
         }
-
-        .error-message.show {
-            opacity: 1;
-            height: auto;
-            margin-bottom: 8px;
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #FFFFFF;
+            border-top: 1px solid #E2E8F0;
+            padding: 12px 16px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            z-index: 30;
         }
-    
-        /* Dynamic Layout Adaptor (Direct vs Iframe vs Mobile) */
-        body.direct-view-desktop {
-            background: #eef2f5 !important; /* Premium neutral background */
-            padding: 0 !important;
-            margin: 0 !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            min-height: 100vh !important;
-            height: 100vh !important;
-            overflow: hidden !important;
+        @media (min-width: 769px) { .bottom-bar { position: absolute; } }
+        .total-wrap { display: flex; flex-direction: column; }
+        .total-lbl { font-size: 11.5px; color: #64748B; font-weight: 500; }
+        .total-val { font-size: 18px; font-weight: 800; color: #059669; font-variant-numeric: tabular-nums; }
+        .total-pts { font-size: 11px; font-weight: 700; color: #047857; }
+        .cta-btn {
+            height: 48px;
+            padding: 0 20px;
+            border-radius: 14px;
+            border: none;
+            background: #059669;
+            color: #FFFFFF;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
+            flex-shrink: 0;
         }
-        
-        body.direct-view-desktop .phone-frame {
-            width: 100% !important;
-            max-width: 450px !important; /* Perfect mobile width on desktop direct view */
-            height: 100vh !important;
-            min-height: 100vh !important;
-            background: #fff !important;
-            border-radius: 0 !important;
-            padding: 0 !important;
-            box-shadow: 0 0 30px rgba(0,0,0,0.08) !important; /* Nice sidebar shadow */
-            margin: 0 auto !important;
-            overflow: hidden !important;
-            border: none !important;
-            transform: none !important; /* Override original scale */
-        }
-        
-        body.direct-view-desktop .phone-screen {
-            border-radius: 0 !important;
-            width: 100% !important;
-            height: 100% !important;
-            background: transparent !important;
-            box-shadow: none !important;
-        }
-
-        /* If loaded inside iframe or on real mobile phone */
-        body.iframe-view, body.mobile-view {
-            margin: 0 !important;
-            padding: 0 !important;
-            background: #F8F8F8 !important;
-            display: block !important;
-            width: 100vw !important;
-            height: 100vh !important;
-            min-height: 100vh !important;
-            overflow-x: hidden !important;
-            overflow-y: auto !important;
-        }
-        
-        body.iframe-view .phone-frame, body.mobile-view .phone-frame {
-            width: 100% !important;
-            height: 100% !important;
-            min-height: 100vh !important;
-            border-radius: 0 !important;
-            padding: 0 !important;
-            box-shadow: none !important;
-            background: none !important;
-            margin: 0 !important;
-            border: none !important;
-            position: relative !important;
-            transform: none !important; /* Override original scale */
-        }
-        
-        body.iframe-view .phone-screen, body.mobile-view .phone-screen {
-            border-radius: 0 !important;
-            width: 100% !important;
-            height: 100% !important;
-            min-height: 100vh !important;
-            box-shadow: none !important;
-            background: transparent !important;
-        }
-        
-        /* Hide simulated notch/camera/indicator inside screen */
-        body.iframe-view .phone-frame::before, body.iframe-view .phone-frame::after,
-        body.mobile-view .phone-frame::before, body.mobile-view .phone-frame::after {
-            display: none !important;
-        }
-</style>
-<style id="vego-apk-mobile-override">
-  html, body {
-    width: 100% !important;
-    height: 100% !important;
-    min-height: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: #ffffff !important;
-    overflow: hidden !important;
-  }
-  .phone-frame {
-    width: 100vw !important;
-    height: 100vh !important;
-    height: 100dvh !important;
-    min-height: 100% !important;
-    max-width: none !important;
-    max-height: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    transform: none !important;
-    border: none !important;
-  }
-  .phone-screen {
-    width: 100% !important;
-    height: 100% !important;
-    border-radius: 0 !important;
-  }
-  .status-bar {
-    opacity: 0 !important;
-    pointer-events: none !important;
-    height: 16px !important;
-  }
-</style>
-<script src="../../../vego-sync.js"></script>
-<link rel="stylesheet" href="../../../vego-ui.css">
+        .cta-btn:disabled { background: #CBD5E1; box-shadow: none; cursor: not-allowed; }
+    </style>
+    <style id="vego-apk-mobile-override">
+      html, body { width: 100% !important; height: 100% !important; min-height: 100% !important; margin: 0 !important; padding: 0 !important; background: #F8FAFC !important; overflow: hidden !important; }
+      .phone-frame { width: 100vw !important; height: 100vh !important; height: 100dvh !important; min-height: 100% !important; max-width: none !important; max-height: none !important; margin: 0 !important; padding: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; transform: none !important; border: none !important; }
+      .phone-screen { width: 100% !important; height: 100% !important; border-radius: 0 !important; }
+    </style>
+    <script src="../../../vego-sync.js"></script>
+    <script src="../../../vego-data.js"></script>
+    <script src="../../../vego-nav.js"></script>
+    <link rel="stylesheet" href="../../../vego-ui.css">
 </head>
 <body>
     <div class="phone-frame">
         <div class="phone-screen">
-            <!-- Header -->
-            <div class="header">
-                <button class="back-btn"onclick="goBack()">
-                    <svg width="20"height="20"viewBox="0 0 24 24"fill="none">
-                        <path d="M15 18l-6-6 6-6"stroke="#333"stroke-width="2"/>
-                    </svg>
-                </button>
-                <div class="header-title">Chi tiết địa điểm</div>
-                <button class="favorite-btn">
-                    <svg width="20"height="20"viewBox="0 0 24 24"fill="none">
-                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"stroke="#E53935"stroke-width="2"/>
-                    </svg>
-                </button>
-            </div>
-
-            <!-- Image Gallery -->
-            <div class="image-gallery">
-                <img id="locationPhoto" src="../../../assets/images/locations/station-1.jpg" alt="Cơ sở thu gom phế liệu" style="width:100%;height:100%;object-fit:cover;display:block;">
-                <div class="status-badges">
-                    <span class="badge open">Đang mở</span>
-                    <span class="badge" id="distanceBadge">0.5 km</span>
-                </div>
-            </div>
-
-            <!-- Content -->
-            <div class="content">
-                <!-- Location Header -->
-                <div class="location-header">
-                    <h1 class="location-name"id="locationName">Vựa ve chai Moi Moi</h1>
-                    <div class="location-address">
-                        <svg width="16"height="16"viewBox="0 0 24 24"fill="#666">
-                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
-                        </svg>
-                        <span id="locationAddress">12 Nguyễn Văn Bảo, Gò Vấp</span>
-                    </div>
-                    <div class="rating-section">
-                        <div class="rating-score">
-                            <span id="ratingScore">4.9</span>
-                            <span class="stars" style="color:#F59E0B;letter-spacing:1px;">★★★★★</span>
-                        </div>
-                        <span class="rating-count"id="ratingCount">(123 đánh giá)</span>
-                        <span class="open-status">Đang mở cửa</span>
-                    </div>
-                    <p class="description">
-                        Chuyên thu mua các loại giấy vụn, nhựa, sắt thép, kim loại màu, đồ điện tử cũ. Giá cả hợp lý, cân đúng, trả tiền nhanh chóng.
-                    </p>
-                </div>
-
-                <!-- Price List -->
-                <div class="section-title">
-                    Bảng giá hôm nay
-                    <span class="update-time">Cập nhật: 09:00 AM</span>
-                </div>
-                <div class="price-list">
-                    <div class="price-item">
-                        <div class="price-info">
-                            <div class="price-icon"><img src="../../../assets/images/giaybaocu.png" alt="Giấy vụn" style="width:28px;height:28px;object-fit:contain;"></div>
-                            <div class="price-details">
-                                <div class="price-name">Giấy vụn</div>
-                                <div class="price-desc">Các loại, giấy báo</div>
-                            </div>
-                        </div>
-                        <div class="price-value">5.000đ/kg</div>
-                    </div>
-                    <div class="price-item">
-                        <div class="price-info">
-                            <div class="price-icon"><img src="../../../assets/images/nhua.png" alt="Nhựa" style="width:28px;height:28px;object-fit:contain;"></div>
-                            <div class="price-details">
-                                <div class="price-name">Nhựa</div>
-                                <div class="price-desc">Chai, thùng nhựa</div>
-                            </div>
-                        </div>
-                        <div class="price-value">3.000đ/kg</div>
-                    </div>
-                    <div class="price-item">
-                        <div class="price-info">
-                            <div class="price-icon"><img src="../../../assets/images/satvun.png" alt="Kim loại" style="width:28px;height:28px;object-fit:contain;"></div>
-                            <div class="price-details">
-                                <div class="price-name">Kim loại</div>
-                                <div class="price-desc">Sắt, thép, đồng, nhôm</div>
-                            </div>
-                        </div>
-                        <div class="price-value">6.000đ/kg</div>
-                    </div>
-                    <div class="price-item">
-                        <div class="price-info">
-                            <div class="price-icon"><img src="../../../assets/images/volonbia.png" alt="Lon nhôm" style="width:28px;height:28px;object-fit:contain;"></div>
-                            <div class="price-details">
-                                <div class="price-name">Lon nhôm</div>
-                                <div class="price-desc">Lon bia, lon nước</div>
-                            </div>
-                        </div>
-                        <div class="price-value">30.000đ/kg</div>
-                    </div>
-                </div>
-
-                <!-- Estimate Section -->
-                <div class="estimate-section">
-                    <div class="estimate-title">Ước tính giá trị</div>
-                    <div class="estimate-subtitle">Chọn loại phế liệu và khối lượng</div>
-                    <div class="material-buttons">
-                        <button class="material-btn active"data-price="3000"data-material="Nhựa">Nhựa</button>
-                        <button class="material-btn"data-price="5000"data-material="Giấy">Giấy</button>
-                        <button class="material-btn"data-price="6000"data-material="Sắt">Sắt</button>
-                        <button class="material-btn"data-price="30000"data-material="Nhôm">Nhôm</button>
-                    </div>
-                    <div class="weight-input-section">
-                        <div class="weight-label">Khối lượng (kg)</div>
-                        <div class="weight-input-wrapper">
-                            <input type="range" 
-                                   class="weight-slider" 
-                                   id="weightSlider" 
-                                   min="0" 
-                                   max="100" 
-                                   value="0" 
-                                   step="0.1" />
-                            <span class="weight-display"id="weightDisplay">0</span>
-                            <span>kg</span>
-                        </div>
-                    </div>
-                    <button class="continue-btn"onclick="addMaterial()"style="background: #75FF93; color: #333; margin-bottom: 16px;">
-                        + Thêm phế liệu
-                    </button>
-                    <div class="error-message"id="addMaterialError">Vui lòng chọn khối lượng phế liệu</div>
-
-                    <!-- Selected Materials List -->
-                    <div class="selected-materials"id="selectedMaterials"></div>
-
-                    <div class="estimate-result">
-                        <span class="estimate-label">Tổng ước tính:</span>
-                        <span class="estimate-amount"id="estimateAmount">0đ</span>
-                    </div>
-                    <button class="continue-btn"onclick="continueToChooseMethod()">Tiếp tục</button>
-                    <div class="error-message"id="continueError">Vui lòng thêm ít nhất một loại phế liệu</div>
-                </div>
-
-                <!-- Action Buttons -->
-                <div class="action-buttons">
-                    <div class="action-buttons-row">
-                        <button class="action-btn directions-btn"onclick="openDirections()">
-                            <svg width="20"height="20"viewBox="0 0 24 24"fill="currentColor">
-                                <path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/>
-                            </svg>
-                            Chỉ đường
+            <div class="scroll-body">
+                <div class="hero-box">
+                    <img id="locationPhoto" src="../../../assets/images/locations/station-1.jpg" alt="Cơ sở thu gom" class="hero-img">
+                    <div class="hero-scrim"></div>
+                    <div class="hero-top">
+                        <button type="button" class="circle-btn" onclick="goBack()" aria-label="Quay lại">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
                         </button>
-                        <button class="action-btn call-btn"onclick="makePhoneCall()">
-                            <svg width="20"height="20"viewBox="0 0 24 24"fill="currentColor">
-                                <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
-                            </svg>
-                            Gọi điện
+                        <button type="button" class="circle-btn" id="favBtn" onclick="toggleFavorite()" aria-label="Yêu thích">
+                            <svg id="favSvg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
                         </button>
                     </div>
-                    <button class="action-btn contact-btn"onclick="openChat()">
-                        <svg width="20"height="20"viewBox="0 0 24 24"fill="currentColor">
-                            <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/>
-                        </svg>
-                        Liên hệ
-                    </button>
+                    <div class="hero-badges">
+                        <span class="badge-open">Đang mở cửa</span>
+                        <span class="badge-dist" id="distanceBadge">0.2 km</span>
+                    </div>
+                </div>
+
+                <div class="sheet-wrap">
+                    <div class="info-card">
+                        <h1 class="station-name" id="locationName">Vựa ve chai Hà Đông</h1>
+                        <div class="station-addr">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <span id="locationAddress">123 Đường Hà Huy Tập, Hà Đông, Hà Nội</span>
+                        </div>
+                        <div class="rating-row">
+                            <span class="rating-stars">★ <span id="ratingScore">4.9</span></span>
+                            <span class="rating-cnt" id="ratingCount">(156 đánh giá)</span>
+                            <span style="margin-left:auto;font-size:12px;color:#64748B;">07:00 – 20:00</span>
+                        </div>
+                        <div class="quick-actions">
+                            <button type="button" class="qa-btn" onclick="openChat()">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                                Nhắn tin
+                            </button>
+                            <button type="button" class="qa-btn" onclick="copyPhone()">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                Sao chép SĐT
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="section-head">
+                        <span class="section-title">Chọn phế liệu & khối lượng</span>
+                        <span class="section-sub">Giá niêm yết hôm nay</span>
+                    </div>
+                    <div id="materialsContainer"></div>
                 </div>
             </div>
 
-            <!-- Toast Notification -->
-            <div class="toast"id="toast">Đã sao chép số điện thoại</div>
+            <div class="bottom-bar">
+                <div class="total-wrap">
+                    <span class="total-lbl">Ước tính nhận được</span>
+                    <span class="total-val" id="totalAmount">0đ</span>
+                    <span class="total-pts" id="totalPts">+0 VePoints</span>
+                </div>
+                <button type="button" class="cta-btn" id="continueBtn" onclick="continueToChooseMethod()" disabled>Đặt lịch bán →</button>
+            </div>
         </div>
     </div>
 
     <script>
-        // Array to store selected materials
-        let selectedMaterials = [];
-        
-        // Load location data from sessionStorage
-        window.onload = function() {
-            const locationData = sessionStorage.getItem('selectedLocation');
-            if (locationData) {
-                const location = JSON.parse(locationData);
-                
-                // Update UI with location data
-                document.getElementById('locationName').textContent = location.title;
-                document.getElementById('locationAddress').textContent = location.address;
-                document.getElementById('ratingScore').textContent = location.rating;
-                document.getElementById('ratingCount').textContent = `(${location.reviews} đánh giá)`;
-                document.getElementById('distanceBadge').textContent = ` ${location.distance}`;
-            }
-        };
+        let currentStation = null;
+        let quantities = {};
+        let isFav = false;
 
-        // Weight slider
-        const slider = document.getElementById('weightSlider');
-        const weightDisplay = document.getElementById('weightDisplay');
-        
-        let currentPrice = 3000; // Nhựa default
-        let currentMaterial = 'Nhựa';
-        
-        // Slider input
-        slider.addEventListener('input', function() {
-            const weight = parseFloat(this.value).toFixed(1);
-            weightDisplay.textContent = weight;
-        });
-        
-        // Click on weight display to input manually
-        weightDisplay.addEventListener('click', function() {
-            const currentWeight = this.textContent;
-            const input = document.createElement('input');
-            input.type = 'number';
-            input.className = 'weight-input-field';
-            input.value = currentWeight;
-            input.min = '0';
-            input.max = '100';
-            input.step = '0.1';
-            
-            // Replace display with input
-            this.replaceWith(input);
-            input.focus();
-            input.select();
-            
-            // Handle input completion
-            function finishInput() {
-                let newWeight = parseFloat(input.value) || 0;
-                if (newWeight < 0) newWeight = 0;
-                if (newWeight >100) newWeight = 100;
-                
-                // Update slider and display
-                slider.value = newWeight;
-                weightDisplay.textContent = newWeight.toFixed(1);
-                
-                // Replace input with display
-                input.replaceWith(weightDisplay);
-            }
-            
-            input.addEventListener('blur', finishInput);
-            input.addEventListener('keypress', function(e) {
-                if (e.key === 'Enter') {
-                    finishInput();
+        function toggleFavorite() {
+            isFav = !isFav;
+            document.getElementById('favSvg').setAttribute('fill', isFav ? '#EF4444' : 'none');
+            if (window.VegoData) window.VegoData.showToast(isFav ? 'Đã lưu điểm thu gom yêu thích' : 'Đã bỏ yêu thích');
+        }
+
+        function renderMaterials() {
+            const mats = currentStation.materials || [
+                { name: 'Giấy vụn', desc: 'Giấy báo, carton, sách cũ', unitPrice: 6000, img: '../../../assets/images/giaybaocu.png' },
+                { name: 'Nhựa', desc: 'Chai PET, can nhựa, nhựa cứng', unitPrice: 4000, img: '../../../assets/images/nhua.png' },
+                { name: 'Kim loại', desc: 'Sắt, thép, đồng phế liệu', unitPrice: 12000, img: '../../../assets/images/satvun.png' },
+                { name: 'Lon nhôm', desc: 'Vỏ lon bia, lon nước ngọt', unitPrice: 30000, img: '../../../assets/images/volonbia.png' }
+            ];
+
+            document.getElementById('materialsContainer').innerHTML = mats.map((m, idx) => {
+                const q = quantities[idx] || 0;
+                return `
+                    <div class="mat-card ${q > 0 ? 'active' : ''}">
+                        <img src="${m.img}" alt="${m.name}" class="mat-img">
+                        <div class="mat-info">
+                            <div class="mat-name">${m.name}</div>
+                            <div class="mat-desc">${m.desc || ''}</div>
+                            <div class="mat-price">${Number(m.unitPrice).toLocaleString('vi-VN')}đ/kg</div>
+                        </div>
+                        <div class="stepper">
+                            <button type="button" class="step-btn" onclick="adjustQty(${idx}, -0.5)">−</button>
+                            <span class="step-val">${q % 1 === 0 ? q : q.toFixed(1)} kg</span>
+                            <button type="button" class="step-btn plus" onclick="adjustQty(${idx}, 0.5)">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            let total = 0;
+            mats.forEach((m, idx) => {
+                total += (quantities[idx] || 0) * Number(m.unitPrice);
+            });
+            const pts = total > 0 ? Math.max(5, Math.round(total / 1000)) : 0;
+            document.getElementById('totalAmount').textContent = total.toLocaleString('vi-VN') + 'đ';
+            document.getElementById('totalPts').textContent = `+${pts} VePoints`;
+            document.getElementById('continueBtn').disabled = total <= 0;
+        }
+
+        function adjustQty(idx, delta) {
+            const next = Math.max(0, Math.min(200, (quantities[idx] || 0) + delta));
+            quantities[idx] = Math.round(next * 10) / 10;
+            renderMaterials();
+        }
+
+        function continueToChooseMethod() {
+            const mats = currentStation.materials || [];
+            const selected = [];
+            let total = 0;
+            mats.forEach((m, idx) => {
+                const w = quantities[idx] || 0;
+                if (w > 0) {
+                    const sub = Math.round(w * Number(m.unitPrice));
+                    total += sub;
+                    selected.push({
+                        name: m.name,
+                        weight: w,
+                        unitPrice: Number(m.unitPrice),
+                        total: sub,
+                        image: m.img
+                    });
                 }
             });
-        });
-        
-        // Material buttons
-        document.querySelectorAll('.material-btn').forEach(btn => {
-            btn.addEventListener('click', function() {
-                document.querySelectorAll('.material-btn').forEach(b =>b.classList.remove('active'));
-                this.classList.add('active');
-                
-                // Update price and material based on selection
-                currentPrice = parseInt(this.getAttribute('data-price'));
-                currentMaterial = this.getAttribute('data-material');
-            });
-        });
-
-        // Add material to list
-        function addMaterial() {
-            const weight = parseFloat(slider.value);
-            const errorMsg = document.getElementById('addMaterialError');
-            
-            if (weight === 0) {
-                errorMsg.classList.add('show');
-                setTimeout(() => {
-                    errorMsg.classList.remove('show');
-                }, 3000);
+            if (selected.length === 0) {
+                if (window.VegoData) window.VegoData.showToast('Vui lòng chọn ít nhất 1 loại phế liệu', 'error');
                 return;
             }
-            
-            // Hide error if showing
-            errorMsg.classList.remove('show');
-            
-            // Map material name to image
-            const materialImages = {
-                'Giấy': '../../../assets/images/giaybaocu.png',
-                'Sắt': '../../../assets/images/satvun.png',
-                'Nhôm': '../../../assets/images/volonbia.png',
-                'Nhựa': '../../../assets/images/nhua.png'
-            };
-            
-            // Create material object
-            const material = {
-                name: currentMaterial,
-                weight: weight,
-                price: currentPrice,
-                total: weight * currentPrice,
-                image: materialImages[currentMaterial] || '../../../assets/images/giaybaocu.png'
-            };
-            
-            // Add to array
-            selectedMaterials.push(material);
-            
-            // Update UI
-            renderSelectedMaterials();
-            updateTotalEstimate();
-            
-            // Reset slider
-            slider.value = 0;
-            weightDisplay.textContent = '0';
-        }
-
-        // Render selected materials list
-        function renderSelectedMaterials() {
-            const container = document.getElementById('selectedMaterials');
-            container.innerHTML = '';
-            
-            selectedMaterials.forEach((material, index) => {
-                const item = document.createElement('div');
-                item.className = 'material-item';
-                item.innerHTML = `
-                    <div class="material-item-info">
-                        <div class="material-item-name">${material.name}</div>
-                        <div class="material-item-detail">${material.weight}kg × ${material.price.toLocaleString('vi-VN')}đ</div>
-                    </div>
-                    <span class="material-item-price">${material.total.toLocaleString('vi-VN')}đ</span>
-                    <button class="remove-material-btn"onclick="removeMaterial(${index})">×</button>
-                `;
-                container.appendChild(item);
-            });
-        }
-
-        // Remove material from list
-        function removeMaterial(index) {
-            selectedMaterials.splice(index, 1);
-            renderSelectedMaterials();
-            updateTotalEstimate();
-        }
-
-        // Update total estimate
-        function updateTotalEstimate() {
-            const total = selectedMaterials.reduce((sum, m) =>sum + m.total, 0);
-            document.getElementById('estimateAmount').textContent = total.toLocaleString('vi-VN') + 'đ';
-        }
-        
-        function goBack() {
-            if (document.referrer && window.history.length > 1) {
-                window.history.back();
-            } else {
-                window.location.href = 'home-map.html';
-            }
-        }
-
-        // Open Google Maps for directions
-        function openDirections() {
-            const locationData = sessionStorage.getItem('selectedLocation');
-            if (locationData) {
-                const location = JSON.parse(locationData);
-                const address = encodeURIComponent(location.address);
-                window.open(`https://www.google.com/maps/search/?api=1&query=${address}`, '_blank');
-            }
-        }
-
-        // Make phone call - Copy phone number to clipboard
-        function makePhoneCall() {
-            const locationData = sessionStorage.getItem('selectedLocation');
-            if (locationData) {
-                const location = JSON.parse(locationData);
-                const phoneNumber = location.phone || '0123456789';
-                
-                // Copy to clipboard
-                navigator.clipboard.writeText(phoneNumber).then(() => {
-                    showToast('Đã sao chép số điện thoại: '+ phoneNumber);
-                }).catch(() => {
-                    showToast('Đã sao chép số điện thoại: '+ phoneNumber);
-                });
-            }
-        }
-
-        // Open chat with shop
-        function openChat() {
-            const locationData = sessionStorage.getItem('selectedLocation');
-            if (locationData) {
-                const location = JSON.parse(locationData);
-                // Save shop info for chat vào localStorage
-                localStorage.setItem('chatShop', JSON.stringify({
-                    name: location.title,
-                    phone: location.phone || '0123456789'
-                }));
-                
-                // Navigate to chat page
-                document.body.style.transition = 'opacity 0.3s ease';
-                document.body.style.opacity = '0';
-                
-                setTimeout(() => {
-                    window.location.href = 'chat.html';
-                }, 300);
-            }
-        }
-
-        // Copy phone number and show toast
-        function copyPhoneNumber() {
-            const phoneNumber = '0123456789';
-            
-            navigator.clipboard.writeText(phoneNumber).then(() => {
-                showToast();
-            }).catch(() => {
-                showToast();
-            });
-        }
-
-        // Show toast notification
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            toast.textContent = message || 'Đã sao chép số điện thoại';
-            toast.classList.add('show');
-            
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 2500);
-        }
-
-        // Continue to choose method page
-        function continueToChooseMethod() {
-            const errorMsg = document.getElementById('continueError');
-            
-            if (selectedMaterials.length === 0) {
-                errorMsg.classList.add('show');
-                setTimeout(() => {
-                    errorMsg.classList.remove('show');
-                }, 3000);
-                return;
-            }
-            
-            // Hide error if showing
-            errorMsg.classList.remove('show');
-            
-            // Calculate total
-            const total = selectedMaterials.reduce((sum, m) =>sum + m.total, 0);
-            
-            // Save estimate data with all materials
-            const estimateData = {
+            sessionStorage.setItem('estimateData', JSON.stringify({
                 source: 'location',
-                materials: selectedMaterials,
+                materials: selected,
                 total: total,
-                location: JSON.parse(sessionStorage.getItem('selectedLocation'))
-            };
-            
-            sessionStorage.setItem('estimateData', JSON.stringify(estimateData));
-            
-            // Add fade out animation
-            document.body.style.transition = 'opacity 0.3s ease';
-            document.body.style.opacity = '0';
-            
-            setTimeout(() => {
-                window.location.href = 'choose-method.html';
-            }, 300);
+                location: currentStation
+            }));
+            window.location.href = 'choose-method.html';
         }
-    </script>
 
-    <!-- Script to dynamically adapt layout (Direct View vs Iframe View vs Mobile View) -->
-    <script>
-    (function() {
-        function adaptLayout() {
-            const isIframe = window.self !== window.top;
-            const isMobile = window.innerWidth <= 768;
-            
-            // Clear any previously set view classes
-            document.body.classList.remove('direct-view-desktop', 'iframe-view', 'mobile-view');
-            
-            if (isIframe) {
-                document.body.classList.add('iframe-view');
-            } else if (isMobile) {
-                document.body.classList.add('mobile-view');
-            } else {
-                document.body.classList.add('direct-view-desktop');
-            }
+        function openChat() {
+            localStorage.setItem('chatShop', JSON.stringify({
+                name: currentStation.title,
+                address: currentStation.address,
+                phone: currentStation.phone,
+                image: currentStation.image
+            }));
+            window.location.href = 'chat.html';
         }
-        
-        // Run on load and resize
-        window.addEventListener('DOMContentLoaded', adaptLayout);
-        window.addEventListener('resize', adaptLayout);
-        adaptLayout(); // run immediately
-    })();
+
+        function copyPhone() {
+            const ph = currentStation.phone || '024 3555 1234';
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ph).catch(() => {});
+            if (window.VegoData) window.VegoData.showToast(`Đã sao chép SĐT: ${ph}`, 'success');
+        }
+
+        function goBack() {
+            if (document.referrer && window.history.length > 1) window.history.back();
+            else window.location.href = 'home-map.html';
+        }
+
+        window.onload = function () {
+            const raw = sessionStorage.getItem('selectedLocation');
+            const fallback = (window.VegoData && window.VegoData.stations) ? window.VegoData.stations[0] : null;
+            currentStation = raw ? JSON.parse(raw) : fallback;
+            if (!currentStation) return;
+
+            document.getElementById('locationName').textContent = currentStation.title;
+            document.getElementById('locationAddress').textContent = currentStation.address;
+            document.getElementById('ratingScore').textContent = currentStation.rating;
+            document.getElementById('ratingCount').textContent = `(${currentStation.reviews} đánh giá)`;
+            document.getElementById('distanceBadge').textContent = currentStation.distance || '0.2 km';
+            if (currentStation.image) document.getElementById('locationPhoto').src = currentStation.image;
+            if (!raw) sessionStorage.setItem('selectedLocation', JSON.stringify(currentStation));
+
+            renderMaterials();
+        };
     </script>
 </body>
 </html>

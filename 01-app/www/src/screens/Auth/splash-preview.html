@@ -182,9 +182,7 @@
             }
         }
 
-        .fade-in-up {
-            animation: fadeInUp 0.8s ease-out;
-        }
+        .fade-in-up { opacity: 1; transform: none; }
 
         .app-icon { animation-delay: 0.2s; }
         .app-name { animation-delay: 0.4s; }
@@ -311,6 +309,8 @@
   }
 </style>
 <script src="../../../vego-sync.js"></script>
+<script src="../../../vego-data.js"></script>
+<script src="../../../vego-nav.js"></script>
 <link rel="stylesheet" href="../../../vego-ui.css">
 </head>
 <body>
@@ -379,8 +379,12 @@
                     document.querySelector('.phone-screen').style.transition = 'opacity 0.5s ease-out';
                     
                     setTimeout(() => {
-                        window.location.href = 'welcome-screen.html';
-                    }, 500);
+                        if (localStorage.getItem('vego_current_user')) {
+                            window.location.href = '../Home/home-map.html';
+                        } else {
+                            window.location.href = 'welcome-screen.html';
+                        }
+                    }, 350);
                 }, 500);
             }
         }

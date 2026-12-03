@@ -2,441 +2,280 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>VeGo - Tin nhắn</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+            background: #F8FAFC;
             min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
+            color: #0F172A;
         }
-
-        .phone-frame {
-            width: 375px;
-            height: 812px;
-            background: #000;
-            border-radius: 40px;
-            padding: 8px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-            transform: scale(0.8);
-            transform-origin: center center;
-            flex-shrink: 0;
-            margin: -81px 0;
-        }
-
+        .phone-frame { width: 100%; height: 100vh; position: relative; }
         .phone-screen {
             width: 100%;
             height: 100%;
-            background: #F5F5F5;
-            border-radius: 32px;
-            overflow: hidden;
+            background: #F8FAFC;
             display: flex;
             flex-direction: column;
+            overflow: hidden;
         }
-
-        .status-bar {
-            padding: 12px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 15px;
-            font-weight: 600;
-            background: white;
-        }
-
         .header {
-            background: white;
-            padding: 16px 20px;
-            border-bottom: 1px solid #F0F0F0;
+            background: #FFFFFF;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #E2E8F0;
+            flex-shrink: 0;
         }
-
+        .back-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            border: 1px solid #E2E8F0;
+            background: #FFFFFF;
+            color: #0F172A;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
         .header-title {
-            font-size: 20px;
+            font-size: 19px;
             font-weight: 700;
-            color: #333;
+            color: #0F172A;
+            letter-spacing: -0.02em;
         }
-
-        .chat-list {
+        .search-wrap {
+            padding: 12px 16px;
+            background: #FFFFFF;
+            border-bottom: 1px solid #E2E8F0;
+            flex-shrink: 0;
+        }
+        .search-box {
+            height: 42px;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            gap: 8px;
+        }
+        .search-box input {
+            flex: 1;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-size: 14px;
+            color: #0F172A;
+        }
+        .content {
             flex: 1;
             overflow-y: auto;
+            padding: 14px 16px 28px;
             scrollbar-width: none;
         }
-
-        .chat-list::-webkit-scrollbar { display: none; }
-
+        .content::-webkit-scrollbar { display: none; }
+        .section-lbl {
+            font-size: 12px;
+            font-weight: 700;
+            color: #64748B;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin: 6px 0 10px;
+        }
         .chat-item {
             display: flex;
             align-items: center;
-            gap: 14px;
-            padding: 14px 20px;
-            background: white;
-            border-bottom: 1px solid #F5F5F5;
+            gap: 12px;
+            padding: 12px;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 14px;
+            margin-bottom: 10px;
             cursor: pointer;
-            transition: background 0.15s ease;
+            transition: background-color 0.15s ease, transform 0.12s ease;
         }
-
-        .chat-item:active { background: #F5F5F5; }
-
+        .chat-item:active { transform: scale(0.99); }
+        .chat-avatar-wrap {
+            position: relative;
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+        }
         .chat-avatar {
-            width: 50px;
-            height: 50px;
-            background: #75FF93;
-            border-radius: 25px;
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            object-fit: cover;
+            border: 1px solid #E2E8F0;
+        }
+        .online-dot {
+            position: absolute;
+            right: -2px;
+            bottom: -2px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #10B981;
+            border: 2px solid #FFFFFF;
+        }
+        .chat-body { flex: 1; min-width: 0; }
+        .chat-top {
             display: flex;
             align-items: center;
-            justify-content: center;
-            font-size: 22px;
-            flex-shrink: 0;
+            justify-content: space-between;
+            margin-bottom: 3px;
         }
-
-        .chat-info { flex: 1; min-width: 0; }
-
         .chat-name {
-            font-size: 15px;
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 4px;
+            font-size: 14.5px;
+            font-weight: 700;
+            color: #0F172A;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
-
-        .chat-last-msg {
+        .chat-time { font-size: 11.5px; color: #94A3B8; flex-shrink: 0; margin-left: 8px; }
+        .chat-preview {
             font-size: 13px;
-            color: #999;
+            color: #64748B;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
-
-        .chat-time {
-            font-size: 12px;
-            color: #BBB;
+        .quick-tag {
+            font-size: 11px;
+            font-weight: 600;
+            color: #059669;
+            background: #ECFDF5;
+            padding: 4px 9px;
+            border-radius: 8px;
             flex-shrink: 0;
         }
-
-        .empty-state {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 40px 20px;
-            color: #999;
-        }
-
-        .empty-icon { font-size: 56px; margin-bottom: 16px; }
-
-        .empty-title {
-            font-size: 16px;
-            font-weight: 600;
-            color: #666;
-            margin-bottom: 8px;
-        }
-
-        .empty-desc {
-            font-size: 14px;
-            color: #999;
-            text-align: center;
-            line-height: 1.5;
-        }
-
-        /* Bottom Navigation */
-        .bottom-nav {
-            height: 80px;
-            background: rgba(255,255,255,0.95);
-            display: flex;
-            align-items: center;
-            justify-content: space-around;
-            border-top: 1px solid rgba(224,224,224,0.5);
-            backdrop-filter: blur(10px);
-        }
-
-        .nav-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-            cursor: pointer;
-            padding: 8px;
-        }
-
-        .nav-icon {
-            width: 24px;
-            height: 24px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #999;
-        }
-
-        .nav-label {
-            font-size: 12px;
-            color: #999;
-        }
-
-        .nav-item.active .nav-icon,
-        .nav-item.active .nav-label { color: #75FF93; }
-    
-        /* Dynamic Layout Adaptor (Direct vs Iframe vs Mobile) */
-        body.direct-view-desktop {
-            background: #eef2f5 !important; /* Premium neutral background */
-            padding: 0 !important;
-            margin: 0 !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            min-height: 100vh !important;
-            height: 100vh !important;
-            overflow: hidden !important;
-        }
-        
-        body.direct-view-desktop .phone-frame {
-            width: 100% !important;
-            max-width: 450px !important; /* Perfect mobile width on desktop direct view */
-            height: 100vh !important;
-            min-height: 100vh !important;
-            background: #fff !important;
-            border-radius: 0 !important;
-            padding: 0 !important;
-            box-shadow: 0 0 30px rgba(0,0,0,0.08) !important; /* Nice sidebar shadow */
-            margin: 0 auto !important;
-            overflow: hidden !important;
-            border: none !important;
-            transform: none !important; /* Override original scale */
-        }
-        
-        body.direct-view-desktop .phone-screen {
-            border-radius: 0 !important;
-            width: 100% !important;
-            height: 100% !important;
-            background: transparent !important;
-            box-shadow: none !important;
-        }
-
-        /* If loaded inside iframe or on real mobile phone */
-        body.iframe-view, body.mobile-view {
-            margin: 0 !important;
-            padding: 0 !important;
-            background: #F8F8F8 !important;
-            display: block !important;
-            width: 100vw !important;
-            height: 100vh !important;
-            min-height: 100vh !important;
-            overflow-x: hidden !important;
-            overflow-y: auto !important;
-        }
-        
-        body.iframe-view .phone-frame, body.mobile-view .phone-frame {
-            width: 100% !important;
-            height: 100% !important;
-            min-height: 100vh !important;
-            border-radius: 0 !important;
-            padding: 0 !important;
-            box-shadow: none !important;
-            background: none !important;
-            margin: 0 !important;
-            border: none !important;
-            position: relative !important;
-            transform: none !important; /* Override original scale */
-        }
-        
-        body.iframe-view .phone-screen, body.mobile-view .phone-screen {
-            border-radius: 0 !important;
-            width: 100% !important;
-            height: 100% !important;
-            min-height: 100vh !important;
-            box-shadow: none !important;
-            background: transparent !important;
-        }
-        
-        /* Hide simulated notch/camera/indicator inside screen */
-        body.iframe-view .phone-frame::before, body.iframe-view .phone-frame::after,
-        body.mobile-view .phone-frame::before, body.mobile-view .phone-frame::after {
-            display: none !important;
-        }
-</style>
-<style id="vego-apk-mobile-override">
-  html, body {
-    width: 100% !important;
-    height: 100% !important;
-    min-height: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: #ffffff !important;
-    overflow: hidden !important;
-  }
-  .phone-frame {
-    width: 100vw !important;
-    height: 100vh !important;
-    height: 100dvh !important;
-    min-height: 100% !important;
-    max-width: none !important;
-    max-height: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    transform: none !important;
-    border: none !important;
-  }
-  .phone-screen {
-    width: 100% !important;
-    height: 100% !important;
-    border-radius: 0 !important;
-  }
-  .status-bar {
-    opacity: 0 !important;
-    pointer-events: none !important;
-    height: 16px !important;
-  }
-</style>
-<script src="../../../vego-sync.js"></script>
-<link rel="stylesheet" href="../../../vego-ui.css">
+    </style>
+    <style id="vego-apk-mobile-override">
+      html, body { width: 100% !important; height: 100% !important; min-height: 100% !important; margin: 0 !important; padding: 0 !important; background: #F8FAFC !important; overflow: hidden !important; }
+      .phone-frame { width: 100vw !important; height: 100vh !important; height: 100dvh !important; min-height: 100% !important; max-width: none !important; max-height: none !important; margin: 0 !important; padding: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; transform: none !important; border: none !important; }
+      .phone-screen { width: 100% !important; height: 100% !important; border-radius: 0 !important; }
+    </style>
+    <script src="../../../vego-sync.js"></script>
+    <script src="../../../vego-data.js"></script>
+    <script src="../../../vego-nav.js"></script>
+    <link rel="stylesheet" href="../../../vego-ui.css">
 </head>
 <body>
     <div class="phone-frame">
         <div class="phone-screen">
-            <!-- Status Bar -->
-            <div class="status-bar">
-                <div>9:41</div>
-                <div style="display:flex;gap:4px;">
-                    <span></span><span></span><span></span>
-                </div>
-            </div>
-
-            <!-- Header -->
             <div class="header">
-                <div class="header-title">Tin nhắn</div>
+                <button type="button" class="back-btn" onclick="window.location.href='home-map.html'" aria-label="Quay lại">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <h1 class="header-title">Tin nhắn</h1>
             </div>
 
-            <!-- Chat List -->
-            <div class="chat-list"id="chatList"></div>
-
-            <!-- Bottom Navigation -->
-            <div class="bottom-nav">
-                <div class="nav-item" onclick="navigateTo('home-map.html')">
-                    <div class="nav-icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                </div>
-                    <div class="nav-label">Trang chủ</div>
-                </div>
-                <div class="nav-item" onclick="navigateTo('../Activity/activity.html')">
-                    <div class="nav-icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>
-                </div>
-                    <div class="nav-label">Hoạt động</div>
-                </div>
-                <div class="nav-item active">
-                    <div class="nav-icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                </div>
-                    <div class="nav-label">Tin nhắn</div>
-                </div>
-                <div class="nav-item" onclick="navigateTo('../Rewards/RewardsScreen.html')">
-                    <div class="nav-icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
-                </div>
-                    <div class="nav-label">Ưu đãi</div>
-                </div>
-                <div class="nav-item" onclick="navigateTo('../Profile/account.html')">
-                    <div class="nav-icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                </div>
-                    <div class="nav-label">Tài khoản</div>
+            <div class="search-wrap">
+                <div class="search-box">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                    <input type="text" id="chatSearch" placeholder="Tìm điểm thu gom hoặc nội dung..." oninput="renderList()">
                 </div>
             </div>
+
+            <div class="content" id="messagesContent"></div>
         </div>
     </div>
 
     <script>
-        function navigateTo(page) {
-            document.body.style.transition = 'opacity 0.3s ease';
-            document.body.style.opacity = '0';
-            setTimeout(() => { window.location.href = page; }, 300);
+        function getStationByName(name) {
+            const stations = (window.VegoData && window.VegoData.stations) ? window.VegoData.stations : [];
+            return stations.find(s => s.title === name) || stations[0] || null;
         }
 
-        function openChat(shopId, shopName) {
-            localStorage.setItem('chatShop', JSON.stringify({ name: shopName }));
-            navigateTo('chat.html');
+        function openChatWithStation(station) {
+            sessionStorage.setItem('selectedLocation', JSON.stringify(station));
+            localStorage.setItem('chatShop', JSON.stringify({
+                name: station.title,
+                address: station.address,
+                phone: station.phone,
+                image: station.image
+            }));
+            window.location.href = 'chat.html';
         }
 
-        function renderConversations() {
-            const chatList = document.getElementById('chatList');
-            const conversations = JSON.parse(localStorage.getItem('conversations') || '[]');
+        function renderList() {
+            const q = (document.getElementById('chatSearch').value || '').trim().toLowerCase();
+            let convs = [];
+            try { convs = JSON.parse(localStorage.getItem('conversations') || '[]'); } catch (e) {}
+            convs.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
 
-            if (conversations.length === 0) {
-                chatList.innerHTML = `
-                    <div class="empty-state">
-                        <div class="empty-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
-                        <div class="empty-title">Chưa có tin nhắn nào</div>
-                        <div class="empty-desc">Liên hệ với các điểm thu gom trên bản đồ để bắt đầu trò chuyện</div>
-                    </div>
-                `;
-                return;
+            const stations = (window.VegoData && window.VegoData.stations) ? window.VegoData.stations : [];
+            const filteredConvs = convs.filter(c => !q || (c.shopName || '').toLowerCase().includes(q) || (c.lastMessage || '').toLowerCase().includes(q));
+            const filteredStations = stations.filter(s => !q || s.title.toLowerCase().includes(q) || s.address.toLowerCase().includes(q));
+
+            let html = '';
+            if (filteredConvs.length > 0) {
+                html += `<div class="section-lbl">Cuộc trò chuyện gần đây</div>`;
+                html += filteredConvs.map(c => {
+                    const st = getStationByName(c.shopName);
+                    const img = (st && st.image) ? st.image : '../../../assets/images/locations/station-1.jpg';
+                    return `
+                        <div class="chat-item" onclick='openChatByName(${JSON.stringify(c.shopName || "Vựa ve chai Hà Đông")})'>
+                            <div class="chat-avatar-wrap">
+                                <img src="${img}" alt="${c.shopName}" class="chat-avatar">
+                                <span class="online-dot"></span>
+                            </div>
+                            <div class="chat-body">
+                                <div class="chat-top">
+                                    <span class="chat-name">${c.shopName}</span>
+                                    <span class="chat-time">${c.time || 'Vừa xong'}</span>
+                                </div>
+                                <div class="chat-preview">${c.lastMessage || 'Bắt đầu trò chuyện...'}</div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
             }
 
-            // Sắp xếp theo thời gian mới nhất
-            conversations.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-
-            chatList.innerHTML = conversations.map(conv => `
-                <div class="chat-item"onclick="openChat('${escapeHtml(conv.shopId)}', '${escapeHtml(conv.shopName)}')">
-                    <div class="chat-avatar"></div>
-                    <div class="chat-info">
-                        <div class="chat-name">${escapeHtml(conv.shopName)}</div>
-                        <div class="chat-last-msg">${escapeHtml(conv.lastMessage || '')}</div>
+            html += `<div class="section-lbl">${filteredConvs.length > 0 ? 'Điểm thu gom khác gần bạn' : 'Nhắn nhanh cho điểm thu gom gần bạn'}</div>`;
+            html += filteredStations.map((s, idx) => `
+                <div class="chat-item" onclick="openChatByIndex(${idx})">
+                    <div class="chat-avatar-wrap">
+                        <img src="${s.image}" alt="${s.title}" class="chat-avatar">
+                        <span class="online-dot"></span>
                     </div>
-                    <div class="chat-time">${conv.lastTime || ''}</div>
+                    <div class="chat-body">
+                        <div class="chat-top">
+                            <span class="chat-name">${s.title}</span>
+                        </div>
+                        <div class="chat-preview">${s.distance} • ${s.address}</div>
+                    </div>
+                    <span class="quick-tag">Nhắn tin</span>
                 </div>
             `).join('');
+
+            window.__filteredStations = filteredStations;
+            document.getElementById('messagesContent').innerHTML = html;
         }
 
-        function escapeHtml(text) {
-            const div = document.createElement('div');
-            div.textContent = text || '';
-            return div.innerHTML;
+        function openChatByIndex(idx) {
+            const st = (window.__filteredStations || [])[idx];
+            if (st) openChatWithStation(st);
         }
 
-        window.onload = function() {
-            renderConversations();
-            // Fade in
-            document.body.style.opacity = '0';
-            document.body.style.transition = 'opacity 0.3s ease';
-            setTimeout(() => { document.body.style.opacity = '1'; }, 50);
-        };
-    </script>
-
-    <!-- Script to dynamically adapt layout (Direct View vs Iframe View vs Mobile View) -->
-    <script>
-    (function() {
-        function adaptLayout() {
-            const isIframe = window.self !== window.top;
-            const isMobile = window.innerWidth <= 768;
-            
-            // Clear any previously set view classes
-            document.body.classList.remove('direct-view-desktop', 'iframe-view', 'mobile-view');
-            
-            if (isIframe) {
-                document.body.classList.add('iframe-view');
-            } else if (isMobile) {
-                document.body.classList.add('mobile-view');
-            } else {
-                document.body.classList.add('direct-view-desktop');
+        function openChatByName(name) {
+            const st = getStationByName(name);
+            if (st) openChatWithStation(st);
+            else {
+                localStorage.setItem('chatShop', JSON.stringify({ name: name }));
+                window.location.href = 'chat.html';
             }
         }
-        
-        // Run on load and resize
-        window.addEventListener('DOMContentLoaded', adaptLayout);
-        window.addEventListener('resize', adaptLayout);
-        adaptLayout(); // run immediately
-    })();
+
+        window.addEventListener('vego:sync', renderList);
+        window.onload = renderList;
     </script>
 </body>
 </html>

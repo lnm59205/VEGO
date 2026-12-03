@@ -2,893 +2,435 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>VeGo - Hoạt động</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+            background: #F8FAFC;
             min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
+            color: #0F172A;
         }
-
-        .phone-frame {
-            width: 375px;
-            height: 812px;
-            background: #000;
-            border-radius: 40px;
-            padding: 8px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-            position: relative;
-            transform: scale(0.8);
-            transform-origin: center center;
-            flex-shrink: 0;
-            margin: -81px 0;
-        }
-
+        .phone-frame { width: 100%; height: 100vh; position: relative; }
         .phone-screen {
             width: 100%;
             height: 100%;
-            background: #F5F5F5;
-            border-radius: 32px;
-            overflow: hidden;
-            position: relative;
+            background: #F8FAFC;
             display: flex;
             flex-direction: column;
+            overflow: hidden;
+            position: relative;
         }
-
-        /* Status Bar */
-        .status-bar {
-            padding: 12px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 15px;
-            font-weight: 600;
-            background: white;
-        }
-
-        .status-icons {
-            display: flex;
-            gap: 4px;
-        }
-
-        /* Header */
         .header {
-            background: white;
-            padding: 16px 20px 0;
-            text-align: center;
+            background: #FFFFFF;
+            padding: 16px 18px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #E2E8F0;
+            flex-shrink: 0;
         }
-
         .header-title {
             font-size: 20px;
             font-weight: 700;
-            color: #333;
-            margin-bottom: 16px;
+            color: #0F172A;
+            letter-spacing: -0.02em;
         }
-
-        /* Tabs */
-        .tabs {
-            display: flex;
-            gap: 0;
-            border-bottom: 2px solid #F0F0F0;
-        }
-
-        .tab {
-            flex: 1;
-            padding: 12px 16px;
-            background: transparent;
-            border: none;
-            font-size: 15px;
-            font-weight: 600;
-            color: #999;
-            cursor: pointer;
-            position: relative;
-            transition: color 0.2s ease;
-        }
-
-        .tab.active {
-            color: #75FF93;
-        }
-
-        .tab.active::after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: #75FF93;
-            border-radius: 2px 2px 0 0;
-        }
-
-        /* Content */
-        .content {
-            flex: 1;
-            overflow-y: auto;
-            padding: 16px 20px 100px;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-        }
-
-        .content::-webkit-scrollbar {
-            display: none;
-        }
-
-        /* Alert Box */
-        .alert-box {
-            background: #FFF4ED;
-            border: 1px solid #FFE0CC;
-            border-radius: 12px;
-            padding: 12px 16px;
-            display: flex;
-            gap: 12px;
-            margin-bottom: 16px;
-        }
-
-        .alert-icon {
-            width: 24px;
-            height: 24px;
-            background: #FF6B35;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: 700;
-            font-size: 16px;
-            flex-shrink: 0;
-        }
-
-        .alert-content {
-            flex: 1;
-        }
-
-        .alert-title {
-            font-size: 14px;
-            font-weight: 600;
-            color: #FF6B35;
-            margin-bottom: 4px;
-        }
-
-        .alert-text {
-            font-size: 12px;
-            color: #FF6B35;
-            line-height: 1.4;
-        }
-
-        /* Activity Card */
-        .activity-card {
-            background: white;
-            border-radius: 12px;
-            padding: 16px;
-            margin-bottom: 12px;
-            display: flex;
-            gap: 12px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .activity-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        }
-
-        .activity-image {
-            width: 80px;
-            height: 80px;
-            border-radius: 8px;
-            object-fit: cover;
-            flex-shrink: 0;
-        }
-
-        .activity-info {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .activity-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 4px;
-        }
-
-        .activity-title {
-            font-size: 16px;
-            font-weight: 600;
-            color: #333;
-        }
-
-        .activity-price {
-            font-size: 16px;
-            font-weight: 700;
-            color: #75FF93;
-            white-space: nowrap;
-        }
-
-        .activity-address {
-            font-size: 13px;
-            color: #999;
-            margin-bottom: 8px;
-        }
-
-        .activity-status {
+        .history-btn {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 4px 12px;
-            border-radius: 12px;
-            font-size: 12px;
+            padding: 7px 12px;
+            background: #F1F5F9;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            font-size: 12.5px;
             font-weight: 600;
-            margin-top: auto;
+            color: #334155;
+            cursor: pointer;
         }
-
-        .status-finding {
-            background: #FFF4ED;
-            color: #FF6B35;
+        .impact-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            padding: 12px 16px;
+            background: #FFFFFF;
+            border-bottom: 1px solid #E2E8F0;
+            flex-shrink: 0;
         }
-
-        .status-coming {
-            background: #E3F2FD;
-            color: #2196F3;
+        .impact-box {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 9px 10px;
+            text-align: center;
         }
-
-        .status-approved {
-            background: #FFF9C4;
-            color: #F57C00;
+        .impact-val {
+            font-size: 15px;
+            font-weight: 800;
+            color: #059669;
+            font-variant-numeric: tabular-nums;
+            margin-bottom: 2px;
         }
-
-        .status-completed {
-            background: #E8F8ED;
-            color: #4CAF50;
+        .impact-lbl {
+            font-size: 11px;
+            color: #64748B;
+            font-weight: 500;
         }
-
-        /* Divider */
-        .divider {
+        .tabs {
+            display: flex;
+            background: #FFFFFF;
+            border-bottom: 1px solid #E2E8F0;
+            padding: 0 12px;
+            flex-shrink: 0;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .tabs::-webkit-scrollbar { display: none; }
+        .tab {
+            flex: 1;
+            white-space: nowrap;
+            text-align: center;
+            padding: 12px 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #64748B;
+            cursor: pointer;
+            border-bottom: 2.5px solid transparent;
+            transition: color 0.15s ease, border-color 0.15s ease;
+        }
+        .tab.active {
+            color: #059669;
+            border-bottom-color: #059669;
+        }
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 14px 16px 88px;
+            scrollbar-width: none;
+        }
+        .content::-webkit-scrollbar { display: none; }
+        .order-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+        }
+        .order-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #F1F5F9;
+        }
+        .order-code {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #0F172A;
+        }
+        .order-time {
+            font-size: 11.5px;
+            color: #94A3B8;
+            margin-left: 6px;
+            font-weight: 500;
+        }
+        .status-pill {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 9px;
+            border-radius: 9999px;
+        }
+        .st-pending { background: #FEF3C7; color: #B45309; }
+        .st-coming { background: #DBEAFE; color: #1D4ED8; }
+        .st-completed { background: #ECFDF5; color: #059669; }
+        .st-cancelled { background: #FEE2E2; color: #DC2626; }
+        .order-body {
             display: flex;
             align-items: center;
             gap: 12px;
-            margin: 20px 0;
+            margin-bottom: 12px;
         }
-
-        .divider-line {
-            flex: 1;
-            height: 1px;
-            background: #E0E0E0;
+        .order-img {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            object-fit: contain;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            padding: 4px;
+            flex-shrink: 0;
         }
-
-        .divider-text {
-            font-size: 13px;
-            color: #999;
+        .order-info { flex: 1; min-width: 0; }
+        .order-title {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: #0F172A;
+            margin-bottom: 3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
-
-        /* FAB Button */
-        .fab-btn {
-            position: absolute;
-            bottom: 100px;
-            right: 20px;
-            width: 56px;
-            height: 56px;
-            background: #75FF93;
+        .order-sub {
+            font-size: 12.5px;
+            color: #64748B;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .order-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 10px;
+            border-top: 1px solid #F1F5F9;
+        }
+        .order-price-wrap { display: flex; flex-direction: column; }
+        .order-price {
+            font-size: 15.5px;
+            font-weight: 800;
+            color: #059669;
+            font-variant-numeric: tabular-nums;
+        }
+        .order-pts {
+            font-size: 11.5px;
+            color: #64748B;
+            font-weight: 600;
+        }
+        .order-actions { display: flex; gap: 8px; }
+        .btn-sm {
+            height: 34px;
+            padding: 0 12px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
             border: none;
-            border-radius: 28px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 4px 12px rgba(117, 255, 147, 0.4);
-            transition: all 0.2s ease;
-            z-index: 50;
         }
-
-        .fab-btn:hover {
-            transform: scale(1.1);
-            box-shadow: 0 6px 16px rgba(117, 255, 147, 0.5);
+        .btn-outline {
+            background: #F1F5F9;
+            color: #0F172A;
+            border: 1px solid #E2E8F0;
         }
-
-        /* Bottom Navigation */
-        .bottom-nav {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 80px;
-            background: rgba(255, 255, 255, 0.95);
-            display: flex;
-            align-items: center;
-            justify-content: space-around;
-            border-top: 1px solid rgba(224, 224, 224, 0.5);
-            backdrop-filter: blur(10px);
+        .btn-emerald {
+            background: #059669;
+            color: #FFFFFF;
         }
-
-        .nav-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-            cursor: pointer;
-            padding: 8px;
+        .empty-state {
+            text-align: center;
+            padding: 48px 20px;
+            color: #64748B;
         }
-
-        .nav-icon {
-            width: 24px;
-            height: 24px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            color: #999;
-        }
-
-        .nav-label {
-            font-size: 12px;
-            color: #999;
-        }
-
-        .nav-item.active .nav-icon {
-            color: #75FF93;
-        }
-
-        .nav-item.active .nav-label {
-            color: #75FF93;
-        }
-
-        /* Hidden content for completed tab */
-        .tab-content {
-            display: none;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-    
-        /* Dynamic Layout Adaptor (Direct vs Iframe vs Mobile) */
-        body.direct-view-desktop {
-            background: #eef2f5 !important; /* Premium neutral background */
-            padding: 0 !important;
-            margin: 0 !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            min-height: 100vh !important;
-            height: 100vh !important;
-            overflow: hidden !important;
-        }
-        
-        body.direct-view-desktop .phone-frame {
-            width: 100% !important;
-            max-width: 450px !important; /* Perfect mobile width on desktop direct view */
-            height: 100vh !important;
-            min-height: 100vh !important;
-            background: #fff !important;
-            border-radius: 0 !important;
-            padding: 0 !important;
-            box-shadow: 0 0 30px rgba(0,0,0,0.08) !important; /* Nice sidebar shadow */
-            margin: 0 auto !important;
-            overflow: hidden !important;
-            border: none !important;
-            transform: none !important; /* Override original scale */
-        }
-        
-        body.direct-view-desktop .phone-screen {
-            border-radius: 0 !important;
-            width: 100% !important;
-            height: 100% !important;
-            background: transparent !important;
-            box-shadow: none !important;
-        }
-
-        /* If loaded inside iframe or on real mobile phone */
-        body.iframe-view, body.mobile-view {
-            margin: 0 !important;
-            padding: 0 !important;
-            background: #F8F8F8 !important;
-            display: block !important;
-            width: 100vw !important;
-            height: 100vh !important;
-            min-height: 100vh !important;
-            overflow-x: hidden !important;
-            overflow-y: auto !important;
-        }
-        
-        body.iframe-view .phone-frame, body.mobile-view .phone-frame {
-            width: 100% !important;
-            height: 100% !important;
-            min-height: 100vh !important;
-            border-radius: 0 !important;
-            padding: 0 !important;
-            box-shadow: none !important;
-            background: none !important;
-            margin: 0 !important;
-            border: none !important;
-            position: relative !important;
-            transform: none !important; /* Override original scale */
-        }
-        
-        body.iframe-view .phone-screen, body.mobile-view .phone-screen {
-            border-radius: 0 !important;
-            width: 100% !important;
-            height: 100% !important;
-            min-height: 100vh !important;
-            box-shadow: none !important;
-            background: transparent !important;
-        }
-        
-        /* Hide simulated notch/camera/indicator inside screen */
-        body.iframe-view .phone-frame::before, body.iframe-view .phone-frame::after,
-        body.mobile-view .phone-frame::before, body.mobile-view .phone-frame::after {
-            display: none !important;
-        }
-</style>
-<style id="vego-apk-mobile-override">
-  html, body {
-    width: 100% !important;
-    height: 100% !important;
-    min-height: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: #ffffff !important;
-    overflow: hidden !important;
-  }
-  .phone-frame {
-    width: 100vw !important;
-    height: 100vh !important;
-    height: 100dvh !important;
-    min-height: 100% !important;
-    max-width: none !important;
-    max-height: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    transform: none !important;
-    border: none !important;
-  }
-  .phone-screen {
-    width: 100% !important;
-    height: 100% !important;
-    border-radius: 0 !important;
-  }
-  .status-bar {
-    opacity: 0 !important;
-    pointer-events: none !important;
-    height: 16px !important;
-  }
-</style>
-<script src="../../../vego-sync.js"></script>
-<link rel="stylesheet" href="../../../vego-ui.css">
+        .empty-state h3 { font-size: 16px; color: #0F172A; margin-bottom: 6px; }
+        .empty-state p { font-size: 13px; margin-bottom: 18px; }
+        .bottom-nav { height: 68px; }
+    </style>
+    <style id="vego-apk-mobile-override">
+      html, body { width: 100% !important; height: 100% !important; min-height: 100% !important; margin: 0 !important; padding: 0 !important; background: #F8FAFC !important; overflow: hidden !important; }
+      .phone-frame { width: 100vw !important; height: 100vh !important; height: 100dvh !important; min-height: 100% !important; max-width: none !important; max-height: none !important; margin: 0 !important; padding: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; transform: none !important; border: none !important; }
+      .phone-screen { width: 100% !important; height: 100% !important; border-radius: 0 !important; }
+    </style>
+    <script src="../../../vego-sync.js"></script>
+    <script src="../../../vego-data.js"></script>
+    <script src="../../../vego-nav.js"></script>
+    <link rel="stylesheet" href="../../../vego-ui.css">
 </head>
 <body>
     <div class="phone-frame">
         <div class="phone-screen">
-            <!-- Status Bar -->
-            <div class="status-bar">
-                <div>9:41</div>
-                <div class="status-icons">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-            </div>
-
-            <!-- Header -->
             <div class="header">
                 <h1 class="header-title">Hoạt động</h1>
-                <div class="tabs">
-                    <button class="tab active"onclick="switchTab('pending')">Đang chờ</button>
-                    <button class="tab"onclick="switchTab('completed')">Đã hoàn tất</button>
+                <button type="button" class="history-btn" onclick="window.location.href='transaction-history.html'">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    Lịch sử ví
+                </button>
+            </div>
+
+            <div class="impact-strip">
+                <div class="impact-box">
+                    <div class="impact-val" id="statCount">0</div>
+                    <div class="impact-lbl">Đơn bán</div>
+                </div>
+                <div class="impact-box">
+                    <div class="impact-val" id="statIncome">0đ</div>
+                    <div class="impact-lbl">Thu nhập</div>
+                </div>
+                <div class="impact-box">
+                    <div class="impact-val" id="statPoints">0</div>
+                    <div class="impact-lbl">VePoints</div>
                 </div>
             </div>
 
-            <!-- Content -->
-            <div class="content">
-                <!-- Pending Tab -->
-                <div class="tab-content active"id="pending-content">
-                    <!-- Alert Box -->
-                    <div class="alert-box">
-                        <div class="alert-icon">!</div>
-                        <div class="alert-content">
-                            <div class="alert-title">Lưu ý thu gom</div>
-                            <div class="alert-text">Vui lòng phân loại rác trước khi người thu gom đến để quá trình diễn ra nhanh chóng</div>
-                        </div>
-                    </div>
-
-                    <!-- Activity Card 1 -->
-                    <div class="activity-card"onclick="viewOrderDetail('finding')">
-                        <img src="../../../assets/images/giaybaocu.png"alt="Giấy vụn"class="activity-image">
-                        <div class="activity-info">
-                            <div class="activity-header">
-                                <div class="activity-title">Thu gom giấy vụn</div>
-                                <div class="activity-price">35.000 đ</div>
-                            </div>
-                            <div class="activity-address">123 Nguyễn Trãi, Q1</div>
-                            <div class="status-finding activity-status">
-                                 Đang tìm người thu gom
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Activity Card 2 -->
-                    <div class="activity-card"onclick="viewOrderDetail('coming')">
-                        <img src="../../../assets/images/volonbia.png"alt="Vỏ lon bia"class="activity-image">
-                        <div class="activity-info">
-                            <div class="activity-header">
-                                <div class="activity-title">Vỏ lon bia</div>
-                                <div class="activity-price">105.000 đ</div>
-                            </div>
-                            <div class="activity-address">Tại nhà</div>
-                            <div class="status-coming activity-status">
-                                 Người thu gom đang đến
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Divider -->
-                    <div class="divider">
-                        <div class="divider-line"></div>
-                        <div class="divider-text">Gần đây</div>
-                        <div class="divider-line"></div>
-                    </div>
-
-                    <!-- New Orders Container -->
-                    <div id="new-orders-container"></div>
-
-                    <!-- Activity Card 3 - Original -->
-                    <div class="activity-card"id="approved-card"onclick="viewOrderDetail('approved')">
-                        <img src="../../../assets/images/satvun.png"alt="Sắt vụn"class="activity-image">
-                        <div class="activity-info">
-                            <div class="activity-header">
-                                <div class="activity-title">Sắt vụn & Nhựa</div>
-                                <div class="activity-price">24.000 đ</div>
-                            </div>
-                            <div class="activity-address">45 Lê Lợi, Q1</div>
-                            <div class="status-approved activity-status">
-                                 Đang duyệt
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Completed Tab -->
-                <div class="tab-content"id="completed-content">
-                    <!-- Activity Card 1 - Completed -->
-                    <div class="activity-card"onclick="viewOrderDetail('completed')">
-                        <img src="../../../assets/images/giaybaocu.png"alt="Giấy báo cũ"class="activity-image">
-                        <div class="activity-info">
-                            <div class="activity-header">
-                                <div class="activity-title">Giấy báo cũ</div>
-                                <div class="activity-price">35.000 đ</div>
-                            </div>
-                            <div class="activity-address">123 Nguyễn Trãi, Q1</div>
-                            <div class="status-completed activity-status">
-                                 Đã hoàn thành
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Activity Card 2 - Completed -->
-                    <div class="activity-card"onclick="viewOrderDetail('completed')">
-                        <img src="../../../assets/images/volonbia.png"alt="Vỏ lon bia"class="activity-image">
-                        <div class="activity-info">
-                            <div class="activity-header">
-                                <div class="activity-title">Vỏ lon bia</div>
-                                <div class="activity-price">35.000 đ</div>
-                            </div>
-                            <div class="activity-address">Tại nhà</div>
-                            <div class="status-completed activity-status">
-                                 Đã hoàn thành
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Activity Card 3 - Completed -->
-                    <div class="activity-card"onclick="viewOrderDetail('completed')">
-                        <img src="../../../assets/images/satvun.png"alt="Sắt vụn & Nhựa"class="activity-image">
-                        <div class="activity-info">
-                            <div class="activity-header">
-                                <div class="activity-title">Sắt vụn & Nhựa</div>
-                                <div class="activity-price">15.000 đ</div>
-                            </div>
-                            <div class="activity-address">45 Lê Lợi, Q1</div>
-                            <div class="status-completed activity-status">
-                                 Đã hoàn thành
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Activity Card 4 - Completed -->
-                    <div class="activity-card"onclick="viewOrderDetail('completed')">
-                        <img src="../../../assets/images/giaybaocu.png"alt="Đồ điện tử hỏng"class="activity-image">
-                        <div class="activity-info">
-                            <div class="activity-header">
-                                <div class="activity-title">Đồ điện tử hỏng</div>
-                                <div class="activity-price">125.000 đ</div>
-                            </div>
-                            <div class="activity-address">21 Lê Lợi, Q1</div>
-                            <div class="status-completed activity-status">
-                                 Đã hoàn thành
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="tabs">
+                <div class="tab active" data-filter="all">Tất cả</div>
+                <div class="tab" data-filter="processing">Đang xử lý</div>
+                <div class="tab" data-filter="completed">Hoàn thành</div>
+                <div class="tab" data-filter="cancelled">Đã hủy</div>
             </div>
 
-            <!-- FAB Button -->
-            <button class="fab-btn"onclick="createNewActivity()">
-                <svg width="28"height="28"viewBox="0 0 24 24"fill="none">
-                    <path d="M12 5v14M5 12h14"stroke="#333"stroke-width="2.5"stroke-linecap="round"/>
-                </svg>
-            </button>
+            <div class="content" id="ordersContainer"></div>
 
-            <!-- Bottom Navigation -->
-            <div class="bottom-nav">
-                <div class="nav-item" onclick="navigateTo('../Home/home-map.html')">
-                    <div class="nav-icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                </div>
-                    <div class="nav-label">Trang chủ</div>
-                </div>
-                <div class="nav-item active">
-                    <div class="nav-icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>
-                </div>
-                    <div class="nav-label">Hoạt động</div>
-                </div>
-                <div class="nav-item" onclick="navigateTo('../Home/messages.html')">
-                    <div class="nav-icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                </div>
-                    <div class="nav-label">Tin nhắn</div>
-                </div>
-                <div class="nav-item" onclick="navigateTo('../Rewards/RewardsScreen.html')">
-                    <div class="nav-icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
-                </div>
-                    <div class="nav-label">Ưu đãi</div>
-                </div>
-                <div class="nav-item" onclick="navigateTo('../Profile/account.html')">
-                    <div class="nav-icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                </div>
-                    <div class="nav-label">Tài khoản</div>
-                </div>
-            </div>
+            <div class="bottom-nav"></div>
         </div>
     </div>
 
     <script>
-        // Check if there are any canceled orders
-        const canceledOrder = sessionStorage.getItem('canceledOrder');
-
-        // Auto-switch tab if URL param present
-        window.addEventListener('DOMContentLoaded', () => {
-            const params = new URLSearchParams(window.location.search);
-            if (params.get('tab') === 'completed') {
-                document.querySelectorAll('.tab').forEach(t =>t.classList.remove('active'));
-                document.querySelectorAll('.tab-content').forEach(c =>c.classList.remove('active'));
-                document.querySelector('.tab:last-child').classList.add('active');
-                document.getElementById('completed-content').classList.add('active');
+        const SAMPLE_ORDERS = [
+            {
+                id: 'VG-9928341',
+                status: 'completed',
+                time: 'Hôm nay, 14:00',
+                locationName: 'Vựa ve chai Hà Đông',
+                locationAddress: '123 Đường Hà Huy Tập, Hà Đông, Hà Nội',
+                materials: [{ name: 'Giấy báo cũ', weight: 5, unitPrice: 6000, total: 30000, image: '../../../assets/images/giaybaocu.png' }],
+                total: 30000
+            },
+            {
+                id: 'VG-9928118',
+                status: 'coming',
+                time: 'Hôm nay, 09:30',
+                locationName: 'Thu mua phế liệu Quang Trung',
+                locationAddress: '456 Quang Trung, Hà Đông, Hà Nội',
+                materials: [{ name: 'Vỏ lon bia', weight: 3, unitPrice: 30000, total: 90000, image: '../../../assets/images/volonbia.png' }],
+                total: 90000
+            },
+            {
+                id: 'VG-9927802',
+                status: 'pending',
+                time: 'Hôm qua, 16:15',
+                locationName: 'Điểm thu gom Eco Hà Nội',
+                locationAddress: '789 Nguyễn Trãi, Hà Đông, Hà Nội',
+                materials: [{ name: 'Sắt vụn & Nhựa', weight: 4, unitPrice: 12000, total: 48000, image: '../../../assets/images/satvun.png' }],
+                total: 48000
             }
-        });
+        ];
 
-        function switchTab(tab) {
-            // Update tab buttons
-            document.querySelectorAll('.tab').forEach(t =>t.classList.remove('active'));
-            event.target.classList.add('active');
-            
-            // Update content
-            document.querySelectorAll('.tab-content').forEach(c =>c.classList.remove('active'));
-            document.getElementById(tab + '-content').classList.add('active');
+        let activeFilter = 'all';
+
+        function getStatusMeta(status) {
+            if (status === 'completed') return { cls: 'st-completed', text: 'Hoàn thành', group: 'completed' };
+            if (status === 'cancelled' || status === 'rejected') return { cls: 'st-cancelled', text: 'Đã hủy', group: 'cancelled' };
+            if (status === 'coming' || status === 'approved') return { cls: 'st-coming', text: 'Đang đến lấy', group: 'processing' };
+            return { cls: 'st-pending', text: 'Đang duyệt', group: 'processing' };
         }
 
-        function createNewActivity() {
-            // Add fade out animation
-            document.body.style.transition = 'opacity 0.3s ease';
-            document.body.style.opacity = '0';
-            
-            setTimeout(() => {
-                window.location.href = '../Home/home-map.html';
-            }, 300);
-        }
-
-        function navigateTo(page) {
-            // Add fade out animation
-            document.body.style.transition = 'opacity 0.3s ease';
-            document.body.style.opacity = '0';
-            
-            setTimeout(() => {
-                window.location.href = page;
-            }, 300);
-        }
-
-        function viewOrderDetail(status) {
-            // Add fade out animation
-            document.body.style.transition = 'opacity 0.3s ease';
-            document.body.style.opacity = '0';
-            
-            setTimeout(() => {
-                window.location.href = `order-detail.html?status=${status}`;
-            }, 300);
-        }
-
-        // Hide canceled order if exists
-        window.onload = function() {
-            // Check for canceled order
-            if (canceledOrder === 'approved') {
-                const approvedCard = document.getElementById('approved-card');
-                if (approvedCard) {
-                    approvedCard.style.display = 'none';
-                }
+        function getOrdersList() {
+            let stored = [];
+            try { stored = JSON.parse(localStorage.getItem('vegoOrders') || '[]'); } catch (e) {}
+            const currentUser = JSON.parse(localStorage.getItem('vego_current_user') || 'null');
+            if (stored.length > 0 && currentUser && currentUser.username) {
+                const mine = stored.filter(o => !o.username || o.username === 'guest' || o.username === currentUser.username);
+                if (mine.length > 0) return mine;
             }
+            return stored.length > 0 ? stored : SAMPLE_ORDERS;
+        }
 
-            // Load and display all new orders from localStorage
-            const currentUsername = localStorage.getItem('vego_current_user') || 'demo';
-            const allOrdersRaw = JSON.parse(localStorage.getItem('vegoOrders') || '[]');
-            
-            // Filter user orders: demo user sees mock + own, other users see only their own
-            const allOrders = allOrdersRaw.filter(order => {
-                if (currentUsername === 'demo') {
-                    return !order.username || order.username === 'demo';
-                } else {
-                    return order.username === currentUsername;
-                }
+        function renderStats(orders) {
+            const completed = orders.filter(o => o.status === 'completed');
+            const totalIncome = completed.reduce((s, o) => s + (Number(o.total || o.estimatedValue) || 0), 0);
+            document.getElementById('statCount').textContent = orders.length;
+            document.getElementById('statIncome').textContent = totalIncome.toLocaleString('vi-VN') + 'đ';
+            const pts = window.VegoData ? window.VegoData.getPoints() : parseInt(localStorage.getItem('userPoints') || '2000', 10);
+            document.getElementById('statPoints').textContent = pts.toLocaleString('vi-VN');
+        }
+
+        function renderOrders() {
+            const allOrders = getOrdersList();
+            renderStats(allOrders);
+
+            const filtered = allOrders.filter(o => {
+                if (activeFilter === 'all') return true;
+                return getStatusMeta(o.status).group === activeFilter;
             });
 
-            // Adjust mock visibility for new users
-            if (currentUsername !== 'demo') {
-                const staticCards = document.querySelectorAll('.activity-card');
-                staticCards.forEach(card => {
-                    const clickAttr = card.getAttribute('onclick') || '';
-                    if (clickAttr.startsWith('viewOrderDetail(')) {
-                        card.style.display = 'none';
-                    }
-                });
-                const divider = document.querySelector('.divider');
-                if (divider) divider.style.display = 'none';
-                
-                if (allOrders.length === 0) {
-                    const pendingContent = document.getElementById('pending-content');
-                    const completedContent = document.getElementById('completed-content');
-                    const emptyStateHtml = `
-                        <div class="empty-state"style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 20px; text-align: center; color: #999;">
-                            <div style="font-size: 64px; margin-bottom: 16px;"></div>
-                            <div style="font-size: 16px; font-weight: 600; color: #333; margin-bottom: 8px;">Không có hoạt động nào</div>
-                            <div style="font-size: 13px; color: #999;">Bạn chưa có hoạt động thu gom phế liệu nào gần đây.</div>
-                        </div>
-                    `;
-                    const alertBox = pendingContent.querySelector('.alert-box');
-                    pendingContent.innerHTML = '';
-                    if (alertBox) pendingContent.appendChild(alertBox);
-                    const emptyDivPending = document.createElement('div');
-                    emptyDivPending.innerHTML = emptyStateHtml;
-                    pendingContent.appendChild(emptyDivPending);
-                    
-                    completedContent.innerHTML = emptyStateHtml;
-                }
+            const container = document.getElementById('ordersContainer');
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <h3>Chưa có đơn hàng nào</h3>
+                        <p>Hãy quét phế liệu hoặc chọn điểm thu gom gần bạn để tạo đơn đầu tiên.</p>
+                        <button type="button" class="btn-sm btn-emerald" style="height:42px;padding:0 18px;" onclick="window.location.href='../Home/home-map.html'">Tìm điểm thu gom</button>
+                    </div>
+                `;
+                return;
             }
 
-            const container = document.getElementById('new-orders-container');
-            
-            if (allOrders.length >0) {
-                allOrders.forEach(order => {
-                    // Get primary material for display
-                    const primaryMaterial = order.materials && order.materials.length >0 
-                        ? order.materials[0] 
-                        : { name: 'Phế liệu', image: '../../../assets/images/giaybaocu.png' };
-                    
-                    // Create material names string - show all materials
-                    const materialNames = order.materials && order.materials.length >0
-                        ? order.materials.map(m =>m.name).join(', ')
-                        : 'Phế liệu';
-                    
-                    // Create material details string (name + weight)
-                    const materialDetails = order.materials && order.materials.length >0
-                        ? order.materials.map(m => `${m.name} ${m.weight}kg`).join(', ')
-                        : 'Phế liệu';
-                    
-                    const orderCard = document.createElement('div');
-                    orderCard.className = 'activity-card';
-                    orderCard.onclick = function() { 
-                        viewOrderDetailWithData(order); 
-                    };
-                    let statusText = order.statusText || 'Đang duyệt';
-                    let statusClass = order.statusClass || 'status-approved';
-                    let statusIcon = order.statusIcon || '';
-                    
-                    if (order.status === 'approved') {
-                        statusText = 'Đã duyệt';
-                        statusClass = 'status-coming';
-                        statusIcon = '';
-                    } else if (order.status === 'completed') {
-                        statusText = 'Đã hoàn thành';
-                        statusClass = 'status-completed';
-                        statusIcon = '';
-                    } else if (order.status === 'cancelled') {
-                        statusText = 'Đã hủy';
-                        statusClass = 'status-cancelled';
-                        statusIcon = '';
-                    } else if (order.status === 'collecting') {
-                        statusText = 'Đang thu gom';
-                        statusClass = 'status-coming';
-                        statusIcon = '';
-                    } else if (order.status === 'pending') {
-                        statusText = 'Đang duyệt';
-                        statusClass = 'status-approved';
-                        statusIcon = '';
-                    }
+            container.innerHTML = filtered.map((order, idx) => {
+                const meta = getStatusMeta(order.status);
+                const mats = Array.isArray(order.materials) && order.materials.length > 0
+                    ? order.materials
+                    : [{ name: order.materialName || 'Phế liệu tổng hợp', weight: order.weight || 2, image: '../../../assets/images/giaybaocu.png' }];
+                const img = mats[0].image || '../../../assets/images/giaybaocu.png';
+                const matSummary = mats.map(m => `${m.name} (${m.weight || 1}kg)`).join(', ');
+                const total = Number(order.total || order.estimatedValue || 30000);
+                const pts = Math.max(10, Math.round(total / 1000));
+                const code = String(order.id || ('VG-' + (1000 + idx))).replace(/^#/, '');
+                const timeStr = order.time || (order.timestamp ? new Date(order.timestamp).toLocaleDateString('vi-VN') : 'Gần đây');
 
-                    orderCard.innerHTML = `
-                        <img src="${primaryMaterial.image}" 
-                             alt="${materialNames}" 
-                             class="activity-image"
-                             onerror="this.src='../../../assets/images/giaybaocu.png'">
-                        <div class="activity-info">
-                            <div class="activity-header">
-                                <div class="activity-title">${materialDetails}</div>
-                                <div class="activity-price">${order.total.toLocaleString('vi-VN')} đ</div>
+                return `
+                    <div class="order-card" data-idx="${idx}">
+                        <div class="order-top">
+                            <div>
+                                <span class="order-code">#${code}</span>
+                                <span class="order-time">• ${timeStr}</span>
                             </div>
-                            <div class="activity-address">${order.locationAddress}</div>
-                            <div class="${statusClass} activity-status">
-                                ${statusIcon} ${statusText}
+                            <span class="status-pill ${meta.cls}">${meta.text}</span>
+                        </div>
+                        <div class="order-body">
+                            <img src="${img}" alt="Phế liệu" class="order-img" onerror="this.src='../../../assets/images/giaybaocu.png'">
+                            <div class="order-info">
+                                <div class="order-title">${order.locationName || 'Điểm thu gom VeGo'}</div>
+                                <div class="order-sub">${matSummary}</div>
+                                <div class="order-sub" style="color:#94A3B8;margin-top:2px;">${order.locationAddress || 'Thu gom tại điểm'}</div>
                             </div>
                         </div>
-                    `;
-                    
-                    container.appendChild(orderCard);
-                });
-            }
-        };
+                        <div class="order-foot">
+                            <div class="order-price-wrap">
+                                <span class="order-price">${total.toLocaleString('vi-VN')}đ</span>
+                                <span class="order-pts">+${pts} VePoints</span>
+                            </div>
+                            <div class="order-actions">
+                                <button type="button" class="btn-sm btn-outline" onclick="event.stopPropagation(); openOrder(${idx})">Chi tiết</button>
+                                ${order.status === 'completed' ? `<button type="button" class="btn-sm btn-emerald" onclick="event.stopPropagation(); window.location.href='../Home/home-map.html'">Bán lại</button>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
 
-        function viewOrderDetailWithData(order) {
-            // Save order data to sessionStorage for detail page
+            window.__renderedOrders = filtered;
+            container.querySelectorAll('.order-card').forEach(card => {
+                card.addEventListener('click', function () {
+                    openOrder(parseInt(this.getAttribute('data-idx'), 10));
+                });
+            });
+        }
+
+        function openOrder(idx) {
+            const order = (window.__renderedOrders || [])[idx];
+            if (!order) return;
             sessionStorage.setItem('currentOrderDetail', JSON.stringify(order));
-            
-            // Add fade out animation
-            document.body.style.transition = 'opacity 0.3s ease';
-            document.body.style.opacity = '0';
-            
-            setTimeout(() => {
-                window.location.href = `order-detail.html?status=${order.status}&custom=true`;
-            }, 300);
+            window.location.href = `order-detail.html?status=${order.status || 'pending'}&custom=true`;
         }
-    </script>
 
-    <!-- Script to dynamically adapt layout (Direct View vs Iframe View vs Mobile View) -->
-    <script>
-    (function() {
-        function adaptLayout() {
-            const isIframe = window.self !== window.top;
-            const isMobile = window.innerWidth <= 768;
-            
-            // Clear any previously set view classes
-            document.body.classList.remove('direct-view-desktop', 'iframe-view', 'mobile-view');
-            
-            if (isIframe) {
-                document.body.classList.add('iframe-view');
-            } else if (isMobile) {
-                document.body.classList.add('mobile-view');
-            } else {
-                document.body.classList.add('direct-view-desktop');
-            }
-        }
-        
-        // Run on load and resize
-        window.addEventListener('DOMContentLoaded', adaptLayout);
-        window.addEventListener('resize', adaptLayout);
-        adaptLayout(); // run immediately
-    })();
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function () {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                activeFilter = this.getAttribute('data-filter');
+                renderOrders();
+            });
+        });
+
+        window.addEventListener('vego:sync', renderOrders);
+        window.onload = function () {
+            if (window.renderVegoBottomNav) window.renderVegoBottomNav('activity');
+            renderOrders();
+        };
     </script>
 </body>
 </html>

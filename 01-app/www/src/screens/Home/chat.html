@@ -2,790 +2,336 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"content="width=device-width, initial-scale=1.0">
-    <title>VeGo - Chat</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>VeGo - Trò chuyện</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+            background: #F8FAFC;
             min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
+            color: #0F172A;
         }
-
-        .phone-frame {
-            width: 375px;
-            height: 812px;
-            background: #000;
-            border-radius: 40px;
-            padding: 8px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-            position: relative;
-            transform: scale(0.8);
-            transform-origin: center center;
-            flex-shrink: 0;
-            margin: -81px 0;
-        }
-
+        .phone-frame { width: 100%; height: 100vh; position: relative; }
         .phone-screen {
             width: 100%;
             height: 100%;
-            background: #F5F5F5;
-            border-radius: 32px;
-            overflow: hidden;
-            position: relative;
+            background: #F8FAFC;
             display: flex;
             flex-direction: column;
+            overflow: hidden;
         }
-
-        /* Status Bar */
-        .status-bar {
-            padding: 12px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 15px;
-            font-weight: 600;
-            background: white;
-        }
-
-        .status-icons {
-            display: flex;
-            gap: 4px;
-        }
-
-        /* Header */
-        .header {
-            background: white;
-            padding: 12px 20px;
+        .chat-header {
+            background: #FFFFFF;
+            padding: 12px 14px;
             display: flex;
             align-items: center;
-            gap: 12px;
-            border-bottom: 1px solid #F0F0F0;
-        }
-
-        .back-btn {
-            width: 36px;
-            height: 36px;
-            background: transparent;
-            border: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-        }
-
-        .location-avatar {
-            width: 44px;
-            height: 44px;
-            background: #75FF93;
-            border-radius: 22px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
+            gap: 10px;
+            border-bottom: 1px solid #E2E8F0;
             flex-shrink: 0;
         }
-
-        .location-info {
-            flex: 1;
+        .back-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            border: 1px solid #E2E8F0;
+            background: #FFFFFF;
+            color: #0F172A;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
         }
-
-        .location-name {
-            font-size: 16px;
-            font-weight: 600;
-            color: #333;
+        .shop-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 1px solid #E2E8F0;
+            flex-shrink: 0;
         }
-
-        .location-status {
+        .shop-info { flex: 1; min-width: 0; }
+        .shop-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: #0F172A;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .shop-status {
+            display: flex;
+            align-items: center;
+            gap: 5px;
             font-size: 12px;
-            color: #4CAF50;
+            color: #059669;
+            font-weight: 600;
         }
-
-        /* Chat Messages */
-        .chat-container {
+        .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #10B981; }
+        .detail-btn {
+            padding: 7px 11px;
+            border-radius: 10px;
+            border: none;
+            background: #ECFDF5;
+            color: #059669;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .messages-area {
             flex: 1;
             overflow-y: auto;
-            padding: 16px 20px;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-        }
-
-        .chat-container::-webkit-scrollbar {
-            display: none;
-        }
-
-        .date-divider {
-            text-align: center;
-            margin: 16px 0;
-        }
-
-        .date-text {
-            display: inline-block;
-            padding: 4px 12px;
-            background: rgba(0, 0, 0, 0.1);
-            border-radius: 12px;
-            font-size: 12px;
-            color: #666;
-        }
-
-        .message {
+            padding: 16px;
             display: flex;
-            margin-bottom: 12px;
-            animation: slideIn 0.3s ease;
+            flex-direction: column;
+            gap: 10px;
+            scrollbar-width: none;
         }
-
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .messages-area::-webkit-scrollbar { display: none; }
+        .msg-row {
+            display: flex;
+            flex-direction: column;
+            max-width: 80%;
         }
-
-        .message.sent {
-            justify-content: flex-end;
+        .msg-row.sent { align-self: flex-end; align-items: flex-end; }
+        .msg-row.received { align-self: flex-start; align-items: flex-start; }
+        .bubble {
+            padding: 10px 14px;
+            border-radius: 16px;
+            font-size: 14px;
+            line-height: 1.45;
+            white-space: pre-line;
         }
-
-        .message.received {
-            justify-content: flex-start;
-        }
-
-        .message-bubble {
-            max-width: 70%;
-            padding: 12px 16px;
-            border-radius: 18px;
-            position: relative;
-        }
-
-        .message.sent .message-bubble {
-            background: #75FF93;
-            color: #333;
+        .msg-row.sent .bubble {
+            background: #059669;
+            color: #FFFFFF;
             border-bottom-right-radius: 4px;
         }
-
-        .message.received .message-bubble {
-            background: white;
-            color: #333;
+        .msg-row.received .bubble {
+            background: #FFFFFF;
+            color: #0F172A;
+            border: 1px solid #E2E8F0;
             border-bottom-left-radius: 4px;
         }
-
-        .message-text {
-            font-size: 15px;
-            line-height: 1.4;
-            word-wrap: break-word;
+        .msg-time {
+            font-size: 10.5px;
+            color: #94A3B8;
+            margin-top: 3px;
+            padding: 0 4px;
         }
-
-        .message-time {
-            font-size: 11px;
-            color: #999;
-            margin-top: 4px;
-            text-align: right;
-        }
-
-        .message.received .message-time {
-            text-align: left;
-        }
-
-        /* Quick Replies */
         .quick-replies {
-            padding: 12px 20px;
-            background: white;
-            border-top: 1px solid #F0F0F0;
             display: flex;
             gap: 8px;
+            padding: 8px 14px;
             overflow-x: auto;
+            background: #FFFFFF;
+            border-top: 1px solid #F1F5F9;
             scrollbar-width: none;
-            -ms-overflow-style: none;
+            flex-shrink: 0;
         }
-
-        .quick-replies::-webkit-scrollbar {
-            display: none;
-        }
-
-        .quick-reply-btn {
-            padding: 8px 16px;
-            background: #F5F5F5;
-            border: 1px solid #E0E0E0;
-            border-radius: 20px;
-            font-size: 14px;
-            color: #333;
+        .quick-replies::-webkit-scrollbar { display: none; }
+        .quick-btn {
+            padding: 7px 12px;
+            border-radius: 9999px;
+            border: 1px solid #E2E8F0;
+            background: #F8FAFC;
+            color: #334155;
+            font-size: 12.5px;
+            font-weight: 600;
             white-space: nowrap;
             cursor: pointer;
-            transition: all 0.2s ease;
         }
-
-        .quick-reply-btn:hover {
-            background: #75FF93;
-            border-color: #75FF93;
-        }
-
-        /* Input Area */
-        .input-area {
-            padding: 12px 20px;
-            background: white;
-            border-top: 1px solid #F0F0F0;
+        .quick-btn:active { background: #ECFDF5; border-color: #059669; color: #059669; }
+        .input-bar {
+            background: #FFFFFF;
+            padding: 10px 14px 14px;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 8px;
+            border-top: 1px solid #E2E8F0;
+            flex-shrink: 0;
         }
-
-        .attach-btn {
-            width: 36px;
-            height: 36px;
-            background: transparent;
-            border: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            color: #666;
-        }
-
-        .message-input {
+        .msg-input {
             flex: 1;
-            padding: 10px 16px;
-            background: #F5F5F5;
-            border: none;
-            border-radius: 20px;
-            font-size: 15px;
+            height: 44px;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 0 14px;
+            font-size: 14px;
+            color: #0F172A;
             outline: none;
         }
-
+        .msg-input:focus { border-color: #059669; background: #FFFFFF; }
         .send-btn {
-            width: 36px;
-            height: 36px;
-            background: #75FF93;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
             border: none;
-            border-radius: 18px;
+            background: #059669;
+            color: #FFFFFF;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            transition: all 0.2s ease;
+            flex-shrink: 0;
         }
-
-        .send-btn:hover {
-            transform: scale(1.1);
-        }
-
-        .send-btn:disabled {
-            background: #E0E0E0;
-            cursor: not-allowed;
-        }
-    
-        /* Dynamic Layout Adaptor (Direct vs Iframe vs Mobile) */
-        body.direct-view-desktop {
-            background: #eef2f5 !important; /* Premium neutral background */
-            padding: 0 !important;
-            margin: 0 !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            min-height: 100vh !important;
-            height: 100vh !important;
-            overflow: hidden !important;
-        }
-        
-        body.direct-view-desktop .phone-frame {
-            width: 100% !important;
-            max-width: 450px !important; /* Perfect mobile width on desktop direct view */
-            height: 100vh !important;
-            min-height: 100vh !important;
-            background: #fff !important;
-            border-radius: 0 !important;
-            padding: 0 !important;
-            box-shadow: 0 0 30px rgba(0,0,0,0.08) !important; /* Nice sidebar shadow */
-            margin: 0 auto !important;
-            overflow: hidden !important;
-            border: none !important;
-            transform: none !important; /* Override original scale */
-        }
-        
-        body.direct-view-desktop .phone-screen {
-            border-radius: 0 !important;
-            width: 100% !important;
-            height: 100% !important;
-            background: transparent !important;
-            box-shadow: none !important;
-        }
-
-        /* If loaded inside iframe or on real mobile phone */
-        body.iframe-view, body.mobile-view {
-            margin: 0 !important;
-            padding: 0 !important;
-            background: #F8F8F8 !important;
-            display: block !important;
-            width: 100vw !important;
-            height: 100vh !important;
-            min-height: 100vh !important;
-            overflow-x: hidden !important;
-            overflow-y: auto !important;
-        }
-        
-        body.iframe-view .phone-frame, body.mobile-view .phone-frame {
-            width: 100% !important;
-            height: 100% !important;
-            min-height: 100vh !important;
-            border-radius: 0 !important;
-            padding: 0 !important;
-            box-shadow: none !important;
-            background: none !important;
-            margin: 0 !important;
-            border: none !important;
-            position: relative !important;
-            transform: none !important; /* Override original scale */
-        }
-        
-        body.iframe-view .phone-screen, body.mobile-view .phone-screen {
-            border-radius: 0 !important;
-            width: 100% !important;
-            height: 100% !important;
-            min-height: 100vh !important;
-            box-shadow: none !important;
-            background: transparent !important;
-        }
-        
-        /* Hide simulated notch/camera/indicator inside screen */
-        body.iframe-view .phone-frame::before, body.iframe-view .phone-frame::after,
-        body.mobile-view .phone-frame::before, body.mobile-view .phone-frame::after {
-            display: none !important;
-        }
-</style>
-<style id="vego-apk-mobile-override">
-  html, body {
-    width: 100% !important;
-    height: 100% !important;
-    min-height: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: #ffffff !important;
-    overflow: hidden !important;
-  }
-  .phone-frame {
-    width: 100vw !important;
-    height: 100vh !important;
-    height: 100dvh !important;
-    min-height: 100% !important;
-    max-width: none !important;
-    max-height: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    transform: none !important;
-    border: none !important;
-  }
-  .phone-screen {
-    width: 100% !important;
-    height: 100% !important;
-    border-radius: 0 !important;
-  }
-  .status-bar {
-    opacity: 0 !important;
-    pointer-events: none !important;
-    height: 16px !important;
-  }
-</style>
-<script src="../../../vego-sync.js"></script>
-<link rel="stylesheet" href="../../../vego-ui.css">
+    </style>
+    <style id="vego-apk-mobile-override">
+      html, body { width: 100% !important; height: 100% !important; min-height: 100% !important; margin: 0 !important; padding: 0 !important; background: #F8FAFC !important; overflow: hidden !important; }
+      .phone-frame { width: 100vw !important; height: 100vh !important; height: 100dvh !important; min-height: 100% !important; max-width: none !important; max-height: none !important; margin: 0 !important; padding: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; transform: none !important; border: none !important; }
+      .phone-screen { width: 100% !important; height: 100% !important; border-radius: 0 !important; }
+    </style>
+    <script src="../../../vego-sync.js"></script>
+    <script src="../../../vego-data.js"></script>
+    <script src="../../../vego-nav.js"></script>
+    <link rel="stylesheet" href="../../../vego-ui.css">
 </head>
 <body>
     <div class="phone-frame">
         <div class="phone-screen">
-            <!-- Status Bar -->
-            <div class="status-bar">
-                <div>9:41</div>
-                <div class="status-icons">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-            </div>
-
-            <!-- Header -->
-            <div class="header">
-                <button class="back-btn"onclick="goBack()">
-                    <svg width="24"height="24"viewBox="0 0 24 24"fill="none">
-                        <path d="M15 18l-6-6 6-6"stroke="#333"stroke-width="2"stroke-linecap="round"/>
-                    </svg>
+            <div class="chat-header">
+                <button type="button" class="back-btn" onclick="goBack()" aria-label="Quay lại">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
                 </button>
-                <div class="location-avatar"></div>
-                <div class="location-info">
-                    <div class="location-name"id="locationName">Vựa ve chai Hà Đông</div>
-                    <div class="location-status">● Đang hoạt động</div>
+                <img id="shopAvatar" src="../../../assets/images/locations/station-1.jpg" alt="Cơ sở" class="shop-avatar">
+                <div class="shop-info">
+                    <div class="shop-name" id="shopName">Vựa ve chai Hà Đông</div>
+                    <div class="shop-status"><span class="status-dot"></span>Đang hoạt động</div>
                 </div>
+                <button type="button" class="detail-btn" onclick="openStationDetail()">Bán ngay</button>
             </div>
 
-            <!-- Chat Container -->
-            <div class="chat-container"id="chatContainer">
-                <div class="date-divider">
-                    <span class="date-text">Hôm nay</span>
-                </div>
-            </div>
+            <div class="messages-area" id="messagesArea"></div>
 
-            <!-- Quick Replies -->
             <div class="quick-replies">
-                <button class="quick-reply-btn"onclick="sendQuickReply('Giá hôm nay?')">Giá hôm nay?</button>
-                <button class="quick-reply-btn"onclick="sendQuickReply('Địa chỉ ở đâu?')">Địa chỉ ở đâu?</button>
-                <button class="quick-reply-btn"onclick="sendQuickReply('Mở cửa mấy giờ?')">Mở cửa mấy giờ?</button>
+                <button type="button" class="quick-btn" onclick="sendQuick('Giá hôm nay?')">Giá hôm nay?</button>
+                <button type="button" class="quick-btn" onclick="sendQuick('Địa chỉ ở đâu?')">Địa chỉ ở đâu?</button>
+                <button type="button" class="quick-btn" onclick="sendQuick('Mở cửa mấy giờ?')">Mở cửa mấy giờ?</button>
+                <button type="button" class="quick-btn" onclick="sendQuick('Có thu gom tận nhà không?')">Thu gom tận nhà?</button>
             </div>
 
-            <!-- Input Area -->
-            <div class="input-area">
-                <button class="attach-btn">
-                    <svg width="24"height="24"viewBox="0 0 24 24"fill="currentColor">
-                        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
-                    </svg>
-                </button>
-                <input type="text"class="message-input"id="messageInput"placeholder="Nhập tin nhắn..." />
-                <button class="send-btn"id="sendBtn"onclick="sendMessage()">
-                    <svg width="20"height="20"viewBox="0 0 24 24"fill="white">
-                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
-                    </svg>
+            <div class="input-bar">
+                <input type="text" class="msg-input" id="msgInput" placeholder="Nhập tin nhắn..." onkeypress="if(event.key==='Enter')sendMsg()">
+                <button type="button" class="send-btn" onclick="sendMsg()" aria-label="Gửi">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
                 </button>
             </div>
         </div>
     </div>
 
     <script>
-        let currentShopId = null;
-        
-        // Load location data and chat history
-        window.onload = function() {
-            // Get shop info (chatShop từ localStorage, còn lại từ sessionStorage)
-            const chatShop = localStorage.getItem('chatShop');
-            const orderData = sessionStorage.getItem('currentOrderDetail');
-            const locationData = sessionStorage.getItem('selectedLocation');
-            
-            let shopName = 'Vựa ve chai Hà Đông';
-            let isSupport = false;
-            
-            if (chatShop) {
-                const shop = JSON.parse(chatShop);
-                shopName = shop.name;
-                currentShopId = shop.name; // Use shop name as ID
-                isSupport = shop.isSupport || false;
-            } else if (orderData) {
-                const order = JSON.parse(orderData);
-                shopName = order.locationName;
-                currentShopId = order.locationName;
-            } else if (locationData) {
-                const location = JSON.parse(locationData);
-                shopName = location.title;
-                currentShopId = location.title;
-            }
-            
-            document.getElementById('locationName').textContent = shopName;
-            
-            // Load chat history for this shop
-            loadChatHistory();
-            
-            // If no messages, send welcome message
-            const messages = getChatHistory();
-            if (messages.length === 0) {
-                sendWelcomeMessage(isSupport);
-            }
-            
-            // Scroll to bottom
-            scrollToBottom();
-        };
+        let currentStation = null;
 
-        // Get chat history for current shop
-        function getChatHistory() {
-            const key = `chat_${currentShopId}`;
-            const history = localStorage.getItem(key);
-            return history ? JSON.parse(history) : [];
+        function resolveStation() {
+            const stations = (window.VegoData && window.VegoData.stations) ? window.VegoData.stations : [];
+            let shop = null;
+            try { shop = JSON.parse(localStorage.getItem('chatShop') || 'null'); } catch (e) {}
+            if (!shop) {
+                try { shop = JSON.parse(sessionStorage.getItem('selectedLocation') || 'null'); } catch (e) {}
+            }
+            const name = shop ? (shop.name || shop.title) : '';
+            currentStation = stations.find(s => s.title === name) || stations[0] || {
+                title: name || 'Vựa ve chai Hà Đông',
+                address: '123 Đường Hà Huy Tập, Hà Đông, Hà Nội',
+                distance: '0.2km',
+                image: '../../../assets/images/locations/station-1.jpg',
+                materials: [
+                    { name: 'Giấy vụn', unitPrice: 6000 },
+                    { name: 'Nhựa', unitPrice: 4000 },
+                    { name: 'Kim loại', unitPrice: 12000 }
+                ]
+            };
+
+            document.getElementById('shopName').textContent = currentStation.title;
+            document.getElementById('shopAvatar').src = currentStation.image || '../../../assets/images/locations/station-1.jpg';
         }
 
-        // Save chat history for current shop (localStorage để giữ sau khi thoát)
-        function saveChatHistory(messages) {
-            const key = `chat_${currentShopId}`;
-            localStorage.setItem(key, JSON.stringify(messages));
-            
-            // Cập nhật danh sách cuộc trò chuyện
-            updateConversationList(messages);
+        function getTimeStr() {
+            const d = new Date();
+            return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
         }
-        
-        // Cập nhật danh sách cuộc trò chuyện trong localStorage
-        function updateConversationList(messages) {
-            if (!currentShopId || messages.length === 0) return;
-            
-            const lastMsg = messages[messages.length - 1];
-            const conversations = JSON.parse(localStorage.getItem('conversations') || '[]');
-            
-            const idx = conversations.findIndex(c =>c.shopId === currentShopId);
+
+        function appendBubble(text, type, timeStr) {
+            const area = document.getElementById('messagesArea');
+            const row = document.createElement('div');
+            row.className = 'msg-row ' + type;
+            row.innerHTML = `<div class="bubble"></div><div class="msg-time">${timeStr || getTimeStr()}</div>`;
+            row.querySelector('.bubble').textContent = text;
+            area.appendChild(row);
+            area.scrollTop = area.scrollHeight;
+        }
+
+        function saveConversation(lastText) {
+            let convs = [];
+            try { convs = JSON.parse(localStorage.getItem('conversations') || '[]'); } catch (e) {}
             const entry = {
-                shopId: currentShopId,
-                shopName: document.getElementById('locationName').textContent,
-                lastMessage: lastMsg.text,
-                lastTime: lastMsg.time,
+                shopId: currentStation.title,
+                shopName: currentStation.title,
+                lastMessage: lastText,
+                time: getTimeStr(),
                 timestamp: Date.now()
             };
-            
-            if (idx >= 0) {
-                conversations[idx] = entry;
-            } else {
-                conversations.unshift(entry);
-            }
-            
-            localStorage.setItem('conversations', JSON.stringify(conversations));
+            const idx = convs.findIndex(c => c.shopName === entry.shopName);
+            if (idx !== -1) convs[idx] = entry;
+            else convs.unshift(entry);
+            localStorage.setItem('conversations', JSON.stringify(convs));
         }
 
-        // Load chat history from sessionStorage
-        function loadChatHistory() {
-            const messages = getChatHistory();
-            const chatContainer = document.getElementById('chatContainer');
-            
-            messages.forEach(msg => {
-                const messageDiv = document.createElement('div');
-                messageDiv.className = `message ${msg.type}`;
-                messageDiv.innerHTML = `
-                    <div class="message-bubble">
-                        <div class="message-text">${msg.text.replace(/\n/g, '<br>')}</div>
-                        <div class="message-time">${msg.time}</div>
-                    </div>
-                `;
-                chatContainer.appendChild(messageDiv);
-            });
+        function getSmartReply(text) {
+            const q = text.toLowerCase();
+            if (q.includes('giá')) {
+                const mats = (currentStation.materials || []).map(m => `• ${m.name}: ${Number(m.unitPrice).toLocaleString('vi-VN')}đ/kg`).join('\n');
+                return `Bảng giá hôm nay tại ${currentStation.title}:\n${mats}\nBạn bấm "Bán ngay" ở góc trên để ước tính nhanh nhé!`;
+            }
+            if (q.includes('địa chỉ') || q.includes('ở đâu')) {
+                return `Địa chỉ bên mình là: ${currentStation.address} (cách bạn ${currentStation.distance || 'khoảng 0.5km'}).`;
+            }
+            if (q.includes('mấy giờ') || q.includes('mở cửa')) {
+                return `Bên mình mở cửa từ 07:00 – 20:00 tất cả các ngày trong tuần (kể cả Thứ 7 & CN).`;
+            }
+            if (q.includes('tận nhà') || q.includes('đặt lịch')) {
+                return `Có ạ! Bạn chỉ cần bấm "Bán ngay" ở góc trên phải, chọn loại phế liệu rồi chọn "Thu gom tận nhà" là nhân viên sẽ qua cân tại chỗ.`;
+            }
+            return `Cảm ơn bạn đã nhắn tin cho ${currentStation.title}! Bạn cần bán loại phế liệu nào và khoảng bao nhiêu kg để bên mình báo giá chi tiết ạ?`;
         }
 
-        // Send welcome message from shop
-        function sendWelcomeMessage(isSupport = false) {
-            let welcomeText = 'Xin chào! Chúng tôi có thể giúp gì cho bạn?';
-            
-            if (isSupport) {
-                welcomeText = 'Xin chào! Đây là tổng đài hỗ trợ VeGo. Chúng tôi có thể giúp gì cho bạn?';
-            }
-            
-            const welcomeMsg = {
-                type: 'received',
-                text: welcomeText,
-                time: getCurrentTime()
-            };
-            
-            const messageDiv = document.createElement('div');
-            messageDiv.className = 'message received';
-            messageDiv.innerHTML = `
-                <div class="message-bubble">
-                    <div class="message-text">${welcomeMsg.text}</div>
-                    <div class="message-time">${welcomeMsg.time}</div>
-                </div>
-            `;
-            
-            const chatContainer = document.getElementById('chatContainer');
-            chatContainer.appendChild(messageDiv);
-            
-            // Save to history
-            const messages = getChatHistory();
-            messages.push(welcomeMsg);
-            saveChatHistory(messages);
-            
-            scrollToBottom();
-        }
+        function sendMsg() {
+            const input = document.getElementById('msgInput');
+            const text = input.value.trim();
+            if (!text) return;
+            input.value = '';
+            appendBubble(text, 'sent');
+            saveConversation(text);
 
-        const messageInput = document.getElementById('messageInput');
-        const sendBtn = document.getElementById('sendBtn');
-        const chatContainer = document.getElementById('chatContainer');
-
-        // Enable/disable send button based on input
-        messageInput.addEventListener('input', function() {
-            sendBtn.disabled = this.value.trim() === '';
-        });
-
-        // Send message on Enter key
-        messageInput.addEventListener('keypress', function(e) {
-            if (e.key === 'Enter' && this.value.trim() !== '') {
-                sendMessage();
-            }
-        });
-
-        function sendMessage() {
-            const text = messageInput.value.trim();
-            if (text === '') return;
-
-            // Create message object
-            const userMsg = {
-                type: 'sent',
-                text: text,
-                time: getCurrentTime()
-            };
-
-            // Create message element
-            const messageDiv = document.createElement('div');
-            messageDiv.className = 'message sent';
-            messageDiv.innerHTML = `
-                <div class="message-bubble">
-                    <div class="message-text">${escapeHtml(text)}</div>
-                    <div class="message-time">${userMsg.time}</div>
-                </div>
-            `;
-
-            // Add to chat
-            chatContainer.appendChild(messageDiv);
-            
-            // Save to history
-            const messages = getChatHistory();
-            messages.push(userMsg);
-            saveChatHistory(messages);
-
-            // Clear input
-            messageInput.value = '';
-            sendBtn.disabled = true;
-
-            // Scroll to bottom
-            scrollToBottom();
-
-            // Simulate response after 1 second
             setTimeout(() => {
-                sendAutoReply(text);
-            }, 1000);
+                const reply = getSmartReply(text);
+                appendBubble(reply, 'received');
+                saveConversation(reply);
+            }, 450);
         }
 
-        function sendQuickReply(text) {
-            messageInput.value = text;
-            sendMessage();
+        function sendQuick(text) {
+            document.getElementById('msgInput').value = text;
+            sendMsg();
         }
 
-        function sendAutoReply(userMessage) {
-            // Get location data
-            const orderData = sessionStorage.getItem('currentOrderDetail');
-            const locationData = sessionStorage.getItem('selectedLocation');
-            const chatShop = localStorage.getItem('chatShop');
-            
-            let locationName = 'Vựa ve chai Hà Đông';
-            let locationAddress = '123 Đường Nguyễn Trãi, Hà Đông, Hà Nội';
-            let isSupport = false;
-            
-            if (chatShop) {
-                const shop = JSON.parse(chatShop);
-                locationName = shop.name;
-                isSupport = shop.isSupport || false;
-            } else if (orderData) {
-                const order = JSON.parse(orderData);
-                locationName = order.locationName;
-                locationAddress = order.locationAddress;
-            } else if (locationData) {
-                const location = JSON.parse(locationData);
-                locationName = location.title;
-                locationAddress = location.address;
-            }
-            
-            let replyText = 'Cảm ơn bạn đã liên hệ. Chúng tôi sẽ phản hồi sớm nhất có thể!';
-
-            // Support responses
-            if (isSupport) {
-                if (userMessage.toLowerCase().includes('đơn hàng') || userMessage.toLowerCase().includes('giao dịch')) {
-                    replyText = 'Bạn có thể kiểm tra trạng thái đơn hàng trong mục "Hoạt động". Nếu có vấn đề gì, vui lòng cung cấp mã đơn hàng để chúng tôi hỗ trợ tốt hơn.';
-                } else if (userMessage.toLowerCase().includes('giá') || userMessage.toLowerCase().includes('thanh toán')) {
-                    replyText = 'Giá thu mua phế liệu được cập nhật hàng ngày tại mỗi điểm thu gom. Bạn có thể xem giá chi tiết khi chọn điểm thu gom trên bản đồ.';
-                } else if (userMessage.toLowerCase().includes('tài khoản') || userMessage.toLowerCase().includes('đăng nhập')) {
-                    replyText = 'Nếu bạn gặp vấn đề về tài khoản, vui lòng cung cấp số điện thoại đăng ký để chúng tôi kiểm tra và hỗ trợ.';
-                } else if (userMessage.toLowerCase().includes('lỗi') || userMessage.toLowerCase().includes('không hoạt động')) {
-                    replyText = 'Chúng tôi rất tiếc về sự bất tiện này. Vui lòng mô tả chi tiết vấn đề bạn gặp phải để đội ngũ kỹ thuật có thể hỗ trợ nhanh nhất.';
-                } else {
-                    replyText = 'Cảm ơn bạn đã liên hệ tổng đài VeGo. Chúng tôi sẽ phản hồi trong thời gian sớm nhất. Hotline: 1900 xxxx';
-                }
-            } else {
-                // Shop responses
-                if (userMessage.toLowerCase().includes('giá')) {
-                    replyText = 'Bảng giá hôm nay:\n- Giấy: 5.000đ/kg\n- Nhựa: 3.000đ/kg\n- Sắt: 6.000đ/kg\n- Nhôm: 30.000đ/kg';
-                } else if (userMessage.toLowerCase().includes('địa chỉ') || userMessage.toLowerCase().includes('ở đâu')) {
-                    replyText = `Địa chỉ của ${locationName}:\n${locationAddress}`;
-                } else if (userMessage.toLowerCase().includes('giờ') || userMessage.toLowerCase().includes('mở')) {
-                    replyText = 'Chúng tôi mở cửa từ 7:00 - 18:00 hàng ngày, kể cả cuối tuần!';
-                }
-            }
-
-            // Create reply object
-            const replyMsg = {
-                type: 'received',
-                text: replyText,
-                time: getCurrentTime()
-            };
-
-            const messageDiv = document.createElement('div');
-            messageDiv.className = 'message received';
-            messageDiv.innerHTML = `
-                <div class="message-bubble">
-                    <div class="message-text">${replyText.replace(/\n/g, '<br>')}</div>
-                    <div class="message-time">${replyMsg.time}</div>
-                </div>
-            `;
-
-            chatContainer.appendChild(messageDiv);
-            
-            // Save to history
-            const messages = getChatHistory();
-            messages.push(replyMsg);
-            saveChatHistory(messages);
-            
-            scrollToBottom();
-        }
-
-        function getCurrentTime() {
-            const now = new Date();
-            const hours = String(now.getHours()).padStart(2, '0');
-            const minutes = String(now.getMinutes()).padStart(2, '0');
-            return `${hours}:${minutes}`;
-        }
-
-        function scrollToBottom() {
-            chatContainer.scrollTop = chatContainer.scrollHeight;
-        }
-
-        function escapeHtml(text) {
-            const div = document.createElement('div');
-            div.textContent = text;
-            return div.innerHTML;
+        function openStationDetail() {
+            sessionStorage.setItem('selectedLocation', JSON.stringify(currentStation));
+            window.location.href = 'location-detail.html';
         }
 
         function goBack() {
-            document.body.style.transition = 'opacity 0.3s ease';
-            document.body.style.opacity = '0';
-            
-            setTimeout(() => {
-                window.history.back();
-            }, 300);
+            if (document.referrer && window.history.length > 1) window.history.back();
+            else window.location.href = 'messages.html';
         }
-    </script>
 
-    <!-- Script to dynamically adapt layout (Direct View vs Iframe View vs Mobile View) -->
-    <script>
-    (function() {
-        function adaptLayout() {
-            const isIframe = window.self !== window.top;
-            const isMobile = window.innerWidth <= 768;
-            
-            // Clear any previously set view classes
-            document.body.classList.remove('direct-view-desktop', 'iframe-view', 'mobile-view');
-            
-            if (isIframe) {
-                document.body.classList.add('iframe-view');
-            } else if (isMobile) {
-                document.body.classList.add('mobile-view');
-            } else {
-                document.body.classList.add('direct-view-desktop');
-            }
-        }
-        
-        // Run on load and resize
-        window.addEventListener('DOMContentLoaded', adaptLayout);
-        window.addEventListener('resize', adaptLayout);
-        adaptLayout(); // run immediately
-    })();
+        window.onload = function () {
+            resolveStation();
+            appendBubble(`Xin chào! ${currentStation.title} có thể hỗ trợ gì cho bạn hôm nay?`, 'received');
+        };
     </script>
 </body>
 </html>

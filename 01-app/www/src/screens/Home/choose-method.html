@@ -2,432 +2,367 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"content="width=device-width, initial-scale=1.0">
-    <title>VeGo - Chọn Phương Thức</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>VeGo - Chọn phương thức thu gom</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+            background: #F8FAFC;
             min-height: 100vh;
-            display: flex; align-items: center; justify-content: center;
-            padding: 20px;
+            color: #0F172A;
         }
-        .phone-frame {
-            width: 375px; height: 812px; background: #000;
-            border-radius: 40px; padding: 8px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-            position: relative; transform: scale(0.8);
-            transform-origin: center center; flex-shrink: 0; margin: -81px 0;
-        }
+        .phone-frame { width: 100%; height: 100vh; position: relative; }
         .phone-screen {
-            width: 100%; height: 100%; background: #FFFFFF;
-            border-radius: 32px; overflow-y: auto; position: relative;
-            scrollbar-width: none; -ms-overflow-style: none;
+            width: 100%;
+            height: 100%;
+            background: #F8FAFC;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
         }
-        .phone-screen::-webkit-scrollbar { display: none; }
         .header {
-            position: sticky; top: 0; background: white;
-            padding: 50px 20px 15px;
-            display: flex; align-items: center; gap: 16px;
-            z-index: 10; border-bottom: 1px solid #F0F0F0;
+            background: #FFFFFF;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #E2E8F0;
+            flex-shrink: 0;
         }
         .back-btn {
-            width: 36px; height: 36px; background: transparent;
-            border: none; display: flex; align-items: center;
-            justify-content: center; cursor: pointer;
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            border: 1px solid #E2E8F0;
+            background: #FFFFFF;
+            color: #0F172A;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
         }
-        .header-title { font-size: 18px; font-weight: 600; color: #333; }
-        .content { padding: 24px 20px 40px; }
-        .main-title { font-size: 24px; font-weight: 700; color: #333; margin-bottom: 8px; }
-        .subtitle { font-size: 14px; color: #999; margin-bottom: 24px; }
-
-        .method-option {
-            background: white; border: 2px solid #E0E0E0;
-            border-radius: 16px; padding: 20px; margin-bottom: 16px;
-            display: flex; align-items: center; gap: 16px;
-            cursor: pointer; transition: all 0.2s ease;
+        .header-title { font-size: 17px; font-weight: 700; color: #0F172A; }
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 14px 16px 96px;
+            scrollbar-width: none;
         }
-        .method-option:hover {
-            border-color: #75FF93; transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(117,255,147,0.2);
+        .content::-webkit-scrollbar { display: none; }
+        .summary-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
         }
-        .method-option.selected { border-color: #75FF93; background: #F0FFF4; }
+        .sum-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #F1F5F9;
+        }
+        .sum-station { font-size: 14px; font-weight: 700; color: #0F172A; }
+        .sum-total { font-size: 17px; font-weight: 800; color: #059669; font-variant-numeric: tabular-nums; }
+        .sum-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #475569;
+            margin-bottom: 6px;
+        }
+        .sum-row:last-child { margin-bottom: 0; }
+        .section-lbl {
+            font-size: 12px;
+            font-weight: 700;
+            color: #64748B;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin: 4px 0 10px;
+        }
+        .method-card {
+            background: #FFFFFF;
+            border: 1.5px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+        .method-card.selected {
+            border-color: #059669;
+            background: #F0FDF9;
+        }
+        .method-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
         .method-icon {
-            width: 56px; height: 56px; background: #F5F5F5;
-            border-radius: 12px; display: flex; align-items: center;
-            justify-content: center; font-size: 32px; flex-shrink: 0;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: #ECFDF5;
+            color: #059669;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
-        .method-option.selected .method-icon { background: #E8F8ED; }
         .method-info { flex: 1; }
-        .method-name { font-size: 18px; font-weight: 600; color: #333; margin-bottom: 4px; }
-        .method-desc { font-size: 14px; color: #999; }
-
-        .info-box {
-            background: #EEF2FF; border-radius: 12px; padding: 16px;
-            display: flex; gap: 12px; margin-top: 24px;
+        .method-name { font-size: 15px; font-weight: 700; color: #0F172A; margin-bottom: 2px; }
+        .method-desc { font-size: 12.5px; color: #64748B; line-height: 1.4; }
+        .radio-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #CBD5E1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
-        .info-icon {
-            width: 24px; height: 24px; background: #6366F1;
-            border-radius: 50%; display: flex; align-items: center;
-            justify-content: center; color: white; font-weight: 700;
-            font-size: 14px; flex-shrink: 0;
+        .method-card.selected .radio-dot { border-color: #059669; }
+        .method-card.selected .radio-dot::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #059669;
         }
-        .info-text { font-size: 13px; color: #4F46E5; line-height: 1.5; }
-
-        .continue-btn {
-            width: 100%; height: 52px; background: #FF6B35;
-            border: none; border-radius: 26px; color: white;
-            font-size: 16px; font-weight: 600; cursor: pointer;
-            transition: all 0.2s ease; margin-top: 20px;
+        .pickup-extra {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px dashed #CBD5E1;
         }
-        .continue-btn:hover {
-            background: #E55A2B; transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(255,107,53,0.3);
+        .addr-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            padding: 9px 11px;
+            font-size: 12.5px;
+            color: #334155;
+            margin-bottom: 10px;
         }
-
-        .material-summary {
-            background: linear-gradient(135deg, #E8F8ED 0%, #D4F4DD 100%);
-            border: 2px solid #75FF93; border-radius: 16px;
-            padding: 16px; margin-bottom: 24px;
+        .slot-row { display: flex; gap: 6px; flex-wrap: wrap; }
+        .slot-pill {
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: 1px solid #E2E8F0;
+            background: #FFFFFF;
+            font-size: 12px;
+            font-weight: 600;
+            color: #475569;
+            cursor: pointer;
         }
-        .summary-header {
-            display: flex; align-items: center; gap: 12px; margin-bottom: 8px;
+        .slot-pill.active { background: #059669; border-color: #059669; color: #FFFFFF; }
+        .pay-row { display: flex; gap: 8px; margin-bottom: 12px; }
+        .pay-pill {
+            flex: 1;
+            padding: 10px 8px;
+            border-radius: 12px;
+            border: 1.5px solid #E2E8F0;
+            background: #FFFFFF;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #475569;
+            text-align: center;
+            cursor: pointer;
         }
-        .summary-icon {
-            width: 48px; height: 48px; background: white;
-            border-radius: 12px; display: flex; align-items: center;
-            justify-content: center; font-size: 24px; flex-shrink: 0;
+        .pay-pill.active { background: #ECFDF5; border-color: #059669; color: #059669; }
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #FFFFFF;
+            border-top: 1px solid #E2E8F0;
+            padding: 12px 16px 16px;
         }
-        .summary-info { flex: 1; }
-        .summary-label { font-size: 12px; color: #4CAF50; font-weight: 600; margin-bottom: 4px; }
-        .summary-value { font-size: 16px; font-weight: 700; color: #333; }
-        .summary-price { font-size: 20px; font-weight: 700; color: #FF6B35; }
-        .material-row {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 6px 0; border-top: 1px solid rgba(117,255,147,0.3);
-            font-size: 14px; color: #333;
+        @media (min-width: 769px) { .bottom-bar { position: absolute; } }
+        .confirm-btn {
+            width: 100%;
+            height: 50px;
+            border-radius: 14px;
+            border: none;
+            background: #059669;
+            color: #FFFFFF;
+            font-size: 15.5px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
         }
-        .material-row-name { font-weight: 500; }
-        .material-row-price { font-weight: 600; color: #FF6B35; }
-        .summary-total-row {
-            display: flex; justify-content: space-between; align-items: center;
-            padding-top: 8px; margin-top: 4px;
-            border-top: 2px solid #75FF93;
-            font-size: 15px; font-weight: 700; color: #333;
-        }
-        
-        .method-option.disabled {
-            opacity: 0.55;
-            cursor: not-allowed !important;
-            pointer-events: none !important;
-            border-color: #E2E8F0 !important;
-            background: #F8FAFC !important;
-        }
-        .method-option.disabled:hover {
-            transform: none !important;
-            box-shadow: none !important;
-        }
-    
-        /* Dynamic Layout Adaptor (Direct vs Iframe vs Mobile) */
-        body.direct-view-desktop {
-            background: #eef2f5 !important; /* Premium neutral background */
-            padding: 0 !important;
-            margin: 0 !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            min-height: 100vh !important;
-            height: 100vh !important;
-            overflow: hidden !important;
-        }
-        
-        body.direct-view-desktop .phone-frame {
-            width: 100% !important;
-            max-width: 450px !important; /* Perfect mobile width on desktop direct view */
-            height: 100vh !important;
-            min-height: 100vh !important;
-            background: #fff !important;
-            border-radius: 0 !important;
-            padding: 0 !important;
-            box-shadow: 0 0 30px rgba(0,0,0,0.08) !important; /* Nice sidebar shadow */
-            margin: 0 auto !important;
-            overflow: hidden !important;
-            border: none !important;
-            transform: none !important; /* Override original scale */
-        }
-        
-        body.direct-view-desktop .phone-screen {
-            border-radius: 0 !important;
-            width: 100% !important;
-            height: 100% !important;
-            background: transparent !important;
-            box-shadow: none !important;
-        }
-
-        /* If loaded inside iframe or on real mobile phone */
-        body.iframe-view, body.mobile-view {
-            margin: 0 !important;
-            padding: 0 !important;
-            background: #F8F8F8 !important;
-            display: block !important;
-            width: 100vw !important;
-            height: 100vh !important;
-            min-height: 100vh !important;
-            overflow-x: hidden !important;
-            overflow-y: auto !important;
-        }
-        
-        body.iframe-view .phone-frame, body.mobile-view .phone-frame {
-            width: 100% !important;
-            height: 100% !important;
-            min-height: 100vh !important;
-            border-radius: 0 !important;
-            padding: 0 !important;
-            box-shadow: none !important;
-            background: none !important;
-            margin: 0 !important;
-            border: none !important;
-            position: relative !important;
-            transform: none !important; /* Override original scale */
-        }
-        
-        body.iframe-view .phone-screen, body.mobile-view .phone-screen {
-            border-radius: 0 !important;
-            width: 100% !important;
-            height: 100% !important;
-            min-height: 100vh !important;
-            box-shadow: none !important;
-            background: transparent !important;
-        }
-        
-        /* Hide simulated notch/camera/indicator inside screen */
-        body.iframe-view .phone-frame::before, body.iframe-view .phone-frame::after,
-        body.mobile-view .phone-frame::before, body.mobile-view .phone-frame::after {
-            display: none !important;
-        }
-</style>
-<style id="vego-apk-mobile-override">
-  html, body {
-    width: 100% !important;
-    height: 100% !important;
-    min-height: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: #ffffff !important;
-    overflow: hidden !important;
-  }
-  .phone-frame {
-    width: 100vw !important;
-    height: 100vh !important;
-    height: 100dvh !important;
-    min-height: 100% !important;
-    max-width: none !important;
-    max-height: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    transform: none !important;
-    border: none !important;
-  }
-  .phone-screen {
-    width: 100% !important;
-    height: 100% !important;
-    border-radius: 0 !important;
-  }
-  .status-bar {
-    opacity: 0 !important;
-    pointer-events: none !important;
-    height: 16px !important;
-  }
-</style>
-<script src="../../../vego-sync.js"></script>
-<link rel="stylesheet" href="../../../vego-ui.css">
+    </style>
+    <style id="vego-apk-mobile-override">
+      html, body { width: 100% !important; height: 100% !important; min-height: 100% !important; margin: 0 !important; padding: 0 !important; background: #F8FAFC !important; overflow: hidden !important; }
+      .phone-frame { width: 100vw !important; height: 100vh !important; height: 100dvh !important; min-height: 100% !important; max-width: none !important; max-height: none !important; margin: 0 !important; padding: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; transform: none !important; border: none !important; }
+      .phone-screen { width: 100% !important; height: 100% !important; border-radius: 0 !important; }
+    </style>
+    <script src="../../../vego-sync.js"></script>
+    <script src="../../../vego-data.js"></script>
+    <script src="../../../vego-nav.js"></script>
+    <link rel="stylesheet" href="../../../vego-ui.css">
 </head>
 <body>
     <div class="phone-frame">
         <div class="phone-screen">
             <div class="header">
-                <button class="back-btn"onclick="goBack()">
-                    <svg width="24"height="24"viewBox="0 0 24 24"fill="none">
-                        <path d="M15 18l-6-6 6-6"stroke="#333"stroke-width="2"stroke-linecap="round"/>
-                    </svg>
+                <button type="button" class="back-btn" onclick="goBack()" aria-label="Quay lại">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
                 </button>
-                <div class="header-title">Chọn Phương Thức</div>
+                <div class="header-title">Phương thức thu gom</div>
+                <div style="width:38px;"></div>
             </div>
 
             <div class="content">
-                <h1 class="main-title">Bạn muốn tái chế thế nào?</h1>
-                <p class="subtitle">Chọn phương thức phù hợp</p>
-
-                <div class="material-summary"id="materialSummary"style="display:none;">
-                    <div class="summary-header">
-                        <span class="summary-icon"id="summaryIcon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
-                        <div class="summary-info">
-                            <div class="summary-label"id="summaryLabel">Phế liệu đã quét</div>
-                            <div class="summary-value"id="summaryMaterial">Giấy vụn - 5kg</div>
-                        </div>
-                        <div class="summary-price"id="summaryPrice">25.000đ</div>
+                <div class="summary-card" id="summaryCard">
+                    <div class="sum-top">
+                        <span class="sum-station" id="sumStation">Vựa ve chai Hà Đông</span>
+                        <span class="sum-total" id="sumTotal">0đ</span>
                     </div>
                     <div id="materialRows"></div>
                 </div>
 
-                <div class="method-option"id="method1"onclick="selectMethod('station')">
-                    <div class="method-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
-                    <div class="method-info">
-                        <div class="method-name">Mang đến trạm</div>
-                        <div class="method-desc">Nhận giá đúng với hệ thống</div>
+                <div class="section-lbl">1. Hình thức giao nhận</div>
+
+                <div class="method-card selected" id="methodPickup" onclick="selectMethod('pickup')">
+                    <div class="method-head">
+                        <div class="method-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                        </div>
+                        <div class="method-info">
+                            <div class="method-name">Thu gom tận nhà</div>
+                            <div class="method-desc">Nhân viên đến cân tận nơi & thanh toán ngay</div>
+                        </div>
+                        <div class="radio-dot"></div>
+                    </div>
+                    <div class="pickup-extra" id="pickupExtra" onclick="event.stopPropagation()">
+                        <div class="addr-box">
+                            <span id="pickupAddrText" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">123 Đường Hà Huy Tập, Hà Đông</span>
+                            <button type="button" onclick="window.location.href='../Profile/saved-addresses.html'" style="border:none;background:transparent;color:#059669;font-weight:700;font-size:12px;cursor:pointer;">Đổi</button>
+                        </div>
+                        <div class="slot-row">
+                            <button type="button" class="slot-pill active" onclick="selectSlot(this)">Hôm nay (30-60p)</button>
+                            <button type="button" class="slot-pill" onclick="selectSlot(this)">Sáng mai</button>
+                            <button type="button" class="slot-pill" onclick="selectSlot(this)">Chiều mai</button>
+                        </div>
                     </div>
                 </div>
 
-                <div class="method-option selected"id="method2"onclick="selectMethod('pickup')">
-                    <div class="method-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
-                    <div class="method-info">
-                        <div class="method-name">Thu gom tận nơi</div>
-                        <div class="method-desc"id="pickupDesc">Nhân viên sẽ đến cửa và thu mua</div>
+                <div class="method-card" id="methodStation" onclick="selectMethod('station')">
+                    <div class="method-head">
+                        <div class="method-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        </div>
+                        <div class="method-info">
+                            <div class="method-name">Tự mang đến trạm</div>
+                            <div class="method-desc" id="stationAddrDesc">Nhận đủ 100% giá niêm yết, không yêu cầu tối thiểu</div>
+                        </div>
+                        <div class="radio-dot"></div>
                     </div>
                 </div>
 
-                <div class="info-box">
-                    <div class="info-icon">i</div>
-                    <div class="info-text">
-                        Với "Thu gom tận nơi", đơn hàng tối thiểu là 10kg để được miễn phí vận chuyển
-                    </div>
+                <div class="section-lbl" style="margin-top:16px;">2. Hình thức nhận tiền</div>
+                <div class="pay-row">
+                    <button type="button" class="pay-pill active" data-p="cash" onclick="selectPay('cash')">Tiền mặt</button>
+                    <button type="button" class="pay-pill" data-p="bank" onclick="selectPay('bank')">Chuyển khoản</button>
                 </div>
+                <div id="payHintBox" style="margin-top:10px;padding:10px 12px;border-radius:12px;background:#ECFDF5;border:1px solid #A7F3D0;font-size:12.5px;color:#065F46;line-height:1.45;"></div>
+            </div>
 
-                <button class="continue-btn"onclick="continueToNext()">Tiếp tục</button>
+            <div class="bottom-bar">
+                <button type="button" class="confirm-btn" onclick="continueToNext()">Xác nhận đặt lịch</button>
             </div>
         </div>
     </div>
 
     <script>
         let selectedMethod = 'pickup';
+        let selectedSlot = 'Hôm nay (30-60p)';
+        let selectedPay = localStorage.getItem('paymentMethod') || 'cash';
+        if (selectedPay !== 'cash' && selectedPay !== 'bank') selectedPay = 'cash';
 
-        window.onload = function() {
-            const estimateData = JSON.parse(sessionStorage.getItem('estimateData') || '{}');
-            if (!estimateData.materials || estimateData.materials.length === 0) return;
-
-            document.getElementById('materialSummary').style.display = 'block';
-            const source = estimateData.source;
-
-            let totalWeight = 0;
-
-            if (source === 'camera') {
-                const m = estimateData.materials[0];
-                document.getElementById('summaryLabel').textContent = 'Phế liệu đã quét';
-                document.getElementById('summaryIcon').textContent = '';
-                document.getElementById('summaryMaterial').textContent = `${m.name} - ${m.weight}kg`;
-                document.getElementById('summaryPrice').textContent = m.total.toLocaleString('vi-VN') + 'đ';
-                document.getElementById('materialRows').innerHTML = '';
-                totalWeight = parseFloat(m.weight) || 0;
-            } else {
-                const total = estimateData.total;
-                const count = estimateData.materials.length;
-                document.getElementById('summaryLabel').textContent = 'Phế liệu đã chọn';
-                document.getElementById('summaryIcon').textContent = '';
-                document.getElementById('summaryMaterial').textContent = `${count} loại phế liệu`;
-                document.getElementById('summaryPrice').style.display = 'none';
-
-                let rowsHtml = '';
-                estimateData.materials.forEach(m => {
-                    rowsHtml += `
-                        <div class="material-row">
-                            <span class="material-row-name">${m.name} — ${m.weight}kg</span>
-                            <span class="material-row-price">${m.total.toLocaleString('vi-VN')}đ</span>
-                        </div>`;
-                    totalWeight += parseFloat(m.weight) || 0;
-                });
-                rowsHtml += `
-                    <div class="summary-total-row">
-                        <span>Tổng cộng</span>
-                        <span>${total.toLocaleString('vi-VN')}đ</span>
-                    </div>`;
-                document.getElementById('materialRows').innerHTML = rowsHtml;
-            }
-
-            // Enforce minimum 10kg weight limit for home collection
-            if (totalWeight < 10) {
-                // Disable pickup option
-                const pickupOption = document.getElementById('method2');
-                pickupOption.classList.remove('selected');
-                pickupOption.classList.add('disabled');
-                document.getElementById('pickupDesc').innerHTML = '<span style="color: #ef4444; font-weight: 600;">(Yêu cầu tối thiểu 10kg để thu gom tận nơi)</span>';
-                
-                // Force select station option
-                selectMethod('station');
-                
-                // Update info box style and text
-                const infoBox = document.querySelector('.info-box');
-                if (infoBox) {
-                    infoBox.style.background = '#fef2f2';
-                    const infoIcon = document.querySelector('.info-icon');
-                    if (infoIcon) infoIcon.style.background = '#ef4444';
-                    const infoText = document.querySelector('.info-text');
-                    if (infoText) {
-                        infoText.style.color = '#b91c1c';
-                        infoText.innerHTML = `Số lượng phế liệu ước tính là <strong>${totalWeight}kg</strong> (chưa đủ 10kg). Trạm chỉ hỗ trợ phương thức <strong>"Mang đến trạm"</strong>. Vui lòng gom thêm phế liệu để được thu gom tận nơi!`;
-                    }
-                }
-            } else {
-                // Enabled, default select pickup
-                selectMethod('pickup');
-                const infoText = document.querySelector('.info-text');
-                if (infoText) {
-                    infoText.innerHTML = `Số lượng phế liệu ước tính là <strong>${totalWeight}kg</strong> (đủ điều kiện thu gom tận nơi). Nhân viên VeGo sẽ đến tận nơi thu gom miễn phí cho bạn!`;
-                }
-            }
-        };
-
-        function selectMethod(method) {
-            selectedMethod = method;
-            document.querySelectorAll('.method-option').forEach(o =>o.classList.remove('selected'));
-            if (method === 'station') {
-                document.getElementById('method1').classList.add('selected');
-            } else {
-                document.getElementById('method2').classList.add('selected');
-            }
+        function selectMethod(m) {
+            selectedMethod = m;
+            document.getElementById('methodPickup').classList.toggle('selected', m === 'pickup');
+            document.getElementById('methodStation').classList.toggle('selected', m === 'station');
+            document.getElementById('pickupExtra').style.display = m === 'pickup' ? 'block' : 'none';
         }
 
-        function goBack() {
-            document.body.style.transition = 'opacity 0.3s ease';
-            document.body.style.opacity = '0';
-            setTimeout(() => { window.history.back(); }, 300);
+        function selectSlot(btn) {
+            document.querySelectorAll('.slot-pill').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedSlot = btn.textContent.trim();
+        }
+
+        let currentTotalAmount = 30000;
+
+        function updatePayHint() {
+            const box = document.getElementById('payHintBox');
+            if (!box) return;
+            const bonusPts = Math.max(5, Math.round(currentTotalAmount / 1000));
+            const methodLabel = selectedPay === 'bank' ? 'chuyển khoản' : 'tiền mặt';
+            box.innerHTML = `Nhận đủ <b>${currentTotalAmount.toLocaleString('vi-VN')}đ</b> ${methodLabel} + tặng thêm <b>+${bonusPts.toLocaleString('vi-VN')} VePoints</b> khi đơn <b>hoàn thành</b>.`;
+        }
+
+        function selectPay(p) {
+            selectedPay = p;
+            localStorage.setItem('paymentMethod', p);
+            document.querySelectorAll('.pay-pill').forEach(b => b.classList.toggle('active', b.getAttribute('data-p') === p));
+            updatePayHint();
         }
 
         function continueToNext() {
             sessionStorage.setItem('selectedMethod', selectedMethod);
-            document.body.style.transition = 'opacity 0.3s ease';
-            document.body.style.opacity = '0';
-            setTimeout(() => { window.location.href = 'transaction-success.html'; }, 300);
-        }
-    </script>
-
-    <!-- Script to dynamically adapt layout (Direct View vs Iframe View vs Mobile View) -->
-    <script>
-    (function() {
-        function adaptLayout() {
-            const isIframe = window.self !== window.top;
-            const isMobile = window.innerWidth <= 768;
-            
-            // Clear any previously set view classes
-            document.body.classList.remove('direct-view-desktop', 'iframe-view', 'mobile-view');
-            
-            if (isIframe) {
-                document.body.classList.add('iframe-view');
-            } else if (isMobile) {
-                document.body.classList.add('mobile-view');
-            } else {
-                document.body.classList.add('direct-view-desktop');
+            const est = JSON.parse(sessionStorage.getItem('estimateData') || '{}');
+            est.pickupSlot = selectedSlot;
+            est.payoutMethod = selectedPay;
+            if (selectedMethod === 'pickup') {
+                est.pickupAddress = document.getElementById('pickupAddrText').textContent;
             }
+            sessionStorage.setItem('estimateData', JSON.stringify(est));
+            sessionStorage.removeItem('lastSuccessOrderId');
+            sessionStorage.removeItem('lastSuccessOrderCode');
+            sessionStorage.setItem('vegoBookingNonce', String(Date.now()));
+            window.location.href = 'transaction-success.html';
         }
-        
-        // Run on load and resize
-        window.addEventListener('DOMContentLoaded', adaptLayout);
-        window.addEventListener('resize', adaptLayout);
-        adaptLayout(); // run immediately
-    })();
+
+        function goBack() {
+            if (document.referrer && window.history.length > 1) window.history.back();
+            else window.location.href = 'home-map.html';
+        }
+
+        window.onload = function () {
+            const est = JSON.parse(sessionStorage.getItem('estimateData') || '{}');
+            if (est.location) {
+                document.getElementById('sumStation').textContent = est.location.title || 'Điểm thu gom VeGo';
+                document.getElementById('stationAddrDesc').textContent = est.location.address || 'Mang trực tiếp đến cơ sở';
+            }
+            const mats = est.materials || [{ name: 'Giấy vụn', weight: 5, total: 30000 }];
+            const total = est.total || mats.reduce((s, m) => s + (m.total || 0), 0);
+            currentTotalAmount = Number(total) || 0;
+            document.getElementById('sumTotal').textContent = currentTotalAmount.toLocaleString('vi-VN') + 'đ';
+            document.getElementById('materialRows').innerHTML = mats.map(m => `
+                <div class="sum-row">
+                    <span>${m.name} (${m.weight || 1} kg)</span>
+                    <span style="font-weight:600;color:#0F172A;">${Number(m.total || 0).toLocaleString('vi-VN')}đ</span>
+                </div>
+            `).join('');
+
+            const saved = JSON.parse(localStorage.getItem('savedAddresses') || '[]');
+            const def = saved.find(a => a.isDefault) || saved[0];
+            if (def && def.detail) document.getElementById('pickupAddrText').textContent = def.detail;
+
+            selectPay(selectedPay);
+        };
     </script>
 </body>
 </html>

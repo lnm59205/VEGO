@@ -2,421 +2,312 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>VeGo - Địa chỉ đã lưu</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh; display: flex; align-items: center;
-            justify-content: center; padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+            background: #F8FAFC;
+            min-height: 100vh;
+            color: #0F172A;
         }
-        .phone-frame {
-            width: 375px; height: 812px; background: #000;
-            border-radius: 40px; padding: 8px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-            transform: scale(0.8); transform-origin: center center;
-            flex-shrink: 0; margin: -81px 0;
-        }
+        .phone-frame { width: 100%; height: 100vh; position: relative; }
         .phone-screen {
-            width: 100%; height: 100%; background: #F8F8F8;
-            border-radius: 32px; overflow: hidden;
+            width: 100%;
+            height: 100%;
+            background: #F8FAFC;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
             position: relative;
-            display: flex; flex-direction: column;
-            scrollbar-width: none; -ms-overflow-style: none;
         }
-        .phone-screen::-webkit-scrollbar { display: none; }
-        .content { flex: 1; padding: 16px; overflow-y: auto; scrollbar-width: none; }
-        .content::-webkit-scrollbar { display: none; }
         .header {
-            background: white; padding: 50px 20px 15px;
-            display: flex; align-items: center; justify-content: space-between;
-            position: sticky; top: 0; z-index: 10;
-            border-bottom: 1px solid #F0F0F0;
+            background: #FFFFFF;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #E2E8F0;
+            flex-shrink: 0;
         }
         .back-btn {
-            width: 36px; height: 36px; display: flex;
-            align-items: center; justify-content: center;
-            cursor: pointer; background: none; border: none;
-            font-size: 24px; color: #333;
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            border: 1px solid #E2E8F0;
+            background: #FFFFFF;
+            color: #0F172A;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
         }
-        .header-title { font-size: 16px; font-weight: 600; color: #333; }
-        .add-btn {
-            background: none; border: none;
-            color: #75FF93; font-size: 24px; cursor: pointer; line-height: 1;
+        .header-title { font-size: 17px; font-weight: 700; color: #0F172A; }
+        .add-top-btn {
+            padding: 7px 12px;
+            border-radius: 10px;
+            border: none;
+            background: #ECFDF5;
+            color: #059669;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
         }
-        .address-card {
-            background: white; border-radius: 16px; padding: 16px;
-            margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-            position: relative;
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 14px 16px 32px;
+            scrollbar-width: none;
         }
-        .address-type {
-            display: flex; align-items: center; gap: 8px;
+        .content::-webkit-scrollbar { display: none; }
+        .addr-card {
+            background: #FFFFFF;
+            border: 1.5px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+        .addr-card.default { border-color: #059669; background: #F0FDF9; }
+        .addr-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
             margin-bottom: 8px;
         }
-        .type-badge {
-            background: #E8F8ED; color: #4CAF50;
-            font-size: 11px; font-weight: 700;
-            padding: 3px 10px; border-radius: 20px;
+        .addr-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #ECFDF5;
+            color: #059669;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
-        .type-badge.work { background: #E3F2FD; color: #1976D2; }
-        .type-badge.other { background: #FFF3E0; color: #F57C00; }
-        .address-name { font-size: 15px; font-weight: 600; color: #333; }
-        .address-detail { font-size: 13px; color: #999; margin-top: 4px; line-height: 1.5; }
-        .address-actions {
-            display: flex; gap: 8px; margin-top: 12px;
+        .addr-label { font-size: 14.5px; font-weight: 700; color: #0F172A; }
+        .default-badge {
+            margin-left: auto;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 9999px;
+            background: #059669;
+            color: #FFFFFF;
         }
-        .action-btn {
-            flex: 1; padding: 8px; border-radius: 20px;
-            font-size: 13px; font-weight: 500; cursor: pointer;
-            border: none; transition: all 0.2s;
+        .addr-detail {
+            font-size: 13.5px;
+            color: #475569;
+            line-height: 1.45;
+            margin-bottom: 12px;
         }
-        .edit-btn { background: #F0F0F0; color: #333; }
-        .delete-btn { background: #FFEBEE; color: #E53935; }
-        .empty-state {
-            display: flex; flex-direction: column; align-items: center;
-            justify-content: center; padding: 60px 20px; gap: 12px;
+        .addr-actions {
+            display: flex;
+            gap: 8px;
+            border-top: 1px solid #F1F5F9;
+            padding-top: 10px;
         }
-        .empty-icon { font-size: 48px; }
-        .empty-text { font-size: 15px; color: #999; text-align: center; }
-        .add-address-btn {
-            width: 100%; padding: 16px; background: #75FF93;
-            border: none; border-radius: 24px; font-size: 16px;
-            font-weight: 600; color: #333; cursor: pointer;
-            margin-top: 8px; transition: all 0.2s;
+        .act-btn {
+            height: 34px;
+            padding: 0 12px;
+            border-radius: 9px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid #E2E8F0;
+            background: #F8FAFC;
+            color: #334155;
         }
-        /* Modal */
+        .act-btn.primary { background: #ECFDF5; border-color: #A7F3D0; color: #059669; }
+        .act-btn.danger { background: #FEF2F2; border-color: #FECACA; color: #DC2626; margin-left: auto; }
+        .empty-box {
+            text-align: center;
+            padding: 48px 20px;
+            color: #64748B;
+        }
         .modal-overlay {
-            display: none; position: absolute; inset: 0;
-            background: rgba(0,0,0,0.5); z-index: 100;
-            align-items: flex-end; justify-content: center;
-            border-radius: 32px;
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            z-index: 9999;
+            align-items: flex-end;
+            justify-content: center;
         }
         .modal-overlay.show { display: flex; }
-        .modal {
-            background: white; border-radius: 24px 24px 0 0;
-            padding: 24px 20px 40px; width: 100%;
-            max-height: 90%;
-            overflow-y: auto;
+        .modal-sheet {
+            background: #FFFFFF;
+            border-radius: 22px 22px 0 0;
+            padding: 20px 18px 24px;
+            width: 100%;
+            max-width: 450px;
         }
-        .modal-title { font-size: 18px; font-weight: 700; color: #333; margin-bottom: 20px; }
-        .modal-field { margin-bottom: 16px; }
-        .modal-label { font-size: 12px; color: #999; margin-bottom: 6px; }
-        .modal-input {
-            width: 100%; padding: 12px 16px; border: 1.5px solid #E0E0E0;
-            border-radius: 12px; font-size: 15px; outline: none;
-            font-family: inherit; transition: border-color 0.2s;
+        .pill-row { display: flex; gap: 8px; margin-bottom: 14px; }
+        .lbl-pill {
+            flex: 1;
+            height: 38px;
+            border-radius: 10px;
+            border: 1.5px solid #E2E8F0;
+            background: #F8FAFC;
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            cursor: pointer;
         }
-        .modal-input:focus { border-color: #75FF93; }
-        .modal-select {
-            width: 100%; padding: 12px 16px; border: 1.5px solid #E0E0E0;
-            border-radius: 12px; font-size: 15px; outline: none;
-            font-family: inherit; background: white; cursor: pointer;
+        .lbl-pill.active { background: #ECFDF5; border-color: #059669; color: #059669; }
+        .field-input {
+            width: 100%;
+            height: 46px;
+            background: #F8FAFC;
+            border: 1.5px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 0 14px;
+            font-size: 14px;
+            color: #0F172A;
+            margin-bottom: 14px;
+            outline: none;
         }
-        .modal-btns { display: flex; gap: 12px; margin-top: 20px; }
-        .modal-cancel {
-            flex: 1; padding: 14px; background: #F0F0F0;
-            border: none; border-radius: 20px; font-size: 15px;
-            font-weight: 600; color: #333; cursor: pointer;
-        }
-        .modal-save {
-            flex: 1; padding: 14px; background: #75FF93;
-            border: none; border-radius: 20px; font-size: 15px;
-            font-weight: 600; color: #333; cursor: pointer;
-        }
-        .toast {
-            position: absolute; top: 80px; left: 50%;
-            transform: translateX(-50%) translateY(-100px);
-            background: rgba(33,33,33,0.95); color: white;
-            padding: 12px 20px; border-radius: 8px; font-size: 14px;
-            z-index: 200; opacity: 0; transition: all 0.3s ease-out;
-            pointer-events: none; white-space: nowrap;
-        }
-        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-    
-        /* Dynamic Layout Adaptor (Direct vs Iframe vs Mobile) */
-        body.direct-view-desktop {
-            background: #eef2f5 !important; /* Premium neutral background */
-            padding: 0 !important;
-            margin: 0 !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            min-height: 100vh !important;
-            height: 100vh !important;
-            overflow: hidden !important;
-        }
-        
-        body.direct-view-desktop .phone-frame {
-            width: 100% !important;
-            max-width: 450px !important; /* Perfect mobile width on desktop direct view */
-            height: 100vh !important;
-            min-height: 100vh !important;
-            background: #fff !important;
-            border-radius: 0 !important;
-            padding: 0 !important;
-            box-shadow: 0 0 30px rgba(0,0,0,0.08) !important; /* Nice sidebar shadow */
-            margin: 0 auto !important;
-            overflow: hidden !important;
-            border: none !important;
-            transform: none !important; /* Override original scale */
-        }
-        
-        body.direct-view-desktop .phone-screen {
-            border-radius: 0 !important;
-            width: 100% !important;
-            height: 100% !important;
-            background: transparent !important;
-            box-shadow: none !important;
-        }
-
-        /* If loaded inside iframe or on real mobile phone */
-        body.iframe-view, body.mobile-view {
-            margin: 0 !important;
-            padding: 0 !important;
-            background: #F8F8F8 !important;
-            display: block !important;
-            width: 100vw !important;
-            height: 100vh !important;
-            min-height: 100vh !important;
-            overflow-x: hidden !important;
-            overflow-y: auto !important;
-        }
-        
-        body.iframe-view .phone-frame, body.mobile-view .phone-frame {
-            width: 100% !important;
-            height: 100% !important;
-            min-height: 100vh !important;
-            border-radius: 0 !important;
-            padding: 0 !important;
-            box-shadow: none !important;
-            background: none !important;
-            margin: 0 !important;
-            border: none !important;
-            position: relative !important;
-            transform: none !important; /* Override original scale */
-        }
-        
-        body.iframe-view .phone-screen, body.mobile-view .phone-screen {
-            border-radius: 0 !important;
-            width: 100% !important;
-            height: 100% !important;
-            min-height: 100vh !important;
-            box-shadow: none !important;
-            background: transparent !important;
-        }
-        
-        /* Hide simulated notch/camera/indicator inside screen */
-        body.iframe-view .phone-frame::before, body.iframe-view .phone-frame::after,
-        body.mobile-view .phone-frame::before, body.mobile-view .phone-frame::after {
-            display: none !important;
-        }
-</style>
-<style id="vego-apk-mobile-override">
-  html, body {
-    width: 100% !important;
-    height: 100% !important;
-    min-height: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: #ffffff !important;
-    overflow: hidden !important;
-  }
-  .phone-frame {
-    width: 100vw !important;
-    height: 100vh !important;
-    height: 100dvh !important;
-    min-height: 100% !important;
-    max-width: none !important;
-    max-height: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    transform: none !important;
-    border: none !important;
-  }
-  .phone-screen {
-    width: 100% !important;
-    height: 100% !important;
-    border-radius: 0 !important;
-  }
-  .status-bar {
-    opacity: 0 !important;
-    pointer-events: none !important;
-    height: 16px !important;
-  }
-</style>
-<script src="../../../vego-sync.js"></script>
-<link rel="stylesheet" href="../../../vego-ui.css">
+        .field-input:focus { border-color: #059669; background: #FFFFFF; }
+    </style>
+    <style id="vego-apk-mobile-override">
+      html, body { width: 100% !important; height: 100% !important; min-height: 100% !important; margin: 0 !important; padding: 0 !important; background: #F8FAFC !important; overflow: hidden !important; }
+      .phone-frame { width: 100vw !important; height: 100vh !important; height: 100dvh !important; min-height: 100% !important; max-width: none !important; max-height: none !important; margin: 0 !important; padding: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; transform: none !important; border: none !important; }
+      .phone-screen { width: 100% !important; height: 100% !important; border-radius: 0 !important; }
+    </style>
+    <script src="../../../vego-sync.js"></script>
+    <script src="../../../vego-data.js"></script>
+    <script src="../../../vego-nav.js"></script>
+    <link rel="stylesheet" href="../../../vego-ui.css">
 </head>
 <body>
-<div class="phone-frame">
-    <div class="phone-screen">
-        <div class="toast"id="toast"></div>
-        <div class="modal-overlay"id="modalOverlay">
-            <div class="modal">
-                <div class="modal-title"id="modalTitle">Thêm địa chỉ mới</div>
-                <div class="modal-field">
-                    <div class="modal-label">Tên địa chỉ</div>
-                    <input class="modal-input"id="addrName"placeholder="VD: Nhà riêng, Công ty..." />
-                </div>
-                <div class="modal-field">
-                    <div class="modal-label">Loại địa chỉ</div>
-                    <select class="modal-select"id="addrType">
-                        <option value="home">Nhà riêng</option>
-                        <option value="work">Công ty</option>
-                        <option value="other">Khác</option>
-                    </select>
-                </div>
-                <div class="modal-field">
-                    <div class="modal-label">Địa chỉ chi tiết</div>
-                    <input class="modal-input"id="addrDetail"placeholder="Số nhà, tên đường..." />
-                </div>
-                <div class="modal-field">
-                    <div class="modal-label">Quận / Huyện</div>
-                    <input class="modal-input"id="addrDistrict"placeholder="VD: Hà Đông, Cầu Giấy..." />
-                </div>
-                <div class="modal-field">
-                    <div class="modal-label">Tỉnh / Thành phố</div>
-                    <input class="modal-input"id="addrCity"placeholder="VD: Hà Nội, TP.HCM..." />
-                </div>
-                <div class="modal-btns">
-                    <button class="modal-cancel"onclick="closeModal()">Hủy</button>
-                    <button class="modal-save"onclick="saveAddress()">Lưu</button>
-                </div>
+    <div class="phone-frame">
+        <div class="phone-screen">
+            <div class="header">
+                <button type="button" class="back-btn" onclick="goBack()" aria-label="Quay lại">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <div class="header-title">Địa chỉ đã lưu</div>
+                <button type="button" class="add-top-btn" onclick="openModal(-1)">+ Thêm</button>
+            </div>
+
+            <div class="content" id="addressList"></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="addrModal">
+        <div class="modal-sheet">
+            <h3 id="modalTitle" style="font-size:17px;font-weight:700;margin-bottom:14px;">Thêm địa chỉ mới</h3>
+            <div class="pill-row">
+                <button type="button" class="lbl-pill active" data-l="Nhà riêng" onclick="selectLabel('Nhà riêng')">Nhà riêng</button>
+                <button type="button" class="lbl-pill" data-l="Công ty" onclick="selectLabel('Công ty')">Công ty</button>
+                <button type="button" class="lbl-pill" data-l="Khác" onclick="selectLabel('Khác')">Khác</button>
+            </div>
+            <input type="text" id="addrInput" class="field-input" placeholder="Số nhà, tên đường, phường/xã, quận/huyện...">
+            <div style="display:flex;gap:10px;">
+                <button type="button" onclick="closeModal()" style="flex:1;height:46px;border-radius:12px;border:1px solid #E2E8F0;background:#F1F5F9;font-weight:600;cursor:pointer;">Hủy</button>
+                <button type="button" onclick="saveAddress()" style="flex:1.2;height:46px;border-radius:12px;border:none;background:#059669;color:#FFFFFF;font-weight:700;cursor:pointer;">Lưu địa chỉ</button>
             </div>
         </div>
-        <div class="header">
-            <button class="back-btn"onclick="goBack()">‹</button>
-            <div class="header-title">Địa chỉ đã lưu</div>
-            <button class="add-btn"onclick="openModal()">+</button>
-        </div>
-        <div class="content"id="addressList"></div>
     </div>
-</div>
 
-<script>
-    let addresses = JSON.parse(localStorage.getItem('savedAddresses') || '[]');
-    let editIndex = -1;
-
-    const typeLabels = { home: 'Nhà riêng', work: 'Công ty', other: 'Khác' };
-    const typeBadgeClass = { home: '', work: 'work', other: 'other' };
-
-    function render() {
-        const list = document.getElementById('addressList');
+    <script>
+        let addresses = JSON.parse(localStorage.getItem('savedAddresses') || '[]');
         if (addresses.length === 0) {
-            list.innerHTML = `
-                <div class="empty-state">
-                    <div class="empty-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-                    <div class="empty-text">Chưa có địa chỉ nào được lưu</div>
-                    <button class="add-address-btn"onclick="openModal()">+ Thêm địa chỉ mới</button>
-                </div>`;
-            return;
+            addresses = [{ label: 'Nhà riêng', detail: '123 Đường Hà Huy Tập, Hà Đông, Hà Nội', isDefault: true }];
+            localStorage.setItem('savedAddresses', JSON.stringify(addresses));
         }
-        list.innerHTML = addresses.map((a, i) => `
-            <div class="address-card">
-                <div class="address-type">
-                    <span class="type-badge ${typeBadgeClass[a.type]}">${typeLabels[a.type]}</span>
-                </div>
-                <div class="address-name">${a.name}</div>
-                <div class="address-detail">${a.detail}, ${a.district}, ${a.city}</div>
-                <div class="address-actions">
-                    <button class="action-btn edit-btn"onclick="editAddress(${i})">Sửa</button>
-                    <button class="action-btn delete-btn"onclick="deleteAddress(${i})">Xóa</button>
-                </div>
-            </div>`).join('');
-    }
+        let editIdx = -1;
+        let selectedLabel = 'Nhà riêng';
 
-    function openModal(idx = -1) {
-        editIndex = idx;
-        document.getElementById('modalTitle').textContent = idx >= 0 ? 'Sửa địa chỉ' : 'Thêm địa chỉ mới';
-        if (idx >= 0) {
-            const a = addresses[idx];
-            document.getElementById('addrName').value = a.name;
-            document.getElementById('addrType').value = a.type;
-            document.getElementById('addrDetail').value = a.detail;
-            document.getElementById('addrDistrict').value = a.district;
-            document.getElementById('addrCity').value = a.city;
-        } else {
-            ['addrName','addrDetail','addrDistrict','addrCity'].forEach(id =>document.getElementById(id).value = '');
-            document.getElementById('addrType').value = 'home';
+        function selectLabel(lbl) {
+            selectedLabel = lbl;
+            document.querySelectorAll('.lbl-pill').forEach(p => {
+                p.classList.toggle('active', p.getAttribute('data-l') === lbl);
+            });
         }
-        document.getElementById('modalOverlay').classList.add('show');
-    }
 
-    function closeModal() {
-        document.getElementById('modalOverlay').classList.remove('show');
-    }
+        function render() {
+            const list = document.getElementById('addressList');
+            if (addresses.length === 0) {
+                list.innerHTML = `<div class="empty-box"><p style="margin-bottom:14px;">Chưa có địa chỉ nào được lưu.</p><button type="button" class="add-top-btn" onclick="openModal(-1)">+ Thêm địa chỉ đầu tiên</button></div>`;
+                return;
+            }
+            list.innerHTML = addresses.map((a, i) => `
+                <div class="addr-card ${a.isDefault ? 'default' : ''}">
+                    <div class="addr-top">
+                        <div class="addr-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        </div>
+                        <span class="addr-label">${a.label || 'Địa chỉ'}</span>
+                        ${a.isDefault ? '<span class="default-badge">Mặc định</span>' : ''}
+                    </div>
+                    <div class="addr-detail">${a.detail}</div>
+                    <div class="addr-actions">
+                        ${!a.isDefault ? `<button type="button" class="act-btn primary" onclick="setDefault(${i})">Đặt mặc định</button>` : ''}
+                        <button type="button" class="act-btn" onclick="openModal(${i})">Sửa</button>
+                        <button type="button" class="act-btn danger" onclick="deleteAddress(${i})">Xóa</button>
+                    </div>
+                </div>
+            `).join('');
+        }
 
-    function saveAddress() {
-        const name = document.getElementById('addrName').value.trim();
-        const detail = document.getElementById('addrDetail').value.trim();
-        const district = document.getElementById('addrDistrict').value.trim();
-        const city = document.getElementById('addrCity').value.trim();
-        if (!name || !detail) { showToast('Vui lòng nhập đầy đủ thông tin'); return; }
-        const addr = { name, type: document.getElementById('addrType').value, detail, district, city };
-        if (editIndex >= 0) addresses[editIndex] = addr;
-        else addresses.push(addr);
-        localStorage.setItem('savedAddresses', JSON.stringify(addresses));
-        closeModal();
-        render();
-        showToast(editIndex >= 0 ? 'Đã cập nhật địa chỉ' : 'Đã thêm địa chỉ mới');
-    }
-
-    function editAddress(i) { openModal(i); }
-
-    function deleteAddress(i) {
-        if (confirm('Xóa địa chỉ này?')) {
-            addresses.splice(i, 1);
+        function setDefault(idx) {
+            addresses.forEach((a, i) => { a.isDefault = (i === idx); });
             localStorage.setItem('savedAddresses', JSON.stringify(addresses));
             render();
-            showToast('Đã xóa địa chỉ');
+            if (window.VegoData) window.VegoData.showToast('Đã đặt làm địa chỉ mặc định', 'success');
         }
-    }
 
-    function goBack() {
-        document.body.style.transition = 'opacity 0.3s ease';
-        document.body.style.opacity = '0';
-        setTimeout(() => { window.location.href = 'account.html'; }, 300);
-    }
-
-    function showToast(msg) {
-        const t = document.getElementById('toast');
-        t.textContent = msg;
-        t.classList.add('show');
-        setTimeout(() =>t.classList.remove('show'), 2500);
-    }
-
-    render();
-</script>
-
-    <!-- Script to dynamically adapt layout (Direct View vs Iframe View vs Mobile View) -->
-    <script>
-    (function() {
-        function adaptLayout() {
-            const isIframe = window.self !== window.top;
-            const isMobile = window.innerWidth <= 768;
-            
-            // Clear any previously set view classes
-            document.body.classList.remove('direct-view-desktop', 'iframe-view', 'mobile-view');
-            
-            if (isIframe) {
-                document.body.classList.add('iframe-view');
-            } else if (isMobile) {
-                document.body.classList.add('mobile-view');
+        function openModal(idx) {
+            editIdx = idx;
+            document.getElementById('modalTitle').textContent = idx === -1 ? 'Thêm địa chỉ mới' : 'Chỉnh sửa địa chỉ';
+            if (idx >= 0 && addresses[idx]) {
+                selectLabel(addresses[idx].label || 'Nhà riêng');
+                document.getElementById('addrInput').value = addresses[idx].detail || '';
             } else {
-                document.body.classList.add('direct-view-desktop');
+                selectLabel('Nhà riêng');
+                document.getElementById('addrInput').value = '';
             }
+            document.getElementById('addrModal').classList.add('show');
         }
-        
-        // Run on load and resize
-        window.addEventListener('DOMContentLoaded', adaptLayout);
-        window.addEventListener('resize', adaptLayout);
-        adaptLayout(); // run immediately
-    })();
+
+        function closeModal() {
+            document.getElementById('addrModal').classList.remove('show');
+        }
+
+        function saveAddress() {
+            const detail = document.getElementById('addrInput').value.trim();
+            if (!detail) {
+                if (window.VegoData) window.VegoData.showToast('Vui lòng nhập địa chỉ cụ thể', 'error');
+                return;
+            }
+            if (editIdx === -1) {
+                addresses.push({ label: selectedLabel, detail: detail, isDefault: addresses.length === 0 });
+            } else {
+                addresses[editIdx].label = selectedLabel;
+                addresses[editIdx].detail = detail;
+            }
+            localStorage.setItem('savedAddresses', JSON.stringify(addresses));
+            closeModal();
+            render();
+            if (window.VegoData) window.VegoData.showToast('Đã lưu địa chỉ!', 'success');
+        }
+
+        function deleteAddress(idx) {
+            addresses.splice(idx, 1);
+            if (addresses.length > 0 && !addresses.some(a => a.isDefault)) addresses[0].isDefault = true;
+            localStorage.setItem('savedAddresses', JSON.stringify(addresses));
+            render();
+            if (window.VegoData) window.VegoData.showToast('Đã xóa địa chỉ');
+        }
+
+        function goBack() {
+            if (document.referrer && window.history.length > 1) window.history.back();
+            else window.location.href = 'account.html';
+        }
+
+        window.onload = render;
     </script>
 </body>
 </html>

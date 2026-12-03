@@ -1,462 +1,439 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport"content="width=device-width, initial-scale=1.0">
-    <title>VeGo - Lịch sử giao dịch</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>VeGo - Lịch sử giao dịch</title>
+  <script src="../../../vego-sync.js"></script>
+  <script src="../../../vego-data.js"></script>
+  <script src="../../../vego-nav.js"></script>
+  <link rel="stylesheet" href="../../../vego-ui.css" />
+  <style id="vego-apk-mobile-override">
+    html, body {
+      width: 100% !important;
+      max-width: 100% !important;
+      overflow-x: hidden !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    @media (min-width: 769px) {
+      html {
+        background: #EEF2F5 !important;
+      }
+      body {
+        display: block !important;
+        max-width: 450px !important;
+        margin: 0 auto !important;
+        box-shadow: 0 0 40px rgba(15, 23, 42, 0.08) !important;
+        min-height: 100vh !important;
+      }
+    }
+  </style>
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --primary: #059669;
+      --primary-soft: #ECFDF5;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+    }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            opacity: 0;
-            animation: fadeIn 0.3s ease forwards;
-        }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-        @keyframes fadeIn {
-            to {
-                opacity: 1;
-            }
-        }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
 
-        .phone-frame {
-            width: 375px;
-            height: 812px;
-            background: #000;
-            border-radius: 40px;
-            padding: 8px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-            position: relative;
-        }
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
-        .phone-screen {
-            width: 100%;
-            height: 100%;
-            background: #F5F5F5;
-            border-radius: 32px;
-            overflow-y: auto;
-            overflow-x: hidden;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-        }
+    .back-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
 
-        .phone-screen::-webkit-scrollbar {
-            display: none;
-        }
+    .header-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
 
-        /* Status Bar */
-        .status-bar {
-            padding: 12px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 15px;
-            font-weight: 600;
-            background: white;
-            z-index: 10;
-        }
+    .page-body {
+      padding: 16px 16px calc(32px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
 
-        .status-icons {
-            display: flex;
-            gap: 4px;
-        }
+    /* 2-Card Summary Strip */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
 
-        /* Header */
-        .header {
-            background: white;
-            padding: 16px 20px;
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            border-bottom: 1px solid #F0F0F0;
-            z-index: 10;
-        }
+    .sum-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
 
-        .back-btn {
-            width: 36px;
-            height: 36px;
-            background: transparent;
-            border: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            font-size: 20px;
-            color: #333;
-        }
+    .sum-card.emerald {
+      background: linear-gradient(145deg, #059669 0%, #047857 100%);
+      border-color: transparent;
+      color: #FFFFFF;
+    }
 
-        .header-title {
-            flex: 1;
-            font-size: 18px;
-            font-weight: 600;
-            color: #333;
-            text-align: center;
-            margin-right: 36px; /* Balance the back-btn */
-        }
+    .sum-label {
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0.85;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
 
-        /* Content */
-        .content {
-            flex: 1;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
+    .sum-value {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
 
-        .history-card {
-            background: white;
-            border-radius: 16px;
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
-            border: 1px solid rgba(0,0,0,0.03);
-        }
+    .sum-card:not(.emerald) .sum-label { color: var(--muted); }
+    .sum-card:not(.emerald) .sum-value { color: var(--text); }
 
-        .card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #F5F5F5;
-            padding-bottom: 8px;
-        }
+    /* Filter Pills */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
 
-        .order-code {
-            font-size: 14px;
-            font-weight: 700;
-            color: #333;
-        }
+    .filter-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
 
-        .order-date {
-            font-size: 12px;
-            color: #999;
-        }
+    .filter-pill.active {
+      background: #0F172A;
+      border-color: #0F172A;
+      color: #FFFFFF;
+    }
 
-        .card-body {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+    /* Transaction List */
+    .tx-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
 
-        .material-info {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
+    .tx-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.02);
+    }
 
-        .material-name {
-            font-size: 15px;
-            font-weight: 600;
-            color: #333;
-        }
+    .tx-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
 
-        .material-weight {
-            font-size: 13px;
-            color: #666;
-        }
+    .tx-icon.collect { background: var(--primary-soft); color: var(--primary); }
+    .tx-icon.redeem { background: var(--amber-soft); color: var(--amber); }
 
-        .order-value {
-            font-size: 16px;
-            font-weight: 700;
-            color: #4CAF50; /* Green for cash income */
-        }
+    .tx-body {
+      flex: 1;
+      min-width: 0;
+    }
 
-        .card-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 13px;
-            color: #666;
-        }
+    .tx-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-        .location-info {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            font-size: 12px;
-            color: #777;
-        }
+    .tx-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
 
-        .status-badge {
-            background: #E8F8ED;
-            color: #4CAF50;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 11px;
-            font-weight: 700;
-        }
+    .tx-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
 
-        /* Empty State */
-        .empty-state {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 80px 20px;
-            text-align: center;
-            color: #999;
-            flex: 1;
-        }
+    .tx-amount {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--primary);
+    }
 
-        .empty-icon {
-            font-size: 64px;
-            margin-bottom: 20px;
-        }
+    .tx-amount.negative { color: var(--amber); }
 
-        .empty-title {
-            font-size: 16px;
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 8px;
-        }
+    .tx-pts {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 2px;
+    }
 
-        .empty-desc {
-            font-size: 13px;
-            color: #999;
-            line-height: 1.5;
-        }
+    /* Empty State */
+    .empty-box {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 20px;
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
 
-        /* Dynamic Layout Adaptor (Direct vs Iframe vs Mobile) */
-        body.direct-view-desktop {
-            background: #eef2f5 !important;
-            padding: 0 !important;
-            margin: 0 !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            min-height: 100vh !important;
-            height: 100vh !important;
-            overflow: hidden !important;
-        }
-        
-        body.direct-view-desktop .phone-frame {
-            width: 100% !important;
-            max-width: 450px !important;
-            height: 100vh !important;
-            min-height: 100vh !important;
-            background: #fff !important;
-            border-radius: 0 !important;
-            padding: 0 !important;
-            box-shadow: 0 0 30px rgba(0,0,0,0.08) !important;
-            margin: 0 auto !important;
-            overflow: hidden !important;
-            border: none !important;
-        }
-        
-        body.direct-view-desktop .phone-screen {
-            border-radius: 0 !important;
-            width: 100% !important;
-            height: 100% !important;
-        }
-
-        body.iframe-view, body.mobile-view {
-            margin: 0 !important;
-            padding: 0 !important;
-            background: #F8F8F8 !important;
-            display: block !important;
-            width: 100vw !important;
-            height: 100vh !important;
-            min-height: 100vh !important;
-            overflow-x: hidden !important;
-            overflow-y: auto !important;
-        }
-        
-        body.iframe-view .phone-frame, body.mobile-view .phone-frame {
-            width: 100% !important;
-            height: 100% !important;
-            min-height: 100vh !important;
-            border-radius: 0 !important;
-            padding: 0 !important;
-            box-shadow: none !important;
-            background: none !important;
-            margin: 0 !important;
-            border: none !important;
-            position: relative !important;
-            z-index: 1;
-        }
-        
-        body.iframe-view .phone-screen, body.mobile-view .phone-screen {
-            border-radius: 0 !important;
-            width: 100% !important;
-            height: 100% !important;
-            min-height: 100vh !important;
-            box-shadow: none !important;
-            background: transparent !important;
-        }
-        
-        body.iframe-view .phone-frame::before, body.iframe-view .phone-frame::after,
-        body.mobile-view .phone-frame::before, body.mobile-view .phone-frame::after {
-            display: none !important;
-        }
-    </style>
-<style id="vego-apk-mobile-override">
-  html, body {
-    width: 100% !important;
-    height: 100% !important;
-    min-height: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: #ffffff !important;
-    overflow: hidden !important;
-  }
-  .phone-frame {
-    width: 100vw !important;
-    height: 100vh !important;
-    height: 100dvh !important;
-    min-height: 100% !important;
-    max-width: none !important;
-    max-height: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    transform: none !important;
-    border: none !important;
-  }
-  .phone-screen {
-    width: 100% !important;
-    height: 100% !important;
-    border-radius: 0 !important;
-  }
-  .status-bar {
-    opacity: 0 !important;
-    pointer-events: none !important;
-    height: 16px !important;
-  }
-</style>
-<script src="../../../vego-sync.js"></script>
-<link rel="stylesheet" href="../../../vego-ui.css">
+    .empty-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 10px 0 4px;
+    }
+  </style>
 </head>
 <body>
-    <div class="phone-frame">
-        <div class="phone-screen">
-            <!-- Status Bar -->
-            <div class="status-bar">
-                <div>9:41</div>
-                <div class="status-icons">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-            </div>
+  <header class="app-header">
+    <button type="button" class="back-btn" onclick="goBack()" aria-label="Quay lại">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+    <h1 class="header-title">Lịch sử giao dịch</h1>
+  </header>
 
-            <!-- Header -->
-            <div class="header">
-                <button class="back-btn"onclick="goBack()">‹</button>
-                <h1 class="header-title">Lịch sử giao dịch</h1>
-            </div>
-
-            <!-- Content -->
-            <div class="content"id="historyContainer">
-                <!-- Data will be dynamically loaded here -->
-            </div>
+  <main class="page-body">
+    <section class="summary-grid">
+      <div class="sum-card emerald">
+        <div class="sum-label">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="1" x2="12" y2="23"/>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+          Tổng tiền đã nhận
         </div>
+        <div class="sum-value" id="totalCashVal">0đ</div>
+      </div>
+
+      <div class="sum-card">
+        <div class="sum-label">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+          VePoints hiện tại
+        </div>
+        <div class="sum-value" id="currentPtsVal">0 pts</div>
+      </div>
+    </section>
+
+    <div class="filter-row">
+      <button type="button" class="filter-pill active" data-filter="all" onclick="setFilter('all', this)">Tất cả</button>
+      <button type="button" class="filter-pill" data-filter="collect" onclick="setFilter('collect', this)">Thu gom</button>
+      <button type="button" class="filter-pill" data-filter="redeem" onclick="setFilter('redeem', this)">Đổi quà</button>
     </div>
 
-    <script>
-        function goBack() {
-            document.body.style.transition = 'opacity 0.3s ease';
-            document.body.style.opacity = '0';
-            setTimeout(() => {
-                const isProfileFolder = window.location.pathname.includes('/Profile/') || window.location.pathname.includes('/Activity/');
-                window.location.href = isProfileFolder ? '../Profile/account.html' : 'account.html';
-            }, 300);
-        }
+    <section class="tx-list" id="txList"></section>
+  </main>
 
-        window.onload = function() {
-            const currentUsername = localStorage.getItem('vego_current_user') || 'demo';
-            const allOrdersRaw = JSON.parse(localStorage.getItem('vegoOrders') || '[]');
-            
-            // Filter completed orders for the current user
-            const completedOrders = allOrdersRaw.filter(order => {
-                const isCompleted = order.status === 'completed';
-                if (!isCompleted) return false;
-                
-                if (currentUsername === 'demo') {
-                    return !order.username || order.username === 'demo';
-                } else {
-                    return order.username === currentUsername;
-                }
-            });
-            
-            const container = document.getElementById('historyContainer');
-            container.innerHTML = '';
-            
-            if (completedOrders.length === 0) {
-                container.innerHTML = `
-                    <div class="empty-state">
-                        <div class="empty-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
-                        <div class="empty-title">Chưa có giao dịch nào</div>
-                        <div class="empty-desc">Các giao dịch thu gom phế liệu hoàn thành sẽ được hiển thị tại đây.</div>
-                    </div>
-                `;
-            } else {
-                completedOrders.forEach(order => {
-                    const card = document.createElement('div');
-                    card.className = 'history-card';
-                    
-                    const orderDateFormatted = order.date ? order.date.split('-').reverse().join('/') : 'Hôm nay';
-                    
-                    card.innerHTML = `
-                        <div class="card-header">
-                            <span class="order-code">Đơn hàng ${order.id}</span>
-                            <span class="order-date">${orderDateFormatted}</span>
-                        </div>
-                        <div class="card-body">
-                            <div class="material-info">
-                                <span class="material-name">${order.wasteType}</span>
-                                <span class="material-weight">${order.weight} kg</span>
-                            </div>
-                            <span class="order-value">+${order.estimatedValue.toLocaleString('vi-VN')} đ</span>
-                        </div>
-                        <div class="card-footer">
-                            <span class="location-info"> ${order.address}</span>
-                            <span class="status-badge">Đã hoàn tất</span>
-                        </div>
-                    `;
-                    container.appendChild(card);
-                });
-            }
-        };
-    </script>
+  <script>
+    function safeParse(raw, fallback) {
+      try { return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
+    }
 
-    <!-- Script to dynamically adapt layout (Direct View vs Iframe View vs Mobile View) -->
-    <script>
-    (function() {
-        function adaptLayout() {
-            const isIframe = window.self !== window.top;
-            const isMobile = window.innerWidth <= 768;
-            
-            document.body.classList.remove('direct-view-desktop', 'iframe-view', 'mobile-view');
-            
-            if (isIframe) {
-                document.body.classList.add('iframe-view');
-            } else if (isMobile) {
-                document.body.classList.add('mobile-view');
-            } else {
-                document.body.classList.add('direct-view-desktop');
-            }
-        }
-        
-        window.addEventListener('DOMContentLoaded', adaptLayout);
-        window.addEventListener('resize', adaptLayout);
-        adaptLayout();
-    })();
-    </script>
+    function goBack() {
+      if (document.referrer && document.referrer.indexOf(location.host) !== -1) {
+        history.back();
+      } else {
+        window.location.href = '../Profile/account.html';
+      }
+    }
+
+    let currentFilter = 'all';
+
+    function buildTransactions() {
+      const currentUser = safeParse(localStorage.getItem('vego_current_user'), null);
+      const username = currentUser && currentUser.username ? currentUser.username : null;
+
+      const orders = safeParse(localStorage.getItem('vegoOrders'), []);
+      const filteredOrders = username
+        ? orders.filter(o => !o.username || o.username === username || o.username === 'guest')
+        : orders;
+
+      const items = [];
+
+      filteredOrders.forEach(o => {
+        const st = String(o.status || '').toLowerCase();
+        if (st === 'cancelled' || st === 'rejected') return;
+        const val = Number(o.total || o.estimatedValue || 0);
+        const isVePointsPayout = String(o.payoutMethod || '').toLowerCase().includes('vepoint');
+        const pts = Number(o.earnedPoints) || (window.VegoData && window.VegoData.calculateOrderPoints
+          ? window.VegoData.calculateOrderPoints(val, o.payoutMethod)
+          : (isVePointsPayout ? Math.max(10, Math.round((val / 100) * 1.1)) : Math.max(5, Math.round(val / 1000))));
+        const isDone = st === 'completed';
+        items.push({
+          type: 'collect',
+          title: o.locationName || o.wasteType || 'Bán phế liệu VeGo',
+          sub: `${o.date || o.time || 'Hôm nay'} • #${o.orderCode || o.id || 'VG'}${isDone ? '' : ' • Chờ hoàn thành'}`,
+          amountText: isVePointsPayout ? ('+' + pts.toLocaleString('vi-VN') + ' pts') : ('+' + val.toLocaleString('vi-VN') + 'đ'),
+          ptsText: isVePointsPayout
+            ? (isDone ? 'Quy đổi VePoints (+10%)' : 'Dự kiến quy đổi')
+            : ((isDone ? '+' : 'Dự kiến +') + pts.toLocaleString('vi-VN') + ' VePoints'),
+          isNegative: false,
+          cashVal: (isDone && !isVePointsPayout) ? val : 0,
+          timestamp: Number(o.timestamp) || 0
+        });
+      });
+
+      const vouchers = (window.VegoData && typeof window.VegoData.getVouchers === 'function')
+        ? window.VegoData.getVouchers()
+        : safeParse(localStorage.getItem('vegoRedeemedVouchers'), []);
+
+      vouchers.forEach(v => {
+        const cost = Number(v.points || v.cost || 0);
+        items.push({
+          type: 'redeem',
+          title: v.title || v.name || 'Đổi ưu đãi VeGo',
+          sub: `${v.redeemedAt || v.date || 'Gần đây'} • ${v.code || 'VOUCHER'}`,
+          amountText: '-' + cost.toLocaleString('vi-VN') + ' pts',
+          ptsText: 'Đổi quà thành công',
+          isNegative: true,
+          cashVal: 0,
+          timestamp: Number(v.timestamp) || 0
+        });
+      });
+
+      const extraTx = safeParse(localStorage.getItem('vegoTransactions'), []);
+      extraTx.forEach(t => {
+        const amt = Number(t.amount || 0);
+        items.push({
+          type: t.type === 'redeem' ? 'redeem' : 'collect',
+          title: t.title || 'Giao dịch VeGo',
+          sub: t.date || 'Gần đây',
+          amountText: (amt >= 0 ? '+' : '') + amt.toLocaleString('vi-VN') + 'đ',
+          ptsText: t.note || '',
+          isNegative: amt < 0,
+          cashVal: amt > 0 ? amt : 0,
+          timestamp: Number(t.timestamp) || 0
+        });
+      });
+
+      items.sort((a, b) => b.timestamp - a.timestamp);
+      return items;
+    }
+
+    function setFilter(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      render();
+    }
+
+    function render() {
+      const allItems = buildTransactions();
+      const totalCash = allItems.reduce((sum, item) => sum + (item.cashVal || 0), 0);
+      const currentPts = (window.VegoData && typeof window.VegoData.getPoints === 'function')
+        ? window.VegoData.getPoints()
+        : Number(localStorage.getItem('userPoints') || 100);
+
+      document.getElementById('totalCashVal').textContent = totalCash.toLocaleString('vi-VN') + 'đ';
+      document.getElementById('currentPtsVal').textContent = currentPts.toLocaleString('vi-VN') + ' pts';
+
+      const visible = currentFilter === 'all'
+        ? allItems
+        : allItems.filter(i => i.type === currentFilter);
+
+      const listEl = document.getElementById('txList');
+      if (!visible.length) {
+        listEl.innerHTML = `
+          <div class="empty-box">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="2"/>
+              <line x1="2" y1="10" x2="22" y2="10"/>
+            </svg>
+            <div class="empty-title">Chưa có giao dịch nào</div>
+            <div style="font-size:13px;">Các đơn thu gom và lượt đổi quà sẽ hiển thị tại đây.</div>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = visible.map(item => `
+        <div class="tx-item">
+          <div class="tx-icon ${item.type}">
+            ${item.type === 'collect'
+              ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>'
+              : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>'}
+          </div>
+          <div class="tx-body">
+            <div class="tx-title">${item.title}</div>
+            <div class="tx-sub">${item.sub}</div>
+          </div>
+          <div class="tx-right">
+            <div class="tx-amount ${item.isNegative ? 'negative' : ''}">${item.amountText}</div>
+            ${item.ptsText ? `<div class="tx-pts">${item.ptsText}</div>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    render();
+  </script>
 </body>
 </html>
