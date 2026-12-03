@@ -282,18 +282,65 @@
             max-height: calc(100vh - 190px);
         }
 
+        .bottom-sheet.minimized {
+            max-height: 48px;
+        }
+
         .bottom-sheet.nav-mode {
             max-height: 360px;
         }
 
+        .sheet-drag-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 14px 6px;
+            min-height: 44px;
+            cursor: grab;
+            touch-action: none;
+            user-select: none;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .sheet-drag-title {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #0F172A;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 60%;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .bottom-sheet.minimized .sheet-drag-title {
+            opacity: 1;
+        }
+
+        .sheet-toggle-btn {
+            border: 1px solid #E2E8F0;
+            background: #F8FAFC;
+            color: #475569;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
         .bottom-sheet-handle {
+            position: absolute;
+            top: 7px;
+            left: 50%;
+            transform: translateX(-50%);
             width: 38px;
             height: 4px;
             background: #CBD5E1;
             border-radius: 2px;
-            margin: 10px auto 4px;
-            cursor: pointer;
-            flex-shrink: 0;
+            pointer-events: none;
         }
 
         .bottom-sheet-content {
@@ -848,7 +895,11 @@
 
             <!-- Bottom Sheet -->
             <div class="bottom-sheet" id="bottomSheet">
-                <div class="bottom-sheet-handle" onclick="toggleBottomSheet()"></div>
+                <div class="sheet-drag-header" id="sheetDragHeader">
+                    <span class="sheet-drag-title" id="sheetDragTitle">Xem bản đồ</span>
+                    <div class="bottom-sheet-handle"></div>
+                    <button type="button" class="sheet-toggle-btn" id="sheetToggleBtn" onclick="event.stopPropagation(); cycleBottomSheet()">Thu gọn</button>
+                </div>
                 <div class="bottom-sheet-content" id="bottomSheetContent"></div>
             </div>
 
@@ -1100,11 +1151,12 @@
             const bs = document.getElementById('bottomSheet');
             bs.classList.remove('nav-mode');
             bs.classList.remove('expanded');
+            bs.classList.remove('minimized');
+            updateSheetHeaderUI();
             updateBottomSheet(point, index);
 
             if (map) {
-                const currentZoom = map.getZoom();
-                map.setView(point.coords, currentZoom, { animate: true, duration: 0.4 });
+                setTimeout(() => focusMapCoords(point.coords, map.getZoom()), 60);
             }
         }
 
@@ -1438,11 +1490,26 @@
             toast._hideTimer = setTimeout(() => { toast.style.opacity = '0'; }, 2500);
         }
 
+        function focusMapCoords(coords, targetZoom) {
+            if (!map || !coords) return;
+            const zoom = targetZoom || map.getZoom();
+            const bs = document.getElementById('bottomSheet');
+            const sheetH = bs ? bs.offsetHeight : 0;
+            if (sheetH > 60) {
+                const pt = map.project(coords, zoom);
+                pt.y += Math.round(sheetH * 0.42);
+                const adjusted = map.unproject(pt, zoom);
+                map.setView(adjusted, zoom, { animate: true, duration: 0.35 });
+            } else {
+                map.setView(coords, zoom, { animate: true, duration: 0.35 });
+            }
+        }
+
         // Locate user
         function locateUser() {
             // Nếu đã có vị trí rồi thì zoom thẳng, không hỏi lại
             if (userLocation) {
-                map.setView(userLocation, 16, { animate: true });
+                focusMapCoords(userLocation, 16);
                 return;
             }
 
@@ -1451,7 +1518,7 @@
                     function(pos) {
                         userLocation = [pos.coords.latitude, pos.coords.longitude];
                         setUserMarker(userLocation);
-                        map.setView(userLocation, 16, { animate: true });
+                        focusMapCoords(userLocation, 16);
                     },
                     function() {
                         showToast('Không thể lấy vị trí. Vui lòng cấp quyền định vị.');
@@ -1632,22 +1699,63 @@
             }
         }
 
+        function updateSheetHeaderUI() {
+            const bs = document.getElementById('bottomSheet');
+            const btn = document.getElementById('sheetToggleBtn');
+            const titleEl = document.getElementById('sheetDragTitle');
+            const pt = recyclingPoints[selectedStationIndex] || recyclingPoints[0];
+            if (titleEl && pt) titleEl.textContent = pt.title + (pt.distance ? ' • ' + pt.distance : '');
+            if (!btn || !bs) return;
+            if (bs.classList.contains('minimized')) btn.textContent = 'Mở rộng';
+            else btn.textContent = 'Thu gọn';
+        }
+
+        function minimizeBottomSheet() {
+            const bs = document.getElementById('bottomSheet');
+            bs.classList.remove('expanded');
+            bs.classList.add('minimized');
+            updateSheetHeaderUI();
+        }
+
+        function cycleBottomSheet() {
+            if (isNavMode) return;
+            const bs = document.getElementById('bottomSheet');
+            if (bs.classList.contains('minimized')) {
+                bs.classList.remove('minimized');
+            } else if (bs.classList.contains('expanded')) {
+                bs.classList.remove('expanded');
+                bs.classList.add('minimized');
+            } else {
+                bs.classList.add('minimized');
+            }
+            const pt = recyclingPoints[selectedStationIndex];
+            if (pt) updateBottomSheet(pt, selectedStationIndex);
+            updateSheetHeaderUI();
+        }
+
         // Toggle bottom sheet
         function toggleBottomSheet() {
             if (isNavMode) return;
             const bottomSheet = document.getElementById('bottomSheet');
-            bottomSheet.classList.toggle('expanded');
+            if (bottomSheet.classList.contains('minimized')) {
+                bottomSheet.classList.remove('minimized');
+            } else {
+                bottomSheet.classList.toggle('expanded');
+            }
             const pt = recyclingPoints[selectedStationIndex];
             if (pt) updateBottomSheet(pt, selectedStationIndex);
+            updateSheetHeaderUI();
         }
 
         // Expand bottom sheet
         function expandBottomSheet() {
             if (isNavMode) return;
             const bottomSheet = document.getElementById('bottomSheet');
+            bottomSheet.classList.remove('minimized');
             bottomSheet.classList.add('expanded');
             const pt = recyclingPoints[selectedStationIndex];
             if (pt) updateBottomSheet(pt, selectedStationIndex);
+            updateSheetHeaderUI();
         }
 
         // Collapse bottom sheet
@@ -1656,15 +1764,63 @@
             bottomSheet.classList.remove('expanded');
             const pt = recyclingPoints[selectedStationIndex];
             if (pt) updateBottomSheet(pt, selectedStationIndex);
+            updateSheetHeaderUI();
         }
 
         function restoreBottomSheetState() {
             const pt = recyclingPoints[selectedStationIndex] || recyclingPoints[0];
             if (pt) updateBottomSheet(pt, selectedStationIndex);
+            updateSheetHeaderUI();
         }
 
-        // Bottom Sheet - Now scrollable without handle
+        // Bottom Sheet - Swipe down/up to minimize/expand
         const bottomSheet = document.getElementById('bottomSheet');
+        (function initSheetSwipe() {
+            const header = document.getElementById('sheetDragHeader');
+            if (!header || !bottomSheet) return;
+            let startY = 0;
+            let dragging = false;
+
+            function onStart(y) {
+                startY = y;
+                dragging = true;
+            }
+            function onEnd(y) {
+                if (!dragging) return;
+                dragging = false;
+                const dy = y - startY;
+                if (Math.abs(dy) < 24) {
+                    toggleBottomSheet();
+                    return;
+                }
+                if (isNavMode) return;
+                if (dy > 24) {
+                    // Swiped down
+                    if (bottomSheet.classList.contains('expanded')) {
+                        collapseBottomSheet();
+                    } else {
+                        minimizeBottomSheet();
+                    }
+                } else if (dy < -24) {
+                    // Swiped up
+                    if (bottomSheet.classList.contains('minimized')) {
+                        bottomSheet.classList.remove('minimized');
+                        updateSheetHeaderUI();
+                    } else {
+                        expandBottomSheet();
+                    }
+                }
+            }
+
+            header.addEventListener('touchstart', (e) => {
+                if (e.touches && e.touches[0]) onStart(e.touches[0].clientY);
+            }, { passive: true });
+            header.addEventListener('touchend', (e) => {
+                if (e.changedTouches && e.changedTouches[0]) onEnd(e.changedTouches[0].clientY);
+            });
+            header.addEventListener('mousedown', (e) => onStart(e.clientY));
+            window.addEventListener('mouseup', (e) => { if (dragging) onEnd(e.clientY); });
+        })();
 
         function applyMapFilter() {
             const q = activeSearchQuery.trim().toLowerCase();
